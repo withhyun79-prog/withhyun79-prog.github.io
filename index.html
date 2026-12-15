@@ -260,6 +260,11 @@
   .ptable td small{display:block;font-family:var(--font);font-size:10.6px;color:var(--ink-mute);line-height:1.45;margin-top:2px;white-space:normal}
   .ptable-f{margin:0;padding:11px 14px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-mute);line-height:1.6}
   .ptable-note{margin-top:14px;font-size:12.3px;color:var(--ink-mute);line-height:1.75}
+  /* 독립 개발사 비제휴 고지 */
+  .affil-note{margin-top:18px;padding:18px 22px;border-radius:14px;border:1px solid rgba(212,175,55,.26);background:rgba(212,175,55,.05)}
+  .affil-note .an-t{display:block;font-family:var(--mono);font-size:10.8px;letter-spacing:.13em;color:var(--gold-bright);margin-bottom:7px}
+  .affil-note p{margin:0;font-size:12.4px;color:var(--ink-soft);line-height:1.8}
+  .affil-note p b{color:var(--gold-bright);font-weight:700}
   @media (max-width:1000px){.ptables{grid-template-columns:1fr}}
   .linkcard .mods{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-mute);line-height:1.6}
   .linkcard .off{
@@ -502,6 +507,8 @@
   .foot-meta{font-size:12.4px;color:var(--ink-mute);line-height:2;font-family:var(--mono);text-align:right}
   .foot-meta b{color:var(--ink-soft);font-family:var(--font);font-weight:700}
   .foot-bottom{margin-top:34px;padding-top:22px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.2px;color:#5c6b82}
+  .foot-meta .affil-line{color:var(--gold-bright);font-family:var(--font);font-weight:700}
+  .foot-bottom .affil-foot{color:#7d8ba0;width:100%;padding-top:10px;border-top:1px dashed rgba(212,175,55,.2)}
 
   /* reveal */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
@@ -859,10 +866,16 @@
       </div>
     </div>
 
+    <div class="affil-note rv">
+      <span class="an-t">INDEPENDENT DEVELOPER — NOT AFFILIATED</span>
+      <p><b>※ 당사는 트레이딩뷰 및 각 증권사·암호화폐 거래소와 제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사입니다.</b> 표기된 회사명·서비스명은 고객 본인 계좌의 공식 OpenAPI·웹훅 호환 범위를 안내하기 위한 것이며, 해당 기관의 보증이나 공식 지원을 의미하지 않습니다.</p>
+    </div>
+
     <p class="ptable-note rv">※ 증권사·계좌·상품별 지원 범위가 달라, 상담에서 사용 중인 계좌 기준으로 최종 구성을 확정합니다. DB증권 해외선물옵션은 실계좌에서만 가능하고, 거래소 API 키는 본인 계정에서 <b>주문 권한만</b> 발급(출금 권한 제외)하며 키는 고객님 PC·서버 밖으로 나가지 않습니다. 국내 거래소는 원화 입출금 계좌·실명 확인이 먼저 필요합니다.</p>
 
     <div class="linknote rv">
       <span>※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
+      <span>※ 위 4곳은 각 사가 운영하는 <b>공식 사이트</b>로, 당사는 트레이딩뷰 및 각 증권사·거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 링크는 본인 명의 계좌·키를 준비하는 경로 안내일 뿐, 해당 기관의 보증이나 공식 지원을 뜻하지 않습니다.</span>
       <span>상담은 <b>상담 신청서(구글폼)로 24시간 접수</b>합니다. 아래 상담 문의 버튼에서 바로 작성할 수 있습니다.</span>
     </div>
   </div>
@@ -1085,6 +1098,9 @@
         <p>
           자동매매에는 시스템·통신·시장 상황에 따른 손실 위험이 따르며, 과거의 성과나 모의 결과가 미래의 결과를 보장하지 않습니다.
         </p>
+        <p>
+          당사는 트레이딩뷰 및 각 증권사·암호화폐 거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 본 페이지에 적힌 회사명·서비스명은 고객 본인 계좌의 OpenAPI·웹훅 호환 범위를 안내하기 위한 표기이며, 해당 기관의 보증·공식 지원·제휴를 의미하지 않습니다.
+        </p>
       </div>
     </div>
   </div>
@@ -1194,12 +1210,14 @@
       <div class="foot-meta">
         <b>운영</b> 랩쳐아포피스 (개인사업자)<br>
         <b>문의</b> 상담 신청서(구글폼) — 24시간 접수<br>
-        <b>응답</b> 남겨 주신 연락처로 24시간 안에 회신
+        <b>응답</b> 남겨 주신 연락처로 24시간 안에 회신<br>
+        <b>성격</b> <span class="affil-line">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음</span>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 아포피스 트레이딩 랩. All rights reserved.</span>
       <span>본 페이지는 프로그램 개발·기술 컨설팅 안내이며, 투자일임·대리매매·수익률 보장을 제공하지 않습니다.</span>
+      <span class="affil-foot">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음 · 트레이딩뷰와도 제휴 관계 없음</span>
     </div>
   </div>
 </footer>
