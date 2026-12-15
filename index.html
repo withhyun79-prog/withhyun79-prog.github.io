@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://withhyun79-prog.github.io/">
 <meta property="og:site_name" content="아포피스 트레이딩 랩">
 <meta property="og:image" content="https://withhyun79-prog.github.io/og-image.png">
-<meta property="og:image:width" content="1998">
-<meta property="og:image:height" content="1146">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://withhyun79-prog.github.io/">
@@ -228,11 +228,22 @@
   .linkcard:hover .go{color:var(--gold-bright)}
   .linkcard .go svg{width:13px;height:13px}
   .linknote{
-    margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline;
+    margin-top:22px;display:flex;flex-direction:column;gap:6px;
     padding:18px 22px;border-radius:14px;border:1px dashed rgba(212,175,55,.28);
     background:rgba(212,175,55,.035);font-size:12.9px;color:var(--ink-mute);line-height:1.72;
   }
   .linknote b{color:var(--gold-bright);font-weight:700}
+
+  /* promo video */
+  .promo{border-top:1px solid var(--line-soft)}
+  .promo .sec-head{text-align:center;margin-left:auto;margin-right:auto}
+  .promo-frame{display:flex;justify-content:center;margin-top:6px}
+  .promo video{
+    display:block;width:100%;max-width:338px;aspect-ratio:9/16;height:auto;
+    border-radius:20px;border:1px solid var(--line);background:#04070c;
+    box-shadow:0 34px 76px -32px rgba(0,0,0,.92), 0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .promo-cap{margin-top:16px;text-align:center;font-size:12.6px;color:var(--ink-mute)}
 
   /* services */
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -406,6 +417,7 @@
     .hero-badge{font-size:12px;line-height:1.5;padding:7px 13px}
     .badges{grid-template-columns:1fr}
     .linkgrid{grid-template-columns:1fr}
+    .promo video{max-width:292px}
     .steps{grid-template-columns:1fr}
     .cta-box{padding:38px 24px;border-radius:20px}
     .cta-btn{font-size:14.4px;padding:16px 18px}
@@ -436,6 +448,7 @@
       </span>
     </a>
     <nav class="nav-links">
+      <a href="#promo">홍보영상</a>
       <a href="#arch">작동 구조</a>
       <a href="#links">준비 링크</a>
       <a href="#service">서비스</a>
@@ -513,6 +526,23 @@
     <div class="stat"><b>0원</b><span>추가 서버비(내 PC 구동 시)</span></div>
   </div>
 </div>
+
+<!-- ══════════ PROMO VIDEO ══════════ -->
+<section id="promo" class="promo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">59-SEC OVERVIEW</span>
+      <h2>59초로 보는 전체 구조</h2>
+      <p>트레이딩뷰 알림이 내 계좌의 주문이 되기까지를 한 편으로 정리했습니다. 누르면 바로 재생됩니다.</p>
+    </div>
+
+    <div class="promo-frame rv">
+      <video controls playsinline preload="metadata" poster="og-image.png" src="promo-shorts.mp4"
+             aria-label="아포피스 트레이딩 랩 59초 홍보영상"></video>
+    </div>
+    <p class="promo-cap rv">세로형 9:16 · 59초 · 소리 포함</p>
+  </div>
+</section>
 
 <!-- ══════════ PAIN ══════════ -->
 <section class="pain">
