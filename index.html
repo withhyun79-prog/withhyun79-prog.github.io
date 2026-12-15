@@ -211,6 +211,29 @@
   .flow-foot .sep{width:1px;height:34px;background:var(--line-soft)}
   .flow-foot p{font-size:13.2px;color:var(--ink-soft);max-width:620px;line-height:1.7}
 
+  /* prep links */
+  .links{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(6,11,20,0),rgba(9,16,28,.55) 40%,rgba(6,11,20,0))}
+  .linkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .linkcard{
+    display:flex;flex-direction:column;padding:24px 20px 22px;border-radius:16px;
+    border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.006));
+    transition:.26s ease;
+  }
+  .linkcard:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.36);box-shadow:0 22px 44px -24px rgba(0,0,0,.85)}
+  .linkcard .ln{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--gold-dim)}
+  .linkcard h3{font-size:16.5px;margin:11px 0 5px;letter-spacing:-.02em}
+  .linkcard .dom{font-family:var(--mono);font-size:11.6px;color:var(--gold);word-break:break-all}
+  .linkcard p{margin-top:12px;font-size:13px;color:var(--ink-soft);line-height:1.72}
+  .linkcard .go{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:6px;font-size:12.4px;color:var(--ink-mute);transition:.2s}
+  .linkcard:hover .go{color:var(--gold-bright)}
+  .linkcard .go svg{width:13px;height:13px}
+  .linknote{
+    margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline;
+    padding:18px 22px;border-radius:14px;border:1px dashed rgba(212,175,55,.28);
+    background:rgba(212,175,55,.035);font-size:12.9px;color:var(--ink-mute);line-height:1.72;
+  }
+  .linknote b{color:var(--gold-bright);font-weight:700}
+
   /* services */
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .svc{
@@ -370,6 +393,7 @@
     .stat:nth-child(2){border-right:none}
     .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-soft)}
     .svc .lead{min-height:auto}
+    .linkgrid{grid-template-columns:1fr 1fr}
     section{padding:70px 0}
   }
   @media (max-width:640px){
@@ -381,6 +405,7 @@
     .nav{height:66px}
     .hero-badge{font-size:12px;line-height:1.5;padding:7px 13px}
     .badges{grid-template-columns:1fr}
+    .linkgrid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .cta-box{padding:38px 24px;border-radius:20px}
     .cta-btn{font-size:14.4px;padding:16px 18px}
@@ -412,6 +437,7 @@
     </a>
     <nav class="nav-links">
       <a href="#arch">작동 구조</a>
+      <a href="#links">준비 링크</a>
       <a href="#service">서비스</a>
       <a href="#process">진행 절차</a>
       <a href="#trust">설계 원칙</a>
@@ -593,6 +619,53 @@
         실제 지연은 네트워크·증권사 게이트웨이 응답·호가 상황에 따라 달라집니다. 그래서 속도만이 아니라
         <b class="gold">끊겨도 사고가 나지 않는 구조</b>(연결 끊김 시 주문 중단, 미확인 주문 재전송 금지, 강제 청산 규칙)를 함께 설계합니다.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PREP LINKS ══════════ -->
+<section id="links" class="links">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">GET READY</span>
+      <h2>시작 전에 준비할 공식 사이트 4곳</h2>
+      <p>앞의 3단 구조에 쓰는 도구는 모두 각 사 공식 사이트에서 본인 명의로 준비합니다. 아래 링크는 새 탭에서 열립니다.</p>
+    </div>
+
+    <div class="linkgrid rv">
+      <a class="linkcard" href="https://kr.tradingview.com/" target="_blank" rel="noopener">
+        <span class="ln">STEP 01 · SIGNAL</span>
+        <h3>트레이딩뷰</h3>
+        <span class="dom">kr.tradingview.com</span>
+        <p>차트와 파인스크립트 전략을 만들고, 조건이 맞을 때 웹훅 알림이 나가도록 설정하는 곳입니다.</p>
+        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="linkcard" href="https://www.iprovest.com/" target="_blank" rel="noopener">
+        <span class="ln">STEP 02 · ACCOUNT</span>
+        <h3>교보증권</h3>
+        <span class="dom">www.iprovest.com</span>
+        <p>계좌 개설과 OpenAPI·파생 DMA 신청 창구. 자동주문에 쓸 계좌와 인증 수단을 여기서 준비합니다.</p>
+        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="linkcard" href="https://openapi.dbsec.co.kr/" target="_blank" rel="noopener">
+        <span class="ln">STEP 03 · API KEY</span>
+        <h3>DB증권 OPEN API</h3>
+        <span class="dom">openapi.dbsec.co.kr</span>
+        <p>오픈API 사용신청·가이드·테스트베드·개발자 콘솔. API 키는 본인 계정에서 직접 발급받습니다.</p>
+        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="linkcard" href="https://telegram.org/" target="_blank" rel="noopener">
+        <span class="ln">STEP 04 · NOTIFY</span>
+        <h3>텔레그램</h3>
+        <span class="dom">telegram.org</span>
+        <p>별도 서버 없이 알림을 받고, 주문 승인과 체결 리포트를 주고받는 메신저·봇입니다.</p>
+        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+
+    <div class="linknote rv">
+      <span>※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
+      <span>상담 창구(텔레그램 · 오픈채팅) 링크는 확정되는 대로 이 페이지에 연결됩니다.</span>
     </div>
   </div>
 </section>
