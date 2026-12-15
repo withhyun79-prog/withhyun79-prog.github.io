@@ -239,19 +239,27 @@
     border:1px solid rgba(212,175,55,.3);background:rgba(212,175,55,.07);
     padding:3px 9px;border-radius:999px;line-height:1.55;
   }
-  .scope{
-    display:flex;flex-direction:column;gap:10px;margin-top:18px;
-    padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.022);
-  }
-  .scope b{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
-  .scope .items{display:flex;flex-direction:column;gap:8px}
-  .scope .items span{
-    display:block;font-size:12.7px;color:var(--ink);line-height:1.65;
-    border:1px solid rgba(212,175,55,.2);background:rgba(212,175,55,.05);
-    padding:9px 13px;border-radius:10px;
-  }
-  .scope .items span b{font-family:var(--font);font-size:12.7px;letter-spacing:0;text-transform:none;color:var(--gold-bright);margin-right:8px}
-  .scope .scope-note{font-size:12.4px;color:var(--ink-mute);line-height:1.7}
+  /* support tables */
+  .ptables{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;align-items:start}
+  .ptable-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.006));min-width:0}
+  .ptable-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02);min-width:0}
+  .ptable-h b{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(212,175,55,.3);border-radius:6px;padding:2px 7px}
+  .ptable-h span{font-size:13.6px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.35}
+  .ptable{width:100%;border-collapse:collapse}
+  .ptable thead th{padding:10px 14px;text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink-mute);font-weight:600;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+  .ptable tbody th,.ptable tbody td{padding:10px 14px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle}
+  .ptable tbody tr:first-child th,.ptable tbody tr:first-child td{border-top:0}
+  .ptable tbody th{font-size:12.6px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .ptable tbody th small{display:block;font-family:var(--font);font-size:10.8px;font-weight:500;color:var(--ink-mute);margin-top:2px;white-space:normal}
+  .ptable tbody td{font-size:12.6px;color:var(--ink-soft);line-height:1.45}
+  .ptable td .o,.ptable td .x,.ptable td .m{font-family:var(--mono);font-weight:800;font-size:13px;margin-right:5px}
+  .ptable td.yes .o{color:var(--green)}
+  .ptable td.no .x{color:#ff8f8f}
+  .ptable td.na .m{color:var(--ink-mute)}
+  .ptable td small{display:block;font-family:var(--font);font-size:10.6px;color:var(--ink-mute);line-height:1.45;margin-top:2px;white-space:normal}
+  .ptable-f{margin:0;padding:11px 14px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-mute);line-height:1.6}
+  .ptable-note{margin-top:14px;font-size:12.3px;color:var(--ink-mute);line-height:1.75}
+  @media (max-width:1000px){.ptables{grid-template-columns:1fr}}
   .linkcard .mods{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-mute);line-height:1.6}
   .linkcard .off{
     display:inline-flex;align-items:center;margin-top:9px;width:fit-content;
@@ -725,14 +733,37 @@
       </a>
     </div>
 
-    <div class="scope rv">
-      <b>지원 범위</b>
-      <div class="items">
-        <span><b>교보증권</b>국내주식 · 국내선물옵션 (OpenAPI · 윈도우 C/C++ 모듈) <span class="no">— 해외주식·해외선물옵션 미지원</span></span>
-        <span><b>DB증권</b>국내주식(ETF·ETN·ELW) · 해외주식(미국) · 국내선물옵션 · 해외선물옵션 · 장내채권 (REST/WebSocket OpenAPI)</span>
+    <div class="ptables rv">
+      <div class="ptable-wrap">
+        <div class="ptable-h"><b>표 1</b><span>증권사 OpenAPI 지원 상품</span></div>
+        <table class="ptable">
+          <thead><tr><th>상품</th><th>교보증권</th><th>DB증권</th></tr></thead>
+          <tbody>
+            <tr><th>국내주식</th><td class="yes"><span class="o">O</span>가능<small>ETF 포함</small></td><td class="yes"><span class="o">O</span>가능<small>ETF · ETN · ELW</small></td></tr>
+            <tr><th>국내선물옵션</th><td class="yes"><span class="o">O</span>가능</td><td class="yes"><span class="o">O</span>가능<small>주간 · 야간</small></td></tr>
+            <tr><th>해외주식</th><td class="no"><span class="x">X</span>미지원</td><td class="yes"><span class="o">O</span>가능<small>미국만</small></td></tr>
+            <tr><th>해외선물옵션</th><td class="no"><span class="x">X</span>미지원</td><td class="yes"><span class="o">O</span>가능<small>실계좌 전용</small></td></tr>
+            <tr><th>장내채권</th><td class="na"><span class="m">—</span>확인 전</td><td class="yes"><span class="o">O</span>가능</td></tr>
+            <tr><th>연결 방식</th><td style="font-size:11.5px">OpenAPI · 윈도우 C/C++ 모듈</td><td style="font-size:11.5px">REST / WebSocket</td></tr>
+          </tbody>
+        </table>
+        <p class="ptable-f">교보증권은 <b>국내 전용</b> — 해외주식·해외선물옵션은 DB증권으로 구성합니다.</p>
       </div>
-      <span class="scope-note">해외주식·해외선물옵션은 <b>DB증권</b>에서 구성합니다(교보증권 OpenAPI는 국내 전용). 증권사·계좌·상품별 지원 범위가 달라, 상담에서 사용 중인 계좌 기준으로 최종 구성을 확정합니다. DB증권 해외선물옵션은 실계좌에서만 가능합니다.</span>
+
+      <div class="ptable-wrap">
+        <div class="ptable-h"><b>표 2</b><span>암호화폐 거래소 API 지원 상품</span></div>
+        <table class="ptable">
+          <thead><tr><th>거래소</th><th>현물</th><th>선물</th></tr></thead>
+          <tbody>
+            <tr><th>국내<small>코인원 · 업비트 · 빗썸</small></th><td class="yes"><span class="o">O</span>가능</td><td class="no"><span class="x">X</span>미지원</td></tr>
+            <tr><th>해외<small>바이낸스 · OKX · 바이비트</small></th><td class="yes"><span class="o">O</span>가능</td><td class="yes"><span class="o">O</span>가능<small>선물 포함</small></td></tr>
+          </tbody>
+        </table>
+        <p class="ptable-f">트레이딩뷰 시그널(웹훅) 연동 가능 · 증권사 OpenAPI와 <b>별도 트랙</b>입니다.</p>
+      </div>
     </div>
+
+    <p class="ptable-note rv">※ 증권사·계좌·상품별 지원 범위가 달라, 상담에서 사용 중인 계좌 기준으로 최종 구성을 확정합니다. DB증권 해외선물옵션은 실계좌에서만 가능하고, 거래소 API 키는 본인 계정에서 <b>주문 권한만</b> 발급(출금 권한 제외)하며 키는 고객님 PC·서버 밖으로 나가지 않습니다. 국내 거래소는 원화 입출금 계좌·실명 확인이 먼저 필요합니다.</p>
 
     <div class="linknote rv">
       <span>※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
@@ -939,7 +970,7 @@
         </details>
         <details class="faq">
           <summary>해외선물·옵션도 가능한가요?</summary>
-          <div class="ans">증권사 API의 지원 범위에 따릅니다. 예를 들어 해외선물옵션은 지원 증권사가 제한적이고, 시세는 유료 신청이 필요한 경우가 있습니다. 야간 세션 자동화는 <b>장 운영 시간·휴장일·증거금 규칙</b>까지 함께 설계해야 안전하므로, 이 부분은 상담에서 구체적으로 확인합니다.</div>
+          <div class="ans">증권사 API의 지원 범위에 따릅니다. 예를 들어 해외선물옵션은 지원 증권사가 제한적이고(교보증권은 국내 전용, 해외는 DB증권), 시세는 유료 신청이 필요한 경우가 있습니다. 야간 세션 자동화는 <b>장 운영 시간·휴장일·증거금 규칙</b>까지 함께 설계해야 안전하므로, 이 부분은 상담에서 구체적으로 확인합니다. 증권사 계좌가 아니어도 <b>암호화폐 거래소 API</b>(국내 코인원·업비트·빗썸 / 해외 바이낸스·OKX·바이비트)로 같은 방식의 자동주문을 구성할 수 있습니다.</div>
         </details>
       </div>
     </div>
