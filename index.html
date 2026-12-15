@@ -174,6 +174,7 @@
   section{padding:96px 0;position:relative}
   .sec-head{max-width:720px;margin-bottom:52px}
   .sec-head h2{font-size:clamp(26px,3.3vw,40px);margin-top:16px}
+  .sec-head.wide{max-width:900px}
   .sec-head p{margin-top:16px;color:var(--ink-soft);font-size:16.5px;line-height:1.8}
 
   /* pain */
@@ -837,7 +838,7 @@
 <!-- ══════════ SERVICES : 3단계 ══════════ -->
 <section id="service">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv wide">
       <span class="eyebrow">SERVICE LINE-UP · 3 STAGES</span>
       <h2>1·2·3단계 — 지금 맞는 단계를 골라 시작하세요</h2>
       <p>같은 실행 엔진을 쓰는 세 단계입니다. 1단계(트레이딩뷰 연동)로 시작해 2단계(증권사 API 단독), 3단계(DMA 직결)로 올라가도 새로 만드는 부분이 줄어듭니다. <b class="gold">아래 카드를 누르면</b> 그 단계의 상담 문의 문구가 바로 아래에 채워집니다.</p>
@@ -845,7 +846,7 @@
 
     <figure class="tvfig rv">
       <div class="tvfig-bar"><i></i><i></i><i></i><span class="tfu">tradingview.com/chart — 공개 차트(비로그인)</span><span class="tfl">CHART</span></div>
-      <img src="assets/tv-chart.png" width="1600" height="788" alt="트레이딩뷰 차트 화면 예시 — 캔들·거래량이 표시된 1시간 차트" loading="lazy" decoding="async">
+      <img src="assets/tv-chart.png" width="1600" height="788" alt="트레이딩뷰 차트 화면 예시 — 캔들·거래량이 표시된 1시간 차트" decoding="async">
       <figcaption>
         <b>1단계의 출발점 — 트레이딩뷰 차트와 알림</b>
         차트 위 전략(파인스크립트)이 조건을 만족하면 JSON 웹훅이 나가고, 그 신호가 증권사·거래소 API 주문으로 이어집니다. (화면 예시: BTCUSDT 1시간 · 참고용 데이터)
@@ -974,7 +975,7 @@
           <div class="who">— 아포피스 트레이딩 랩 · 대표 컨설턴트</div>
         </div>
         <div class="stacklist">
-          <span>Pine Script v5/v6</span><span>Webhook / JSON</span><span>Telegram Bot API</span>
+          <span>Pine Script v5/v6</span><span>Webhook / JSON</span><span>FEP · 주문 세션</span>
           <span>Python</span><span>C / C++</span><span>REST · WebSocket</span>
           <span>Windows · Linux</span><span>VPS · 전용 장비</span><span>PTP 시간 동기</span>
         </div>
