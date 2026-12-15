@@ -299,8 +299,8 @@
   .shot-lead .ld{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-top:9px}
   .shot-lead b{color:var(--gold-bright);font-weight:700}
   .shot-group{display:grid;gap:18px;margin:0 0 16px}
-  .shot-row{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;align-items:stretch}
-  .shot-side{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .shot-row{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;align-items:start}
+  .shot-side{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));padding:22px 24px;display:flex;flex-direction:column;gap:14px}
   .shot-side .ssh{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
   .shot-side .ssul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
   .shot-side .ssul li{font-size:13.2px;color:var(--ink-soft);line-height:1.72;padding-left:16px;position:relative}
@@ -904,7 +904,7 @@
             <li><b>웹훅 URL</b> — 트레이딩뷰가 신호를 쏘는 곳. 이 주소로 JSON POST가 도착하고, 받는 쪽이 제가 만든 웹훅 수신 서버입니다.</li>
             <li><b>얼럿 조건</b> — 파인스크립트 전략이 조건을 만족한 순간 1회 발생. 신호가 몰려도 중복·재전송은 수신 서버에서 걸러냅니다.</li>
             <li><b>이메일 보내기</b> — 알림 사본을 메일로도 남겨 두는 보조 옵션. 장애 때 추적용입니다.</li>
-            <li><b>그 다음</b> — 들어온 신호는 ③의 <em>Strategy Settings</em>에 적힌 수량·비율·매수·매도 규칙으로 바뀌여 주문이 됩니다.</li>
+            <li><b>그 다음</b> — 들어온 신호는 ③의 <em>Strategy Settings</em>에 적힌 수량·비율·매수·매도 규칙으로 바뀌어 주문이 됩니다.</li>
           </ul>
           <p class="ssfoot">주소는 마스킹했습니다. 실제 주소는 고객님 PC·서버의 수신 주소가 들어가고, 그 밖으로 나가지 않습니다.</p>
         </div>
