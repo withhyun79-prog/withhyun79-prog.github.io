@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>트레이딩뷰 × 증권사 API 자동매매 구축 | 20년 여의도 증권사 경력 기술 컨설팅</title>
-<meta name="description" content="트레이딩뷰 알림을 텔레그램·웹훅 브릿지로 받아 내 PC·서버의 증권사 OpenAPI로 주문까지. 20년 여의도 증권사 경력·금융투자 자격 보유 전문가가 직접 설계하는 맞춤형 자동매매 프로그램 및 API 브릿지 구축·기술 컨설팅.">
+<title>트레이딩뷰 × 증권사 API 자동매매 구축 | 웹훅 → 증권사 OpenAPI 실행 브릿지</title>
+<meta name="description" content="트레이딩뷰 알림을 텔레그램·웹훅 브릿지로 받아 내 PC·서버의 증권사 OpenAPI로 주문까지. 웹훅 수신 → 주문 규격 변환 → API 호출 구간을 직접 설계·구축하는 맞춤형 자동매매 프로그램 및 API 브릿지 기술 컨설팅. 킬스위치·중복주문 방지·연결 끊김 대응 포함.">
 <meta name="keywords" content="트레이딩뷰 자동매매, TradingView webhook, 증권사 API, OpenAPI 자동매매, 텔레그램 자동매매, 파인스크립트, 교보증권 API, DB증권 API, 자동매매 프로그램 제작, DMA 컨설팅">
 <meta property="og:title" content="차트는 트레이딩뷰에서, 주문은 내 계좌에서 — 0.1초 자동매매 브릿지 구축">
-<meta property="og:description" content="20년 여의도 증권사 경력 전문가가 직접 설계하는 맞춤형 자동매매 프로그램·증권사 API 브릿지 구축 및 기술 컨설팅.">
+<meta property="og:description" content="트레이딩뷰 웹훅을 증권사 OpenAPI 주문으로 잇는 실행 브릿지. 킬스위치·중복주문 방지·24/7 무인 감시까지 붙여 구축하는 기술 컨설팅.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://withhyun79-prog.github.io/">
 <meta property="og:site_name" content="아포피스 트레이딩 랩">
@@ -414,7 +414,7 @@
       <a href="#arch">작동 구조</a>
       <a href="#service">서비스</a>
       <a href="#process">진행 절차</a>
-      <a href="#trust">전문성</a>
+      <a href="#trust">설계 원칙</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="nav-cta" href="#contact">상담 문의</a>
@@ -427,7 +427,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-badge">
-        <span class="dot"></span> 20년 여의도 증권사 경력 · 금융투자 자격 보유
+        <span class="dot"></span> 웹훅 → OpenAPI 실시간 브릿지 · 킬스위치 내장
       </div>
       <h1>
         차트는 트레이딩뷰에서,
@@ -436,7 +436,7 @@
       <p class="hero-sub">
         파인스크립트 알림 하나로 <strong>내 PC·서버의 증권사 OpenAPI가 주문까지</strong> 처리합니다.
         별도 서버 비용 없이 텔레그램 브릿지부터 시작하고, 필요하면 고속 실행 엔진까지.
-        <strong>20년 현업 경력의 전문가가 직접 설계·구축</strong>하는 자동매매 프로그램 및 API 브릿지 기술 컨설팅입니다.
+        <strong>웹훅 수신 → 주문 규격 변환 → API 호출</strong>까지 구간을 나눠 직접 설계·구축하는 자동매매 프로그램 및 API 브릿지 기술 컨설팅입니다.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">무료 상담 문의하기 →</a>
@@ -481,10 +481,10 @@
 <!-- ══════════ STATS ══════════ -->
 <div class="stats">
   <div class="wrap stats-in">
-    <div class="stat"><b>20년</b><span>증권사 현업 경력</span></div>
-    <div class="stat"><b>4종</b><span>금융투자 전문 자격</span></div>
     <div class="stat"><b>3+</b><span>국내 증권사 OpenAPI 연동</span></div>
     <div class="stat"><b>0.1초</b><span>시그널→주문 목표 설계</span></div>
+    <div class="stat"><b>24/7</b><span>무인 감시·자동 재연결</span></div>
+    <div class="stat"><b>0원</b><span>추가 서버비(내 PC 구동 시)</span></div>
   </div>
 </div>
 
@@ -697,17 +697,17 @@
 <section id="trust" class="trust">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">CREDENTIALS</span>
-      <h2>구조를 아는 사람이 설계합니다</h2>
-      <p>자동매매는 코드만의 문제가 아닙니다. 주문이 거래소까지 가는 경로, 증권사 시스템의 제약, 장 시작·마감의 규칙을 아는 사람이 설계해야 사고가 줄어듭니다.</p>
+      <span class="eyebrow">STRUCTURE FIRST</span>
+      <h2>구조를 아는 설계가 사고를 줄입니다</h2>
+      <p>자동매매는 코드만의 문제가 아닙니다. 주문이 거래소까지 가는 경로, 증권사 시스템의 제약, 장 시작·마감의 규칙까지 확인한 설계여야 사고가 줄어듭니다.</p>
     </div>
 
     <div class="trust-grid">
       <div class="rv">
         <div class="quotebox">
           <p>“차트에서 신호가 나왔을 때, 그 신호를 <b class="gold">내 계좌의 주문</b>으로 옮기는 마지막 구간을 직접 만듭니다. 화려한 수익률 대신, <b class="gold">꺼지지 않고 사고 안 나는 실행 구조</b>를 먼저 봅니다.”</p>
-          <p>해운사 외환·파생에서 시작해 증권사에서 20년, 그중 파생·API·자동주문 업무를 오래 다뤘습니다.
-             지금은 개인사업자로 프로그램 개발·기술 컨설팅을 하고 있습니다.</p>
+          <p>웹훅 수신, 주문 규격 변환, 증권사 API 호출, 체결 확인과 재시도까지 — 각 구간을 나눠 만들고
+             구간마다 로그와 안전장치를 붙입니다. 지금은 개인사업자로 프로그램 개발·기술 컨설팅을 하고 있습니다.</p>
           <div class="who">— 아포피스 트레이딩 랩 · 대표 컨설턴트</div>
         </div>
         <div class="stacklist">
@@ -719,19 +719,19 @@
 
       <div class="badges rv">
         <div class="badge">
-          <span class="ic">CAREER</span>
-          <b>20년 증권사 현업</b>
-          <span>외환·파생부터 국내 주식·선물옵션 주문 업무까지</span>
+          <span class="ic">BRIDGE</span>
+          <b>웹훅 → OpenAPI 실시간 브릿지</b>
+          <span>트레이딩뷰 알림(JSON)을 받아 증권사 주문 규격으로 변환·전송</span>
         </div>
         <div class="badge">
-          <span class="ic">LICENSE</span>
-          <b>금융투자 자격 4종</b>
-          <span>투자자산운용사 · 증권투자자문사 · 펀드투자자문사 · 파생투자자문사</span>
+          <span class="ic">LATENCY</span>
+          <b>0.1초 목표 저지연 설계</b>
+          <span>PTP 시간 동기 · 비동기 큐 · 중복 전송 차단</span>
         </div>
         <div class="badge">
           <span class="ic">API</span>
-          <b>증권사 OpenAPI 실전 연동</b>
-          <span>교보증권 파생 · DB증권 OpenAPI · 유안타 등 국내 증권사 API 구조 경험</span>
+          <b>증권사 OpenAPI 연동</b>
+          <span>국내 증권사 규격 분석 → 모의계좌 검증 → 최소 수량 실계좌 이관</span>
         </div>
         <div class="badge">
           <span class="ic">SAFETY</span>
