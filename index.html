@@ -480,6 +480,7 @@
   .cta-btn:hover{transform:translateY(-2px)}
   .cta-btn.alt{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line-soft);box-shadow:none}
   .cta-btn.alt:hover{background:rgba(255,255,255,.09);border-color:rgba(212,175,55,.34)}
+  button.cta-btn{width:100%;font-family:inherit;font-size:15.4px;text-align:left;cursor:pointer}
   .cta-small{font-size:12.4px;color:var(--ink-mute);line-height:1.7;margin-top:4px}
   .contact-open{
     display:none;margin-top:4px;padding:18px 20px 20px;border-radius:14px;
@@ -585,7 +586,7 @@
       <a href="#trust">설계 원칙</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="#contact">상담 문의</a>
+    <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
   </div>
 </header>
@@ -608,7 +609,7 @@
         세 단계 모두 웹훅 수신 → 주문 규격 변환 → API 호출 → 체결 확인을 같은 실행 엔진으로 처리하는 자동매매 개발·기술 컨설팅입니다.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">무료 상담 문의하기 →</a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">무료 상담 문의하기 →</a>
         <a class="btn btn-ghost" href="#arch">작동 구조 보기</a>
       </div>
       <p class="hero-note">
@@ -862,7 +863,7 @@
 
     <div class="linknote rv">
       <span>※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
-      <span>상담 창구(텔레그램 · 오픈채팅) 링크는 확정되는 대로 이 페이지에 연결됩니다.</span>
+      <span>상담은 <b>상담 신청서(구글폼)로 24시간 접수</b>합니다. 아래 상담 문의 버튼에서 바로 작성할 수 있습니다.</span>
     </div>
   </div>
 </section>
@@ -980,7 +981,7 @@
 위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.</textarea>
         </div>
         <div class="ss-side">
-          <a class="ss-cta" href="#contact">이 단계로 상담 문의 →</a>
+          <a class="ss-cta" id="ssCta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99" target="_blank" rel="noopener">이 단계로 상담 문의 →</a>
           <p class="ss-note">문의 문구를 상담 창구에 붙여 넣으면 그 단계 기준으로 범위·일정·비용을 정리해 회신드립니다. 계좌번호·비밀번호·API 키는 요청하지 않습니다.</p>
         </div>
       </div>
@@ -1152,15 +1153,14 @@
           </p>
         </div>
         <div class="cta-actions">
-          <!-- ▼ 상담 주소가 확정되면 아래 두 버튼의 href만 실제 텔레그램/오픈채팅 주소로 바꾸면 됩니다 ▼ -->
-          <a class="cta-btn" href="#" data-contact="telegram">
-            <span>텔레그램으로 문의</span><span>→</span>
+          <a class="cta-btn" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">
+            <span>상담 신청서 작성하기</span><span>→</span>
           </a>
-          <a class="cta-btn alt" href="#" data-contact="openchat">
-            <span>오픈채팅방 입장</span><span>→</span>
-          </a>
-          <p class="cta-small">상담 창구(텔레그램 · 오픈채팅)는 지금 열고 있습니다. 열리는 대로 이 버튼에서 바로 대화를 시작할 수 있습니다.</p>
-          <div class="contact-open" id="contactOpen">
+          <button type="button" class="cta-btn alt" id="ctaCopy">
+            <span>문의 문구 복사하기</span><span>⧉</span>
+          </button>
+          <p class="cta-small">상담은 <b>24시간 상담 접수 가능</b>합니다 — 구글폼 5문항(1분)을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 아래 문구를 복사해 신청서에 붙여 넣으면 범위·일정·비용 정리가 빨라집니다.</p>
+          <div class="contact-open on" id="contactOpen">
             <p class="co-stage" id="coStage">선택한 단계 · 1단계: 트레이딩뷰 연동</p>
             <b>먼저 정리해 두시면 상담이 빨라집니다</b>
             <ol>
@@ -1193,8 +1193,8 @@
       </div>
       <div class="foot-meta">
         <b>운영</b> 랩쳐아포피스 (개인사업자)<br>
-        <b>문의</b> 텔레그램 · 오픈채팅 상담 채널 (페이지에서 연결)<br>
-        <b>응답</b> 평일 09:00–20:00 (접수 후 순차 회신)
+        <b>문의</b> 상담 신청서(구글폼) — 24시간 접수<br>
+        <b>응답</b> 남겨 주신 연락처로 24시간 안에 회신
       </div>
     </div>
     <div class="foot-bottom">
@@ -1250,36 +1250,36 @@
     }
   });
 
-  // 상담 창구: 주소가 연결되기 전에는 준비 사항 안내를 열어 둡니다
-  var contactPanel = document.getElementById('contactOpen');
-  document.querySelectorAll('[data-contact]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var href = a.getAttribute('href');
-      if (!href || href === '#') {
-        e.preventDefault();
-        if (contactPanel) {
-          contactPanel.classList.add('on');
-          contactPanel.scrollIntoView({block:'nearest'});
-        }
-      }
-    });
+  // 상담: 모든 문의 버튼은 구글폼 접수서로 연결합니다 (새 창). 아래 복사 버튼은 선택 단계 문구를 복사합니다.
+  var ctaCopy = document.getElementById('ctaCopy');
+  if (ctaCopy) ctaCopy.addEventListener('click', function(){
+    if (!copyBtn || !ssText) return;
+    ssText.removeAttribute('readonly');
+    ssText.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    ssText.setAttribute('readonly', 'readonly');
+    var lab = ctaCopy.querySelector('span');
+    if (lab) { lab.textContent = '복사됨 ✓'; setTimeout(function(){ lab.textContent = '문의 문구 복사하기'; }, 2200); }
   });
 
   // ── 서비스 3단계 선택 ──────────────────────────────
   var STAGES = {
     '1': {
+      form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99',
       name: '1단계: 트레이딩뷰 연동',
       meta: '입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)',
       desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈은 직접 개발해 현재 구동 중인 실제 화면입니다.',
       text: '[1단계 · 트레이딩뷰 연동] 상담 신청합니다.\n\n· 증권사 / 거래소: (예: 교보증권 / 업비트)\n· 거래 상품: (국내주식 / 선물옵션 / 해외 / 현물)\n· 트레이딩뷰 전략: (지표·전략 이름과 진입·청산 조건 2~3줄)\n· 원하는 방식: 알림만 받고 직접 주문 / 자동 주문 / 완전 무인\n· 운영 환경: 집 PC / 상시 켜두는 미니PC·서버\n\n위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.'
     },
     '2': {
+      form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=2%EB%8B%A8%EA%B3%84%20%C2%B7%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20API%20%EB%8B%A8%EB%8F%85%20%EA%B5%AC%EC%B6%95',
       name: '2단계: 증권사 API 단독',
       meta: '전업·자체로직 · 범위에 따라 2~6주',
       desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 교보증권 OpenAPI 주문 모듈이 직접 개발해 구동 중인 실제 화면입니다.',
       text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 국내선물옵션 / 해외선물옵션 / 장내채권)\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
     },
     '3': {
+      form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=3%EB%8B%A8%EA%B3%84%20%C2%B7%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20DMA%20%EC%A7%81%EA%B2%B0',
       name: '3단계: 증권사 DMA 직결',
       meta: '초고속·전문가/법인 · 프로젝트별 협의',
       desc: 'FEP·주문 세션 직결, 초저지연(C/C++) 주문·청산·킬스위치 아키텍처와 거래소 동시호가·장중 고속 매매를 설계·검증하는 기술 컨설팅입니다. 개발팀과 함께 지연 구간을 측정하고 병목을 정리합니다.',
@@ -1293,6 +1293,8 @@
   var ssText = document.getElementById('ssText');
   var copyBtn = document.getElementById('copyBtn');
   var coStage = document.getElementById('coStage');
+  var ssCta = document.getElementById('ssCta');
+  var ctaForm = document.getElementById('ctaForm');
 
   function pickStage(key){
     var d = STAGES[key];
@@ -1310,6 +1312,8 @@
       ssText.scrollTop = 0;
     }
     if (coStage) coStage.textContent = '선택한 단계 · ' + d.name;
+    if (ssCta && d.form) ssCta.setAttribute('href', d.form);
+    if (ctaForm && d.form) ctaForm.setAttribute('href', d.form);
     if (copyBtn) { copyBtn.textContent = '복사'; copyBtn.classList.remove('done'); }
   }
 
