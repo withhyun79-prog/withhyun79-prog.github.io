@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자동매매 개발 컨설팅 | 트레이딩뷰 연동 · 증권사 API 단독 구축 · DMA 직결</title>
-<meta name="description" content="① 트레이딩뷰 연동(증권사·암호화폐 API) · ② 증권사 API 단독 구축 · ③ 증권사 DMA 직결 — 세 갈래를 통합한 자동매매 개발 컨설팅. 웹훅 수신 → 주문 규격 변환 → API 호출 구간을 직접 설계·구축하고 킬스위치·중복주문 방지·연결 끊김 대응까지 붙입니다. 대표 검증 전략 5종(지수선물 ORB·코스피200 조건부 양매수·중기 추세추종·코인 4H 추세·펀딩비 캐리)과 실행·전략·리스크·검증 4탭 통합 UI, 스마트 분할 청산·2단 킬스위치·워크포워드/몬테카를로 시뮬레이터 포함.">
-<meta name="keywords" content="트레이딩뷰 자동매매, TradingView webhook, 증권사 API, OpenAPI 자동매매, 파인스크립트, 교보증권 API, DB증권 API, 유안타증권 티레이더 Open API, 자동매매 프로그램 제작, DMA 컨설팅, 지수선물 ORB, 변동성 돌파, 코스피200 옵션 양매수, 일목균형표 추세추종, 코인 선물 API, 바이낸스 선물 API, 바이비트 API, 펀딩비 캐리, 델타 뉴트럴, 킬스위치, 워크포워드 백테스트, 몬테카를로 시뮬레이션">
+<meta name="description" content="① 트레이딩뷰 연동(증권사·암호화폐 API) · ② 증권사 API 단독 구축 · ③ 증권사 DMA 직결 — 세 갈래를 통합한 자동매매 개발 컨설팅. 웹훅 수신 → 주문 규격 변환 → API 호출 구간을 직접 설계·구축하고 킬스위치·중복주문 방지·연결 끊김 대응까지 붙입니다. 대표 검증 전략 9종(국내 파생 3·코인 2·국내주식 2·미국주식 2)과 실행·전략·리스크·검증 4탭 통합 UI, 스마트 분할 청산·2단 킬스위치·워크포워드/몬테카를로 시뮬레이터 포함. 구축 범위를 공개한 3단 투명 가격표(트레이딩뷰 웹훅 39만~250만 원 · 전용 API 풀스택 1,000만 원~ · 초고속 DMA 인프라 2,000만 원~).">
+<meta name="keywords" content="트레이딩뷰 자동매매, TradingView webhook, 증권사 API, OpenAPI 자동매매, 파인스크립트, 교보증권 API, DB증권 API, 유안타증권 티레이더 Open API, 자동매매 프로그램 제작, DMA 컨설팅, 지수선물 ORB, 변동성 돌파, 코스피200 옵션 양매수, 일목균형표 추세추종, 코인 선물 API, 바이낸스 선물 API, 바이비트 API, 펀딩비 캐리, 델타 뉴트럴, 킬스위치, 워크포워드 백테스트, 몬테카를로 시뮬레이션, 한국투자증권 KIS OpenAPI, 키움증권 OpenAPI, 국내주식 자동매매, 미국주식 자동매매, 일목균형표 변동성 돌파, 신고가 스윙, 개장 30분 ORB, 듀얼 모멘텀 ETF 로테이션, 자동매매 구축 비용, 가격표">
 <meta property="og:title" content="트레이딩뷰 연동 · 증권사 API 단독 구축 · DMA 직결 — 자동매매 개발 컨설팅">
 <meta property="og:description" content="트레이딩뷰 연동부터 증권사 API 단독 구축, 증권사 DMA 직결까지 — 같은 실행 엔진으로 3단계를 받는 자동매매 개발 컨설팅. 킬스위치·중복주문 방지·24/7 무인 감시 포함.">
 <meta property="og:type" content="website">
@@ -607,6 +607,42 @@
     .mcard{padding:20px 18px 18px}
   }
 
+  /* ---------- transparent pricing (3 tiers) ---------- */
+  .pricing{border-top:1px solid var(--line-soft);background:rgba(255,255,255,.012)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .pcard{display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:18px;border:1px solid var(--line);min-width:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.008));position:relative;overflow:hidden;transition:.26s ease}
+  .pcard::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,210,122,.55),transparent)}
+  .pcard:hover{border-color:rgba(212,175,55,.4);transform:translateY(-3px);box-shadow:0 24px 52px -28px rgba(0,0,0,.85)}
+  .pcard.is-feat{border-color:rgba(212,175,55,.42);background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(255,255,255,.01));box-shadow:0 0 0 1px rgba(212,175,55,.1) inset}
+  .p-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:22px}
+  .p-tier{font-family:var(--mono);font-size:10.4px;letter-spacing:.12em;color:var(--gold)}
+  .p-badge{font-size:10.6px;font-weight:800;color:var(--green);border:1px solid rgba(61,220,151,.32);background:rgba(61,220,151,.08);padding:3px 9px;border-radius:999px;line-height:1.5}
+  .pcard h3{margin-top:12px;font-size:19.5px;line-height:1.36;letter-spacing:-.03em}
+  .pcard .p-what{margin-top:10px;font-size:13.2px;color:var(--ink-soft);line-height:1.75}
+  .p-amount{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .p-amount .pv{display:block;font-family:var(--mono);font-size:clamp(19px,2.1vw,24px);font-weight:700;color:var(--gold-bright);letter-spacing:-.02em;line-height:1.34;overflow-wrap:anywhere}
+  .p-amount .pu{display:block;margin-top:5px;font-size:11.8px;font-weight:700;color:var(--ink-mute);letter-spacing:.01em}
+  .p-list{margin-top:16px;display:grid;gap:8px}
+  .p-list li{font-size:12.5px;color:var(--ink-mute);line-height:1.66;padding-left:14px;position:relative}
+  .p-list li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
+  .p-list li b{color:var(--ink-soft);font-weight:700}
+  .pplan{margin-top:16px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.22)}
+  .pplan-row{padding:11px 13px;border-bottom:1px solid var(--line-soft)}
+  .pplan-row:last-child{border-bottom:none}
+  .pplan-row b{display:block;font-size:12.4px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .pplan-row .v{display:block;margin-top:3px;font-family:var(--mono);font-size:12.4px;font-weight:700;color:var(--gold-bright);overflow-wrap:anywhere}
+  .pplan-row small{display:block;margin-top:4px;font-size:11.2px;color:var(--ink-mute);line-height:1.6}
+  .pcard .p-cta{margin-top:auto;padding-top:18px}
+  .pcard .p-cta a{display:inline-flex;align-items:center;gap:7px;font-size:12.8px;font-weight:800;color:var(--gold-bright);
+    border:1px solid rgba(212,175,55,.34);background:rgba(212,175,55,.07);border-radius:999px;padding:9px 16px;transition:.2s}
+  .pcard .p-cta a:hover{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.55)}
+  .pnote{margin-top:20px;display:flex;flex-direction:column;gap:6px;padding:18px 22px;border-radius:14px;
+    border:1px dashed rgba(212,175,55,.26);background:rgba(212,175,55,.03);font-size:12.4px;color:var(--ink-mute);line-height:1.75}
+  .pnote b{color:var(--gold-bright);font-weight:700}
+  @media (max-width:1000px){.price-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.pcard{padding:22px 18px 20px}.pcard h3{font-size:18px}}
+
   /* ---------- language switch (KR | EN) ---------- */
   .lang-sw{
     display:inline-flex;align-items:center;gap:1px;flex:none;
@@ -777,6 +813,7 @@
       <a href="#models" data-i18n="nav.models">대표 전략</a>
       <a href="#links" data-i18n="nav.links">준비 링크</a>
       <a href="#service" data-i18n="nav.service">서비스</a>
+      <a href="#pricing" data-i18n="nav.pricing">가격표</a>
       <a href="#process" data-i18n="nav.process">진행 절차</a>
       <a href="#trust" data-i18n="nav.trust">설계 원칙</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
@@ -1002,9 +1039,9 @@
   <div class="wrap">
     <div class="sec-head rv wide">
       <span class="eyebrow">VERIFIED STRATEGY ARCHITECTURE</span>
-      <h2 data-i18n="models.h2">대표 검증 전략 5종, 국내 파생 3종과 해외 코인 2종</h2>
+      <h2 data-i18n="models.h2">대표 검증 전략 9종 — 국내 파생 3 · 코인 2 · 국내주식 2 · 미국주식 2</h2>
       <p data-i18n="models.p">실전에서 검증해 둔 구조 중 지금도 기준으로 쓰는 대표 레퍼런스 모델입니다. 매매를 대신해 드리는 상품이 아니라,
-        고객님의 계좌·비용·시장에 맞춰 구현하는 <b class="gold">출발점</b>입니다. 다섯 모델 모두 규칙이 문서로 남아 있어
+        고객님의 계좌·비용·시장에 맞춰 구현하는 <b class="gold">출발점</b>입니다. 아홉 모델 모두 규칙이 문서로 남아 있어
         파라미터와 청산 조건을 같은 언어로 검증하고, 그 위에 고객 고유의 로직을 얹을 수 있습니다.</p>
     </div>
 
@@ -1115,10 +1152,100 @@
       </div>
     </div>
 
+    <div class="model-group rv">
+      <div class="mg-head">
+        <span class="mg-k">DOMESTIC EQUITIES · 06–07</span>
+        <b data-i18n="models.g3b">국내주식 2종 — DB · 유안타 · 교보 · 한투(KIS) · 키움 OpenAPI</b>
+        <span class="mir" data-i18n="models.g3mir">일봉 · 당일~수주 보유</span>
+      </div>
+      <div class="mg-grid two">
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">06</span>
+            <span class="mc-mk">Ichimoku Volume Breakout</span>
+          </div>
+          <h4 data-i18n="models.m6h">국내주식 일목 + 거래량<br>변동성 돌파</h4>
+          <div class="mc-sub" data-i18n="models.m6sub">코스피·코스닥 · 일봉 · 당일~수일 보유</div>
+          <p class="mc-desc" data-i18n="models.m6p">전일 레인지에 k를 곱한 변동성 돌파는 국내주식에서 가장 많이 쓰이는 진입식이지만,
+            거래량이 붙지 않으면 되돌려지는 일이 잦습니다. 일목 추세 필터와 거래량 조건을 겹쳐 <b>돌파 뒤에 매수세가 따라오는 자리</b>만 남깁니다.</p>
+          <ul>
+            <li data-i18n="models.m6li1"><b>변동성 돌파 k 0.5~0.7</b>과 20일 평균 대비 <b>2배 이상 거래량</b>이 같은 봉에서 성립할 때만 진입.</li>
+            <li data-i18n="models.m6li2"><b>일목 구름 위 + 전환선 &gt; 기준선</b> 정배열이 방향 필터입니다. 구름 아래에서는 신규 진입을 막습니다.</li>
+            <li data-i18n="models.m6li3">당일 종가 청산이 기본, 추세가 이어지면 기준선 이탈까지 보유. 호가 단위·거래정지·상하한가를 주문 전에 점검합니다.</li>
+          </ul>
+          <div class="tags"><span data-i18n="models.tag.kis">한투(KIS)</span><span data-i18n="models.tag.kiwoom">키움</span><span data-i18n="models.tag.krEq">국내주식</span><span data-i18n="models.tag.daily">일봉</span></div>
+        </article>
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">07</span>
+            <span class="mc-mk">New-High Swing Trend</span>
+          </div>
+          <h4 data-i18n="models.m7h">20/55일 신고가<br>스윙 추세추종</h4>
+          <div class="mc-sub" data-i18n="models.m7sub">코스피·코스닥 · 일봉 · 수일~수주 보유</div>
+          <p class="mc-desc" data-i18n="models.m7p">20일·55일 신고가를 함께 갱신하는 종목만 추세에 태우고, ATR 트레일로 끝까지 끌고 갑니다.
+            신호가 적은 대신 <b>보유 기간이 길어 비용이 적게 드는</b> 구조입니다.</p>
+          <ul>
+            <li data-i18n="models.m7li1"><b>20일·55일 고가 동시 돌파</b>에 55일선 기울기 양수까지 확인해 추세만 받습니다.</li>
+            <li data-i18n="models.m7li2"><b>ATR 2~3배 트레일</b>로 청산하고, 포지션당 리스크 예산을 고정해 수량을 정합니다.</li>
+            <li data-i18n="models.m7li3">최대 보유 종목 수와 섹터·종목당 비중 상한을 규칙으로 묶어 한 종목이 계좌를 흔들지 않게 합니다.</li>
+          </ul>
+          <div class="tags"><span data-i18n="models.tag.kis">한투(KIS)</span><span data-i18n="models.tag.kiwoom">키움</span><span data-i18n="models.tag.krEq">국내주식</span><span data-i18n="models.tag.swing">스윙</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="model-group rv">
+      <div class="mg-head">
+        <span class="mg-k">US EQUITIES · 08–09</span>
+        <b data-i18n="models.g4b">미국주식 2종 — DB · 유안타 · 한투(KIS) · 키움 OpenAPI</b>
+        <span class="mir" data-i18n="models.g4mir">개장 30분 ORB · 월간 로테이션</span>
+      </div>
+      <div class="mg-grid two">
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">08</span>
+            <span class="mc-mk">Opening Range + RS</span>
+          </div>
+          <h4 data-i18n="models.m8h">미국주식 개장 30분<br>ORB + 상대강도</h4>
+          <div class="mc-sub" data-i18n="models.m8sub">미국주식 · ET 09:30~10:00 레인지 · 당일 청산</div>
+          <p class="mc-desc" data-i18n="models.m8p">개장 30분에 만들어진 레인지를 이탈할 때, 그날 시장보다 강한 종목만 삽니다.
+            국내장과 시간대가 겹치지 않아 <b>같은 엔진으로 밤 시간을 따로 돌릴 수 있는</b> 구성입니다.</p>
+          <ul>
+            <li data-i18n="models.m8li1"><b>ET 09:30~10:00</b> 레인지의 상·하한 이탈에 진입, <b>서머타임 자동 반영</b>으로 시각을 고정합니다.</li>
+            <li data-i18n="models.m8li2"><b>상대강도(RS) 상위</b>와 거래량 조건을 함께 통과한 종목만, 갭 과열 종목은 제외합니다.</li>
+            <li data-i18n="models.m8li3">장 마감 전 청산이 기본, 미체결 주문은 종료 시각에 전량 취소합니다(프리·애프터마켓 미사용).</li>
+          </ul>
+          <div class="tags"><span data-i18n="models.tag.kis">한투(KIS)</span><span data-i18n="models.tag.kiwoom">키움</span><span data-i18n="models.tag.usEq">미국주식</span><span>ORB</span><span data-i18n="models.tag.intraday">당일</span></div>
+        </article>
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">09</span>
+            <span class="mc-mk">Dual Momentum Rotation</span>
+          </div>
+          <h4 data-i18n="models.m9h">듀얼 모멘텀 + 주도 ETF<br>로테이션</h4>
+          <div class="mc-sub" data-i18n="models.m9sub">미국주식·ETF · 월간 리밸런스 · 하락장 전량 현금 대기 게이트 기본 탑재</div>
+          <p class="mc-desc" data-i18n="models.m9p">상대 모멘텀 상위 자산을 사고, 절대 모멘텀이 음(−)으로 돌면 전량 현금으로 물러납니다.
+            <b>하락장 전량 현금 대기 게이트를 기본으로 켜 두는</b> 구조라, 손실 구간을 맞히려 들지 않습니다.</p>
+          <ul>
+            <li data-i18n="models.m9li1">상대 모멘텀 상위 <b>2~3개 자산</b>을 보유하고, 정해진 날에 월 1회 리밸런스합니다.</li>
+            <li data-i18n="models.m9li2"><b>절대 모멘텀 게이트</b>(200일선·2개월 수익률)가 음(−)이면 <b>전량 현금 대기</b> — 기본 탑재.</li>
+            <li data-i18n="models.m9li3">리밸런스 시각과 체결 규칙을 고정하고, 환전·수수료·세금을 계산에 넣어 회전을 줄입니다.</li>
+          </ul>
+          <div class="tags"><span data-i18n="models.tag.kis">한투(KIS)</span><span data-i18n="models.tag.kiwoom">키움</span><span data-i18n="models.tag.usEq">미국주식</span><span>ETF</span><span data-i18n="models.tag.monthly">월간</span></div>
+        </article>
+
+      </div>
+    </div>
+
     <div class="msgs rv">
       <div class="msg">
         <div class="mh"><span>01 · REFERENCE, NOT MENU</span></div>
-        <p data-i18n="models.msg1">“위 5종은 당사가 실전 검증해 둔 <b>대표 레퍼런스 모델</b>일 뿐, 고객 고유의 어떤 매매 로직·지표·다계좌 구조든
+        <p data-i18n="models.msg1">“위 9종은 당사가 실전 검증해 둔 <b>대표 레퍼런스 모델</b>일 뿐, 고객 고유의 어떤 매매 로직·지표·다계좌 구조든
           <b>1:1 맞춤 설계 및 구현</b>이 가능합니다.”</p>
       </div>
       <div class="msg">
@@ -1129,8 +1256,8 @@
     </div>
 
     <div class="mfoot rv">
-      <span data-i18n="models.foot1">※ 위 5종은 <b>구조와 규칙을 설명한 레퍼런스</b>이며, 어떤 모델도 수익·성과를 보장하지 않습니다. 파라미터는 계좌 규모·실제 수수료율·호가 유동성에 맞춰 다시 검증한 뒤 적용합니다.</span>
-      <span data-i18n="models.foot2">※ 국내 파생 3종은 <b>교보·DB·유안타증권의 공식 OpenAPI·DMA 지원 범위</b>에서, 해외 코인 2종은 <b>Binance·Bybit USDT-M의 공식 API 범위</b>에서 구현합니다. 증권사·계좌·상품별 지원 여부와 정책 제한은 상담에서 무료로 확인해 드립니다.</span>
+      <span data-i18n="models.foot1">※ 위 9종은 <b>구조와 규칙을 설명한 레퍼런스</b>이며, 어떤 모델도 수익·성과를 보장하지 않습니다. 파라미터는 계좌 규모·실제 수수료율·호가 유동성에 맞춰 다시 검증한 뒤 적용합니다.</span>
+      <span data-i18n="models.foot2">※ 국내 파생 3종·국내주식 2종·미국주식 2종은 <b>교보·DB·유안타·한투(KIS)·키움의 공식 OpenAPI(파생 DMA 포함)</b> 범위에서, 해외 코인 2종은 <b>Binance·Bybit USDT-M의 공식 API 범위</b>에서 구현합니다. 증권사·계좌·상품별 지원 여부와 정책 제한은 상담에서 무료로 확인해 드립니다.</span>
       <span data-i18n="models.foot3">※ 투자일임·대리매매·수익률 보장이 아니며, 매매 판단과 실행의 최종 책임은 계좌 소유자에게 있습니다.</span>
     </div>
 
@@ -1304,9 +1431,11 @@
             <tr><th data-i18n="links.t1r1h">교보증권<small>파생 DMA 강점</small></th><td class="yes" data-i18n="links.t1r1d1"><span class="o">O</span>주식 · 선물옵션<small>ETF 포함 · 장내채권 확인 전</small></td><td class="yes" data-i18n="links.t1r1d2"><span class="o">O</span>해외선물<small>Provest K Global OpenAPI</small><small style="color:var(--red)">해외주식 X 미지원</small></td><td style="font-size:11.5px" data-i18n="links.t1r1d3">OpenAPI · Provest K Global OpenAPI · 윈도우 C/C++ 모듈</td></tr>
             <tr><th data-i18n="links.t1r2h">DB증권<small>해외 커버</small></th><td class="yes" data-i18n="links.t1r2d1"><span class="o">O</span>주식 · 선물옵션 · 장내채권<small>ETF·ETN·ELW · 주간·야간</small></td><td class="yes" data-i18n="links.t1r2d2"><span class="o">O</span>미국 주식 · 해외선물옵션<small>미국만 · 실계좌 전용</small></td><td style="font-size:11.5px" data-i18n="links.t1r2d3">REST / WebSocket</td></tr>
             <tr><th data-i18n="links.t1r3h">유안타증권<small>티레이더 Open API</small></th><td class="yes" data-i18n="links.t1r3d1"><span class="o">O</span>주식 · 지수/상품선물 · 지수옵션</td><td class="yes" data-i18n="links.t1r3d2"><span class="o">O</span>미국·대만 주식 · 해외선물옵션</td><td style="font-size:11.5px" data-i18n="links.t1r3d3">Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
+            <tr><th data-i18n="links.t1r4h">한국투자증권<small>KIS Developers</small></th><td class="yes" data-i18n="links.t1r4d1"><span class="o">O</span>국내주식<small>ETF 포함</small></td><td class="yes" data-i18n="links.t1r4d2"><span class="o">O</span>미국 주식</td><td style="font-size:11.5px" data-i18n="links.t1r4d3">REST / WebSocket<small>KIS Developers OpenAPI</small></td></tr>
+            <tr><th data-i18n="links.t1r5h">키움증권<small>키움 OpenAPI</small></th><td class="yes" data-i18n="links.t1r5d1"><span class="o">O</span>국내주식</td><td class="yes" data-i18n="links.t1r5d2"><span class="o">O</span>미국 주식</td><td style="font-size:11.5px" data-i18n="links.t1r5d3">REST OpenAPI<small>키움 OpenAPI</small></td></tr>
           </tbody>
         </table>
-        <p class="ptable-f" data-i18n="links.t1f">교보증권은 <b>국내(주식·선물옵션) + 해외선물(Provest K Global OpenAPI)</b>·파생 DMA 강점이지만 <b>해외주식은 미지원</b>, DB증권은 <b>해외주식(미국)·해외선물옵션</b>까지 커버, 유안타증권 티레이더 Open API는 <b>국내·해외를 한 창구</b>에서 — 계좌 구조에 맞춰 고릅니다.</p>
+        <p class="ptable-f" data-i18n="links.t1f">교보증권은 <b>국내(주식·선물옵션) + 해외선물(Provest K Global OpenAPI)</b>·파생 DMA 강점이지만 <b>해외주식은 미지원</b>, DB증권은 <b>해외주식(미국)·해외선물옵션</b>까지 커버, 유안타증권 티레이더 Open API는 <b>국내·해외를 한 창구</b>에서, 한국투자증권 KIS Developers와 키움 OpenAPI는 <b>국내주식과 미국주식을 함께</b> 커버합니다 — 계좌 구조에 맞춰 고릅니다.</p>
       </div>
 
       <div class="ptable-wrap">
@@ -1408,10 +1537,10 @@
       <button type="button" class="stage is-on" data-stage="1" role="radio" aria-checked="true">
         <span class="st-top"><span class="st-no" data-i18n="svc.st1no">1단계</span><span class="st-kicker" data-i18n="svc.st1k">입문 · 세미프로</span></span>
         <span class="st-title" data-i18n="svc.st1t">트레이딩뷰 → 증권사·암호화폐 API<br>웹훅 연결</span>
-        <span class="st-desc" data-i18n="svc.st1d">파인스크립트 전략·얼럿 신호를 JSON 웹훅으로 받아, 교보·DB·유안타 증권사 API와 국내·해외 코인 거래소 API로 자동 주문까지 연결합니다. ①~③ 화면이 실제로 구동 중인 같은 구조입니다.</span>
+        <span class="st-desc" data-i18n="svc.st1d">파인스크립트 전략·얼럿 신호를 JSON 웹훅으로 받아, 교보·DB·유안타·한투(KIS)·키움 증권사 OpenAPI와 국내·해외 코인 거래소 API로 자동 주문까지 연결합니다. ①~③ 화면이 실제로 구동 중인 같은 구조입니다.</span>
         <span class="st-list">
           <span data-i18n="svc.st1l1">Pine Script 전략·얼럿 → JSON 웹훅</span>
-          <span data-i18n="svc.st1l2">증권사 3사 · 코인 거래소 API 주문</span>
+          <span data-i18n="svc.st1l2">증권사 5사(국내·미국주식 · 국내선물옵션) · 코인 거래소 API 주문</span>
           <span data-i18n="svc.st1l3">중복주문 차단 · 승인/자동 모드</span>
         </span>
         <span class="st-pick"><span class="po" data-i18n="svc.pick">이 단계 선택하기</span><span class="pn" data-i18n="svc.picked">✓ 선택됨</span></span>
@@ -1420,10 +1549,10 @@
       <button type="button" class="stage" data-stage="2" role="radio" aria-checked="false">
         <span class="st-top"><span class="st-no" data-i18n="svc.st2no">2단계</span><span class="st-kicker" data-i18n="svc.st2k">전업 · 자체로직</span></span>
         <span class="st-title" data-i18n="svc.st2t">증권사 API 단독<br>자동매매 구축</span>
-        <span class="st-desc" data-i18n="svc.st2d">트레이딩뷰 없이 파이썬·C#·C++로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. ③④의 통합 관제·지연 대조 화면이 그 엔진의 실제 구동 화면입니다.</span>
+        <span class="st-desc" data-i18n="svc.st2d">트레이딩뷰 없이 파이썬·C#·C++로 교보·DB·유안타·한투(KIS)·키움 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. ③④의 통합 관제·지연 대조 화면이 그 엔진의 실제 구동 화면입니다.</span>
         <span class="st-list">
           <span data-i18n="svc.st2l1">Python · C# · C++ 자체 실행 엔진</span>
-          <span data-i18n="svc.st2l2">교보 · DB · 유안타 OpenAPI 직결</span>
+          <span data-i18n="svc.st2l2">교보 · DB · 유안타 · KIS · 키움 OpenAPI 직결</span>
           <span data-i18n="svc.st2l3">체결·정정·취소 + 리스크·킬스위치</span>
         </span>
         <span class="st-pick"><span class="po" data-i18n="svc.pick">이 단계 선택하기</span><span class="pn" data-i18n="svc.picked">✓ 선택됨</span></span>
@@ -1448,7 +1577,7 @@
         <b class="ss-name" id="ssName">1단계: 트레이딩뷰 연동</b>
         <span class="ss-meta" id="ssMeta">입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)</span>
       </div>
-      <p class="ss-desc" id="ssDesc">트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 위 ②③의 웹훅 수신 서버·파생 DMA 통합 관제는 직접 개발해 현재 구동 중인 실제 화면입니다.</p>
+      <p class="ss-desc" id="ssDesc">트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타·한투 KIS·키움) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 위 ②③의 웹훅 수신 서버·파생 DMA 통합 관제는 직접 개발해 현재 구동 중인 실제 화면입니다.</p>
       <div class="ss-grid">
         <div>
           <div class="ss-label"><span data-i18n="svc.copyLabel">상담 문의 문구 — 그대로 복사해서 보내시면 됩니다</span><button type="button" class="ss-copy" id="copyBtn">복사</button></div>
@@ -1472,6 +1601,90 @@
     <p class="mock-cap" style="text-align:left;margin-top:22px">
       <span data-i18n="svc.tail">모든 단계는 계약 전 상담에서 범위·일정·비용을 문서로 확정합니다. 증권사 API 사용 신청 및 계좌 개설은 고객 명의로 진행됩니다.</span>
     </p>
+  </div>
+</section>
+
+<!-- ══════════ TRANSPARENT PRICING · 3 TIERS ══════════ -->
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="sec-head rv wide">
+      <span class="eyebrow">TRANSPARENT PRICING · 3 TIERS</span>
+      <h2 data-i18n="price.h2">구축 범위를 먼저 밝힙니다 — 3단 투명 가격표</h2>
+      <p data-i18n="price.p">상담 전에 예산의 크기를 아실 수 있도록 구축 범위와 가격대를 그대로 적었습니다. 아래 금액은 <b class="gold">매매 프로그램·인프라 개발 용역비</b>이고, 세 단계는 같은 실행 엔진을 이어 쓰기 때문에 위 단계로 올라갈 때 새로 만드는 부분이 줄어듭니다.</p>
+    </div>
+
+    <div class="price-grid rv">
+      <article class="pcard">
+        <div class="p-top">
+          <span class="p-tier">TIER 01 · SIGNAL BRIDGE</span>
+        </div>
+        <h3 data-i18n="price.t1h">트레이딩뷰 웹훅 /<br>경량 API 연동</h3>
+        <p class="p-what" data-i18n="price.t1w">단건 지표·전략의 알림을 받아 주문으로 넘기는 가장 작은 구성입니다. 웹훅을 받는 곳부터 주문이 나가는 곳까지 한 경로를 끝까지 만듭니다.</p>
+        <div class="p-amount">
+          <span class="pv" data-i18n="price.t1v">39만~250만 원</span>
+          <span class="pu" data-i18n="price.t1u">1회 구축 · 범위별</span>
+        </div>
+        <ul class="p-list">
+          <li data-i18n="price.t1l1"><b>웹훅 수신 → 주문 규격 변환 → API 전송</b>까지 한 경로 구축</li>
+          <li data-i18n="price.t1l2">중복·재전송 차단 · 승인/자동 모드 · 주문 로그 포함</li>
+          <li data-i18n="price.t1l3">집 PC·미니PC에서 운영 — 추가 서버 비용 없음</li>
+          <li data-i18n="price.t1l4">범위가 넓어질수록 상한에 가까워지며, 금액은 상담에서 견적서로 확정</li>
+        </ul>
+        <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2001%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%9B%B9%ED%9B%85%20%C2%B7%20%EA%B2%BD%EB%9F%89%20API%20%EC%97%B0%EB%8F%99" target="_blank" rel="noopener" data-i18n="price.t1c">이 범위로 상담 문의 →</a></div>
+      </article>
+
+      <article class="pcard is-feat">
+        <div class="p-top">
+          <span class="p-tier">TIER 02 · FULL-STACK API</span>
+          <span class="p-badge" data-i18n="price.t2b">기존 시장가 대비 약 50%</span>
+        </div>
+        <h3 data-i18n="price.t2h">전용 API 풀스택</h3>
+        <p class="p-what" data-i18n="price.t2w">증권사·거래소 API를 붙인 자체 실행 엔진에 4탭 통합 UI와 시뮬레이터까지. 한 계좌에서 여러 전략을 돌리는 구성입니다.</p>
+        <div class="p-amount">
+          <span class="pv" data-i18n="price.t2v">1,000만 원~</span>
+          <span class="pu" data-i18n="price.t2u">일시 구축 또는 구독</span>
+        </div>
+        <ul class="p-list">
+          <li data-i18n="price.t2l1"><b>DB · 유안타 · 교보 · 한투(KIS) · 키움 · 바이낸스/바이비트</b> 연동</li>
+          <li data-i18n="price.t2cov">국내주식 · 미국주식 · 국내선물/옵션 · 코인선물 전 영역</li>
+          <li data-i18n="price.t2l2">실행·전략·리스크·검증 <b>4탭 통합 UI</b> + 맞춤형 성과 시뮬레이터</li>
+          <li data-i18n="price.t2l3">스마트 분할 청산 · 2단 킬스위치 · 워크포워드/몬테카를로 검증 포함</li>
+        </ul>
+        <div class="pplan">
+          <div class="pplan-row"><b data-i18n="price.pa">A안 · 일시 구축형</b><span class="v" data-i18n="price.pav">1,000만 원</span><small data-i18n="price.pas">월 고정비 0원 · 초기 안정화 무상 AS 1개월</small></div>
+          <div class="pplan-row"><b data-i18n="price.pb1">B-1안 · 6개월 구독형</b><span class="v" data-i18n="price.pb1v">초기 300만 원 + 월 150만 원</span><small data-i18n="price.pb1s">총 1,200만 원</small></div>
+          <div class="pplan-row"><b data-i18n="price.pb2">B-2안 · 12개월 구독형</b><span class="v" data-i18n="price.pb2v">초기 300만 원 + 월 80만 원</span><small data-i18n="price.pb2s">총 1,260만 원</small></div>
+          <div class="pplan-row"><b data-i18n="price.pm">선택 · 월 유지보수</b><span class="v" data-i18n="price.pmv">월 50~80만 원</span><small data-i18n="price.pms">증권사 API 패치 대응 · 장애 점검 · 기존 전략 내 파라미터·수치 미세조정 포함 (신규 전략·타사 추가·UI 신기능은 별도 유상)</small></div>
+        </div>
+        <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2002%20%C2%B7%20%EC%A0%84%EC%9A%A9%20API%20%ED%92%80%EC%8A%A4%ED%83%9D" target="_blank" rel="noopener" data-i18n="price.t2c">이 범위로 상담 문의 →</a></div>
+      </article>
+
+      <article class="pcard">
+        <div class="p-top">
+          <span class="p-tier">TIER 03 · LOW-LATENCY DMA</span>
+          <span class="p-badge" data-i18n="price.t3b">기존 시장가 대비 약 50%</span>
+        </div>
+        <h3 data-i18n="price.t3h">초고속 DMA 인프라</h3>
+        <p class="p-what" data-i18n="price.t3w">전용 서버와 저지연 회선, 주문 엔진까지. 동시호가와 장중 고속 매매를 µs 단위로 측정하고 병목을 정리합니다.</p>
+        <div class="p-amount">
+          <span class="pv" data-i18n="price.t3v">2,000만 원~</span>
+          <span class="pu" data-i18n="price.t3u">프로젝트별 협의</span>
+        </div>
+        <ul class="p-list">
+          <li data-i18n="price.t3l1">전용 서버 · 저지연 네트워크 · <b>PTP 시간 동기</b> 구성</li>
+          <li data-i18n="price.t3l2">FEP·주문 세션 직결 <b>저지연 주문 엔진</b>(C/C++)</li>
+          <li data-i18n="price.t3l3">구간별 지연 측정·병목 분석, 청산·킬스위치 설계</li>
+          <li data-i18n="price.t3l4">동시호가·장중 고속 매매 시나리오를 함께 검증</li>
+        </ul>
+        <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2003%20%C2%B7%20%EC%B4%88%EA%B3%A0%EC%86%8D%20DMA%20%EC%9D%B8%ED%94%84%EB%9D%BC" target="_blank" rel="noopener" data-i18n="price.t3c">이 범위로 상담 문의 →</a></div>
+      </article>
+    </div>
+
+    <div class="pnote rv">
+      <p data-i18n="price.note1">※ 위 금액은 <b>매매 프로그램·인프라 개발 용역비</b>이며, 투자일임·투자자문·대리매매가 아닙니다. 수익률·성과를 보장하지 않고 특정 종목·전략을 권유하지 않습니다.</p>
+      <p data-i18n="price.note2">※ 서버·시세 데이터·증권사 이용료 등 외부 비용은 구성에 따라 별도이며, 표시한 범위 안에서 계약 전 견적서로 범위·일정·금액을 확정합니다. 세 단계 모두 각 증권사·거래소의 공식 API·DMA 지원 범위 안에서 구현합니다.</p>
+      <p data-i18n="price.note3">※ 표시 금액은 원화(KRW) 기준입니다. 해외 고객도 문의하실 수 있고, 영문으로 회신드립니다.</p>
+    </div>
   </div>
 </section>
 
@@ -1594,7 +1807,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q2">제 증권사에서도 자동주문이 되나요?</summary>
-          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식(미국·대만) · 국내선물옵션 · 해외선물옵션 · 장내채권</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>교보증권은 국내주식·국내선물옵션에 더해 해외선물까지(Provest K Global OpenAPI) 지원하고 해외주식은 미지원</b>이라, 해외주식은 DB증권으로 구성합니다. 국내와 해외를 한 계좌에서 함께 쓰려면 <b>유안타증권 티레이더 Open API</b>(국내 주식·지수/상품선물·지수옵션 · 해외 미국·대만 주식·해외선물옵션 · Windows COM·표준 DLL)도 선택지입니다. 다만 증권사마다 OpenAPI 지원 범위가 다릅니다. 국내 주식만 되는 곳, 해외선물옵션까지 되는 곳, 파생 DMA가 되는 곳이 각각 다르고, 모의투자 지원 여부도 다릅니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / HTS 자동주문 / 증권사 협의)를 정리해 드립니다.</div>
+          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식(미국·대만) · 국내선물옵션 · 해외선물옵션 · 장내채권</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>교보증권은 국내주식·국내선물옵션에 더해 해외선물까지(Provest K Global OpenAPI) 지원하고 해외주식은 미지원</b>이라, 해외주식은 DB증권·한투(KIS)·키움으로 구성합니다. 국내와 해외를 한 계좌에서 함께 쓰려면 <b>유안타증권 티레이더 Open API</b>(국내 주식·지수/상품선물·지수옵션 · 해외 미국·대만 주식·해외선물옵션 · Windows COM·표준 DLL)도 선택지입니다. 다만 증권사마다 OpenAPI 지원 범위가 다릅니다. 국내 주식만 되는 곳, 해외선물옵션까지 되는 곳, 파생 DMA가 되는 곳이 각각 다르고, 모의투자 지원 여부도 다릅니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / HTS 자동주문 / 증권사 협의)를 정리해 드립니다.</div>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q3">코딩을 몰라도 쓸 수 있나요?</summary>
@@ -1612,7 +1825,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q6">비용과 기간은 어떻게 되나요?</summary>
-          <div class="ans" data-i18n="faq.a6">구성에 따라 다릅니다. 스타터는 비교적 단기에 가능하고, 맞춤 구축은 범위에 따라 며칠에서 몇 주가 걸립니다. <b>상담 → 범위 확정 → 견적 제시</b> 순서로 진행하며, 시작 전에 일정과 비용을 문서로 확정하고 진행합니다. 추가 요청은 별도로 합의합니다.</div>
+          <div class="ans" data-i18n="faq.a6"><b>1단계는 39만~250만 원, 2단계(전용 API 풀스택)는 1,000만 원부터, 3단계(초고속 DMA 인프라)는 2,000만 원부터</b>입니다. 2단계는 A안 일시 구축형(1,000만 원 · 월 고정비 0원), B-1안 6개월 구독형(초기 300만 원 + 월 150만 원), B-2안 12개월 구독형(초기 300만 원 + 월 80만 원) 중에서 고르시고, 원하시면 월 50~80만 원의 유지보수를 붙일 수 있습니다. 기간은 스타터가 비교적 단기에 가능하고, 맞춤 구축은 범위에 따라 며칠에서 몇 주가 걸립니다. <b>상담 → 범위 확정 → 견적서</b> 순서로 진행하며, 시작 전에 일정과 금액을 문서로 확정합니다. 추가 요청은 별도로 합의합니다.</div>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q7">해외선물·옵션도 가능한가요?</summary>
@@ -1759,7 +1972,7 @@
       ko: {
         name: '1단계: 트레이딩뷰 연동',
         meta: '입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)',
-        desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈은 직접 개발해 현재 구동 중인 실제 화면입니다.',
+        desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타·한투 KIS·키움) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈은 직접 개발해 현재 구동 중인 실제 화면입니다.',
         text: '[1단계 · 트레이딩뷰 연동] 상담 신청합니다.\n\n· 증권사 / 거래소: (예: 교보증권 / 업비트)\n· 거래 상품: (국내주식 / 선물옵션 / 해외 / 현물)\n· 트레이딩뷰 전략: (지표·전략 이름과 진입·청산 조건 2~3줄)\n· 원하는 방식: 알림만 받고 직접 주문 / 자동 주문 / 완전 무인\n· 운영 환경: 집 PC / 상시 켜두는 미니PC·서버\n\n위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.'
       },
       en: {
@@ -1774,7 +1987,7 @@
       ko: {
         name: '2단계: 증권사 API 단독',
         meta: '전업·자체로직 · 범위에 따라 2~6주',
-        desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 교보증권 OpenAPI 주문 모듈이 직접 개발해 구동 중인 실제 화면입니다.',
+        desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타·한투(KIS)·키움 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 교보증권 OpenAPI 주문 모듈이 직접 개발해 구동 중인 실제 화면입니다.',
         text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 국내선물옵션 / 해외선물옵션 / 장내채권)\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
       },
       en: {
