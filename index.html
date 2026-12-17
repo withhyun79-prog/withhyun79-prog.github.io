@@ -950,8 +950,8 @@
           <div class="icon">②</div>
           <span class="chip">BRIDGE</span>
         </div>
-        <h3 data-i18n="arch.s2h">웹훅 수신 · 검증 엔지</h3>
-        <p class="desc" data-i18n="arch.s2p">웹훅으로 들어온 신호를 검증하고, 증권사·거래소 주문 규격으로 바꿔 주는 중간 계층업니다.</p>
+        <h3 data-i18n="arch.s2h">웹훅 수신 · 검증 엔진</h3>
+        <p class="desc" data-i18n="arch.s2p">웹훅으로 들어온 신호를 검증하고, 증권사·거래소 주문 규격으로 바꿔 주는 중간 계층입니다.</p>
         <ul>
           <li data-i18n="arch.s2li1">서명·토큰 검증, 중복·재전송 차단</li>
           <li data-i18n="arch.s2li2">승인 모드(수동 확인) / 자동 모드 선택</li>
@@ -1845,7 +1845,6 @@
       }
     });
   });
-  if (stageBtns.length) pickStage('1');
 
   function copyDone(){
     if (!copyBtn) return;
@@ -1886,7 +1885,7 @@
 
   function UI(key){
     if (LANG === 'en' && EN['ui.' + key]) return EN['ui.' + key];
-    return KO_UI[key] || '';
+    return (KO_UI || {})[key] || '';
   }
 
   function applyMeta(lang){
