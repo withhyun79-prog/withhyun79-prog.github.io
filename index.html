@@ -273,7 +273,11 @@
   .affil-note .an-t{display:block;font-family:var(--mono);font-size:10.8px;letter-spacing:.13em;color:var(--gold-bright);margin-bottom:7px}
   .affil-note p{margin:0;font-size:12.4px;color:var(--ink-soft);line-height:1.8}
   .affil-note p b{color:var(--gold-bright);font-weight:700}
-  @media (max-width:1000px){.ptables{grid-template-columns:1fr}}
+  @media (max-width:1000px){
+    .ptables{grid-template-columns:1fr}
+    /* 좁은 화면에서는 표를 잘라내지 않고 카드 안에서 가로 스크롤합니다(마지막 열 손실 방지). */
+    .ptable-wrap{overflow-x:auto;overflow-y:hidden}
+  }
   .linkcard .mods{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-mute);line-height:1.6}
   .linkcard .off{
     display:inline-flex;align-items:center;margin-top:9px;width:fit-content;
@@ -1978,7 +1982,7 @@
       en: {
         name: 'Stage 1: TradingView integration',
         meta: 'Entry · semi-pro · typically 5–8 business days (paper validation included)',
-        desc: 'When a TradingView Pine Script strategy meets its condition a JSON webhook goes out, and the signal is executed as an order through the broker APIs (Kyobo, DB, Yuanta) and domestic and overseas crypto exchange APIs. It runs on your own PC with no extra server cost; the webhook receiving server and OpenAPI order module shown in section ②③ are real screens we built and currently run.',
+        desc: 'When a TradingView Pine Script strategy meets its condition a JSON webhook goes out, and the signal is executed as an order through the broker APIs (Kyobo, DB, Yuanta, Korea Investment KIS, Kiwoom) and domestic and overseas crypto exchange APIs. It runs on your own PC with no extra server cost; the webhook receiving server and OpenAPI order module shown in section ②③ are real screens we built and currently run.',
         text: '[Stage 1 · TradingView integration] Consultation request.\n\n· Broker / exchange: (e.g. Kyobo Securities / Upbit)\n· Instruments: (domestic equities / futures and options / overseas / spot)\n· TradingView strategy: (indicator or strategy name, entry and exit rules in 2–3 lines)\n· Preferred mode: alerts only, I place orders / automated orders / fully unattended\n· Runtime: home PC / always-on mini PC or server\n\nI would like the Stage 1 scope, timeline and cost for these conditions.'
       }
     },
@@ -1993,7 +1997,7 @@
       en: {
         name: 'Stage 2: standalone broker API',
         meta: 'Full-time · own logic · 2–6 weeks depending on scope',
-        desc: 'Without TradingView, we build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Kyobo, DB and Yuanta OpenAPI. It is designed for running more than one strategy in a single account, and the Kyobo OpenAPI order module in section ③ is a real screen we built and run.',
+        desc: 'Without TradingView, we build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Kyobo, DB, Yuanta, Korea Investment (KIS) and Kiwoom OpenAPI. It is designed for running more than one strategy in a single account, and the Kyobo OpenAPI order module in section ③ is a real screen we built and run.',
         text: '[Stage 2 · Standalone broker API build] Consultation request.\n\n· Broker: (Kyobo / DB / Yuanta)\n· Instruments: (domestic equities / domestic futures and options / overseas futures and options / listed bonds)\n· Own logic: (entry, exit and stop rules in 2–3 lines)\n· Preferred language: Python / C# / C++ (no preference included)\n· Risk rules: daily maximum order count, loss limit, kill-switch condition\n· Runtime: home PC / server / VPS\n\nI would like the Stage 2 scope, timeline and cost for these conditions.'
       }
     },
