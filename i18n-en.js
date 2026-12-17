@@ -233,7 +233,7 @@ window.ATL_EN = {
   /* ---------- setup links ---------- */
   "links.h2": "Seven official sites to prepare before you start",
   "links.p": "The order follows our flagship product, <b class=\"gold\">dedicated API automated trading (Stage 2)</b>: five brokers and a crypto exchange come first, and <b class=\"gold\">TradingView sits at the bottom as an optional extra</b> you prepare only if you also want chart webhooks. Every tool is set up in your own name on the provider's official site, and the links open in a new tab.",
-  "links.b1h": "Kyobo Securities",
+  "links.b1h": "Kyobo Securities Open API",
   "links.b1p": "Account opening and the application desk for OpenAPI and derivatives DMA. Alongside domestic equities and domestic futures and options, overseas futures are supported through Provest K Global OpenAPI (overseas equities are not), so the account and authentication for automated orders are prepared here.",
   "links.b1tag1": "Domestic equities",
   "links.b1tag2": "Domestic futures & options",
