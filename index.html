@@ -17,6 +17,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://withhyun79-prog.github.io/">
+<link rel="alternate" hreflang="ko" href="https://withhyun79-prog.github.io/">
+<link rel="alternate" hreflang="en" href="https://withhyun79-prog.github.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://withhyun79-prog.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1120'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='21' font-weight='700' letter-spacing='0.5' fill='%23f2d27a' text-anchor='middle'%3EATL%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -604,6 +607,49 @@
     .mcard{padding:20px 18px 18px}
   }
 
+  /* ---------- language switch (KR | EN) ---------- */
+  .lang-sw{
+    display:inline-flex;align-items:center;gap:1px;flex:none;
+    margin-left:20px;padding:4px;
+    border:1px solid var(--line-soft);border-radius:999px;
+    background:rgba(255,255,255,.028);
+  }
+  .lang-sw button{
+    font:inherit;font-family:var(--mono);
+    font-size:11.4px;font-weight:700;letter-spacing:.09em;line-height:1;text-transform:uppercase;
+    color:var(--ink-mute);background:none;border:0;border-radius:999px;
+    padding:6px 10px;cursor:pointer;transition:.2s;
+  }
+  .lang-sw button:hover{color:var(--ink)}
+  .lang-sw button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:1px}
+  .lang-sw button.on{
+    color:#1a1206;background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+    box-shadow:0 4px 12px rgba(212,175,55,.26);
+  }
+  .lang-sw .sep{flex:none;width:1px;height:11px;background:var(--line-soft)}
+  html.i18n-pending body{visibility:hidden}
+  /* English typography — Latin letterforms need looser tracking and normal breaking */
+  html[lang="en"] body{word-break:normal;line-break:auto;letter-spacing:-.004em}
+  html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] h4{letter-spacing:-.028em}
+  html[lang="en"] .stage.on::before{content:"✓ SELECTED";letter-spacing:.06em}
+  html[lang="en"] .stage .st-title{letter-spacing:-.022em;font-size:18.5px}
+  html[lang="en"] .nav-links{gap:22px;font-size:13.8px}
+  html[lang="en"] .hero-badge{letter-spacing:0}
+  html[lang="en"] .hero-sub,html[lang="en"] .sec-head p,html[lang="en"] .cta-in p{letter-spacing:0}
+  @media (max-width:1000px){
+    .lang-sw{margin-left:auto;margin-right:12px}
+  }
+  @media (max-width:640px){
+    .lang-sw{margin-right:8px;padding:3px}
+    .lang-sw button{font-size:10.4px;padding:5px 7px;letter-spacing:.06em}
+  }
+  @media (max-width:480px){
+    .brand{font-size:15px;gap:9px}
+    .brand small{display:none}
+    .nav-cta{padding:9px 12px;font-size:12.4px}
+    .nav-cta+.lang-sw{margin-left:6px}
+  }
+
   /* reveal */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
   .rv.in{opacity:1;transform:none}
@@ -667,6 +713,51 @@
     html{scroll-behavior:auto}
   }
 </style>
+<!-- EN strings for the KR | EN toggle (keys are referenced by data-i18n attributes below). -->
+<script src="i18n-en.js"></script>
+<script>
+/* Language bootstrap — decides KR/EN before first paint so English visitors never see a Korean flash,
+   and switches the document title / meta description immediately (the meta tags above are already parsed). */
+(function(){
+  var lang;
+  try{
+    var q = null, m = location.search.match(/[?&]lang=(ko|en)(?:&|$)/i);
+    if (m) q = m[1].toLowerCase();
+    var s = null;
+    try { s = localStorage.getItem('atl.lang'); } catch(e){}
+    var n = (navigator.language || 'ko').toLowerCase();
+    if (q) lang = q;
+    else if (s === 'ko' || s === 'en') lang = s;
+    else lang = n.indexOf('en') === 0 ? 'en' : 'ko';
+  }catch(e){ lang = 'ko'; }
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('data-lang', lang);
+  if (lang === 'en') {
+    document.documentElement.className += ' i18n-pending';
+    setTimeout(function(){ document.documentElement.className = document.documentElement.className.replace(/\s*i18n-pending/g,''); }, 2000);
+    var EN = window.ATL_EN || {};
+    var pick = function(sel){ var el = document.querySelector(sel); return el ? (el.getAttribute('content') || '') : ''; };
+    window.__KO_META = {
+      'meta.title': document.title,
+      'meta.description': pick('meta[name="description"]'),
+      'meta.keywords': pick('meta[name="keywords"]'),
+      'meta.ogTitle': pick('meta[property="og:title"]'),
+      'meta.ogDescription': pick('meta[property="og:description"]')
+    };
+    var set = function(sel, attr, key){
+      var el = document.querySelector(sel);
+      if (el && EN[key]) el.setAttribute(attr, EN[key]);
+    };
+    if (EN['meta.title']) document.title = EN['meta.title'];
+    set('meta[name="description"]', 'content', 'meta.description');
+    set('meta[name="keywords"]', 'content', 'meta.keywords');
+    set('meta[property="og:title"]', 'content', 'meta.ogTitle');
+    set('meta[property="og:description"]', 'content', 'meta.ogDescription');
+    var loc = document.querySelector('meta[property="og:locale"]');
+    if (loc) loc.setAttribute('content', 'en_US');
+  }
+})();
+</script>
 </head>
 <body>
 
@@ -674,22 +765,27 @@
   <div class="wrap nav">
     <a href="#top" class="brand">
       <span class="mark">ATL</span>
-      <span>아포피스 트레이딩 랩
+      <span><span data-i18n="brand.name">아포피스 트레이딩 랩</span>
         <small>AUTOMATION · API BRIDGE</small>
       </span>
     </a>
     <nav class="nav-links">
-      <a href="#promo">홍보영상</a>
-      <a href="#arch">작동 구조</a>
-      <a href="#models">대표 전략</a>
-      <a href="#links">준비 링크</a>
-      <a href="#service">서비스</a>
-      <a href="#process">진행 절차</a>
-      <a href="#trust">설계 원칙</a>
-      <a href="#faq">FAQ</a>
+      <a href="#promo" data-i18n="nav.promo">홍보영상</a>
+      <a href="#arch" data-i18n="nav.arch">작동 구조</a>
+      <a href="#models" data-i18n="nav.models">대표 전략</a>
+      <a href="#links" data-i18n="nav.links">준비 링크</a>
+      <a href="#service" data-i18n="nav.service">서비스</a>
+      <a href="#process" data-i18n="nav.process">진행 절차</a>
+      <a href="#trust" data-i18n="nav.trust">설계 원칙</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+    <div class="lang-sw" role="group" aria-label="Language / 언어">
+      <button type="button" class="ls on" data-lang="ko" aria-pressed="true" title="한국어">KR</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="ls" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener" data-i18n="nav.cta">상담 문의</a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" data-i18n-aria="meta.ariaMenu">☰</button>
   </div>
 </header>
 
@@ -698,13 +794,13 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-badge">
-        <span class="dot"></span> 1단계 트레이딩뷰 연동 · 2단계 증권사 API 단독 · 3단계 DMA 직결 — 3단계 통합 컨설팅
+        <span class="dot"></span> <span data-i18n="hero.badge">1단계 트레이딩뷰 연동 · 2단계 증권사 API 단독 · 3단계 DMA 직결 — 3단계 통합 컨설팅</span>
       </div>
-      <h1>
+      <h1 data-i18n="hero.h1">
         차트도 전략도,<br>내 계좌에서
         <span class="line2">초고속 DMA까지.</span>
       </h1>
-      <p class="hero-sub">
+      <p class="hero-sub" data-i18n="hero.sub">
         <strong>1단계 트레이딩뷰 웹훅</strong>으로 차트 알림을 주문으로 잇고,
         <strong>2단계 API 단독 엔진</strong>으로 내 전략을 24/7 돌리고,
         <strong>3단계 DMA 직결</strong>로 호가에 닿는 시간까지 줄입니다.
@@ -712,10 +808,10 @@
         웹훅 수신 → 주문 규격 변환 → API·DMA 호출 → 체결 확인을 하나의 실행 엔진으로 처리하는 자동매매 개발·기술 컨설팅입니다.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">무료 상담 문의하기 →</a>
-        <a class="btn btn-ghost" href="#arch">작동 구조 보기</a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener" data-i18n="hero.btn1">무료 상담 문의하기 →</a>
+        <a class="btn btn-ghost" href="#arch" data-i18n="hero.btn2">작동 구조 보기</a>
       </div>
-      <p class="hero-note">
+      <p class="hero-note" data-i18n="hero.note">
         ※ 본 서비스는 프로그램 개발·구축 및 기술 컨설팅입니다. 투자일임·대리매매·수익률 보장 상품이 아니며,
         주문 판단과 실행의 최종 책임은 계좌 소유자에게 있습니다.
       </p>
@@ -731,23 +827,23 @@
         <div class="tbody">
           <div class="trow"><span class="tm">09:14:02</span><span><span class="k">ALERT</span> <span class="s">TradingView→bridge</span> <span class="dim">strategy: MACD_RSI_v3</span></span></div>
           <div class="trow"><span class="tm">09:14:02</span><span><span class="k">sig</span> side=<span class="ok">LONG</span> sym=<span class="num">K200_mini</span> px=<span class="num">382.15</span></span></div>
-          <div class="trow"><span class="tm">09:14:02</span><span><span class="k">guard</span> <span class="ok">✓</span> 세션·잔고·한도·중복주문 확인</span></div>
+          <div class="trow"><span class="tm">09:14:02</span><span data-i18n="hero.log.guard"><span class="k">guard</span> <span class="ok">✓</span> 세션·잔고·한도·중복주문 확인</span></div>
           <div class="tdiv"></div>
-          <div class="trow"><span class="tm">09:14:02</span><span><span class="k">api</span> <span class="s">POST</span> /order  <span class="dim">→ 증권사 게이트웨이</span></span></div>
-          <div class="trow"><span class="tm">09:14:02</span><span><span class="k">res</span> <span class="ok">ACCEPTED</span> ord_no=<span class="num">0x4b1f…</span> rtt=<span class="ok">38ms</span> <span class="dim">API 계층</span></span></div>
-          <div class="trow"><span class="tm">09:14:02</span><span><span class="k">dma</span> FEP 세션 직결 <span class="dim">3단계 구성 시</span> · PTP 타임스탬프 채집</span></div>
-          <div class="trow"><span class="tm">09:14:03</span><span><span class="k">fill</span> 체결 2계약 @382.15 <span class="dim">(모의계좌 로그 예시)</span></span></div>
+          <div class="trow"><span class="tm">09:14:02</span><span data-i18n="hero.log.api"><span class="k">api</span> <span class="s">POST</span> /order  <span class="dim">→ 증권사 게이트웨이</span></span></div>
+          <div class="trow"><span class="tm">09:14:02</span><span data-i18n="hero.log.res"><span class="k">res</span> <span class="ok">ACCEPTED</span> ord_no=<span class="num">0x4b1f…</span> rtt=<span class="ok">38ms</span> <span class="dim">API 계층</span></span></div>
+          <div class="trow"><span class="tm">09:14:02</span><span data-i18n="hero.log.dma"><span class="k">dma</span> FEP 세션 직결 <span class="dim">3단계 구성 시</span> · PTP 타임스탬프 채집</span></div>
+          <div class="trow"><span class="tm">09:14:03</span><span data-i18n="hero.log.fill"><span class="k">fill</span> 체결 2계약 @382.15 <span class="dim">(모의계좌 로그 예시)</span></span></div>
           <div class="tdiv"></div>
-          <div class="trow"><span class="tm">09:14:03</span><span><span class="k">notify</span> 체결 리포트 기록·알림 <span class="ok">✓</span></span></div>
-          <div class="trow"><span class="tm">09:14:03</span><span><span class="k">kill</span> 킬스위치 <span class="ok">ARMED</span> <span class="dim">/ 정지·청산 대기</span></span></div>
+          <div class="trow"><span class="tm">09:14:03</span><span data-i18n="hero.log.notify"><span class="k">notify</span> 체결 리포트 기록·알림 <span class="ok">✓</span></span></div>
+          <div class="trow"><span class="tm">09:14:03</span><span data-i18n="hero.log.kill"><span class="k">kill</span> 킬스위치 <span class="ok">ARMED</span> <span class="dim">/ 정지·청산 대기</span></span></div>
         </div>
         <div class="tkpi">
-          <div><b>μs~0.1s</b><span>3단 계층 지연</span></div>
-          <div><b>24/7</b><span>무인 감시</span></div>
-          <div><b>0원</b><span>추가 서버비*</span></div>
+          <div><b>μs~0.1s</b><span data-i18n="hero.kpi1">3단 계층 지연</span></div>
+          <div><b>24/7</b><span data-i18n="hero.kpi2">무인 감시</span></div>
+          <div><b data-i18n="hero.kpi3b">0원</b><span data-i18n="hero.kpi3">추가 서버비*</span></div>
         </div>
       </div>
-      <p class="mock-cap">* 내 PC에서 구동 시. 예시 화면(모의)이며 실제 체결·수익을 의미하지 않습니다.</p>
+      <p class="mock-cap" data-i18n="hero.cap">* 내 PC에서 구동 시. 예시 화면(모의)이며 실제 체결·수익을 의미하지 않습니다.</p>
     </div>
   </div>
 </section>
@@ -756,19 +852,19 @@
 <div class="stats">
   <div class="wrap stats-in">
     <div class="stat">
-      <span class="st-tier">1단계 · 트레이딩뷰 웹훅 브릿지</span>
+      <span class="st-tier" data-i18n="stats.t1">1단계 · 트레이딩뷰 웹훅 브릿지</span>
       <b>~0.1s</b>
-      <span>차트 알림 → 내 계좌 자동 주문</span>
+      <span data-i18n="stats.v1">차트 알림 → 내 계좌 자동 주문</span>
     </div>
     <div class="stat">
-      <span class="st-tier">2단계 · API 단독 엔진</span>
-      <b>ms 단위</b>
-      <span>증권사·코인 24/7 무인 실행</span>
+      <span class="st-tier" data-i18n="stats.t2">2단계 · API 단독 엔진</span>
+      <b data-i18n="stats.s2b">ms 단위</b>
+      <span data-i18n="stats.v2">증권사·코인 24/7 무인 실행</span>
     </div>
     <div class="stat">
-      <span class="st-tier">3단계 · 초고속 DMA 직결</span>
+      <span class="st-tier" data-i18n="stats.t3">3단계 · 초고속 DMA 직결</span>
       <b>μs · PTP ns</b>
-      <span>전용 프로세스 · 최우선 체결 설계</span>
+      <span data-i18n="stats.v3">전용 프로세스 · 최우선 체결 설계</span>
     </div>
   </div>
 </div>
@@ -778,15 +874,15 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">43-SEC OVERVIEW</span>
-      <h2>43초로 보는 전체 구조</h2>
-      <p>트레이딩뷰 웹훅부터 API 단독 엔진, 초고속 DMA까지 — 한 편으로 정리했습니다. 누르면 바로 재생됩니다.</p>
+      <h2 data-i18n="promo.h2">43초로 보는 전체 구조</h2>
+      <p data-i18n="promo.p">트레이딩뷰 웹훅부터 API 단독 엔진, 초고속 DMA까지 — 한 편으로 정리했습니다. 누르면 바로 재생됩니다.</p>
     </div>
 
     <div class="promo-frame rv">
       <video controls playsinline preload="metadata" poster="og-image.png" src="promo-shorts.mp4"
-             aria-label="아포피스 트레이딩 랩 43초 홍보영상"></video>
+             aria-label="아포피스 트레이딩 랩 43초 홍보영상" data-i18n-aria="promo.aria"></video>
     </div>
-    <p class="promo-cap rv">세로형 9:16 · 43초 · 소리 포함</p>
+    <p class="promo-cap rv" data-i18n="promo.cap">세로형 9:16 · 43초 · 소리 포함</p>
   </div>
 </section>
 
@@ -795,24 +891,24 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">WHY AUTOMATION</span>
-      <h2>좋은 자리를 찾아도, 손으로 누르는 순간 늦습니다</h2>
-      <p>전략은 이미 차트 위에 있습니다. 문제는 그 시그널을 계좌의 주문으로 옮기는 마지막 한 단계입니다.</p>
+      <h2 data-i18n="pain.h2">좋은 자리를 찾아도, 손으로 누르는 순간 늦습니다</h2>
+      <p data-i18n="pain.p">전략은 이미 차트 위에 있습니다. 문제는 그 시그널을 계좌의 주문으로 옮기는 마지막 한 단계입니다.</p>
     </div>
     <div class="pain-grid">
       <div class="pain-card rv">
         <div class="no">PAIN 01</div>
-        <h3>시그널과 체결 사이의 3분</h3>
-        <p>알림을 보고 창을 열고 주문을 넣는 사이 가격은 이미 지나갑니다. 장 시작·마감처럼 초 단위가 중요한 순간엔 사람이 따라갈 수 없습니다.</p>
+        <h3 data-i18n="pain.c1h">시그널과 체결 사이의 3분</h3>
+        <p data-i18n="pain.c1p">알림을 보고 창을 열고 주문을 넣는 사이 가격은 이미 지나갑니다. 장 시작·마감처럼 초 단위가 중요한 순간엔 사람이 따라갈 수 없습니다.</p>
       </div>
       <div class="pain-card rv">
         <div class="no">PAIN 02</div>
-        <h3>챙겨야 하는데 챙기지 못하는 밤</h3>
-        <p>해외선물·야간 세션까지 화면을 붙잡고 있을 수는 없습니다. 규칙을 정해 두고도 자리를 비우면 계획은 그대로 무너집니다.</p>
+        <h3 data-i18n="pain.c2h">챙겨야 하는데 챙기지 못하는 밤</h3>
+        <p data-i18n="pain.c2p">해외선물·야간 세션까지 화면을 붙잡고 있을 수는 없습니다. 규칙을 정해 두고도 자리를 비우면 계획은 그대로 무너집니다.</p>
       </div>
       <div class="pain-card rv">
         <div class="no">PAIN 03</div>
-        <h3>어디서부터 손대야 할지 모르는 구조</h3>
-        <p>웹훅? API? HTS 자동주문? 유튜브마다 말이 다르고, 업체마다 계약 구조도 다릅니다. 내 계좌·내 증권사에 맞는 조합을 정하는 일부터 어렵습니다.</p>
+        <h3 data-i18n="pain.c3h">어디서부터 손대야 할지 모르는 구조</h3>
+        <p data-i18n="pain.c3p">웹훅? API? HTS 자동주문? 유튜브마다 말이 다르고, 업체마다 계약 구조도 다릅니다. 내 계좌·내 증권사에 맞는 조합을 정하는 일부터 어렵습니다.</p>
       </div>
     </div>
   </div>
@@ -823,8 +919,8 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">ARCHITECTURE</span>
-      <h2>시그널이 주문이 되는 흐름</h2>
-      <p>복잡한 서버 없이도 시작할 수 있게, 그리고 실계좌에서 사고가 나지 않도록 안전장치를 먼저 설계합니다.</p>
+      <h2 data-i18n="arch.h2">시그널이 주문이 되는 흐름</h2>
+      <p data-i18n="arch.p">복잡한 서버 없이도 시작할 수 있게, 그리고 실계좌에서 사고가 나지 않도록 안전장치를 먼저 설계합니다.</p>
     </div>
 
     <div class="flow rv">
@@ -833,12 +929,12 @@
           <div class="icon">①</div>
           <span class="chip">SIGNAL</span>
         </div>
-        <h3>트레이딩뷰 알림</h3>
-        <p class="desc">파인스크립트 전략·지표가 조건을 만족하면 JSON 형태의 웹훅 알림을 발생시킵니다.</p>
+        <h3 data-i18n="arch.s1h">트레이딩뷰 알림</h3>
+        <p class="desc" data-i18n="arch.s1p">파인스크립트 전략·지표가 조건을 만족하면 JSON 형태의 웹훅 알림을 발생시킵니다.</p>
         <ul>
-          <li>Pine Script v5·v6 전략 및 지표</li>
-          <li>웹훅 메시지 규격(진입/청산/손절) 설계</li>
-          <li>종목·수량·방향 파라미터 인코딩</li>
+          <li data-i18n="arch.s1li1">Pine Script v5·v6 전략 및 지표</li>
+          <li data-i18n="arch.s1li2">웹훅 메시지 규격(진입/청산/손절) 설계</li>
+          <li data-i18n="arch.s1li3">종목·수량·방향 파라미터 인코딩</li>
         </ul>
       </div>
 
@@ -854,12 +950,12 @@
           <div class="icon">②</div>
           <span class="chip">BRIDGE</span>
         </div>
-        <h3>웹훅 수신 · 검증 엔진</h3>
-        <p class="desc">웹훅으로 들어온 신호를 검증하고, 증권사·거래소 주문 규격으로 바꿔 주는 중간 계층입니다.</p>
+        <h3 data-i18n="arch.s2h">웹훅 수신 · 검증 엔지</h3>
+        <p class="desc" data-i18n="arch.s2p">웹훅으로 들어온 신호를 검증하고, 증권사·거래소 주문 규격으로 바꿔 주는 중간 계층업니다.</p>
         <ul>
-          <li>서명·토큰 검증, 중복·재전송 차단</li>
-          <li>승인 모드(수동 확인) / 자동 모드 선택</li>
-          <li>체결·오류·한도 로그 기록과 알림</li>
+          <li data-i18n="arch.s2li1">서명·토큰 검증, 중복·재전송 차단</li>
+          <li data-i18n="arch.s2li2">승인 모드(수동 확인) / 자동 모드 선택</li>
+          <li data-i18n="arch.s2li3">체결·오류·한도 로그 기록과 알림</li>
         </ul>
       </div>
 
@@ -875,12 +971,12 @@
           <div class="icon">③</div>
           <span class="chip">EXECUTION</span>
         </div>
-        <h3>내 PC·서버의 증권사 API</h3>
-        <p class="desc">주문은 계좌 소유자의 환경에서 증권사 OpenAPI로 나갑니다. 키와 계좌는 밖으로 나가지 않습니다.</p>
+        <h3 data-i18n="arch.s3h">내 PC·서버의 증권사 API</h3>
+        <p class="desc" data-i18n="arch.s3p">주문은 계좌 소유자의 환경에서 증권사 OpenAPI로 나갑니다. 키와 계좌는 밖으로 나가지 않습니다.</p>
         <ul>
-          <li>국내주식 · 선물옵션 · 해외주식 · 채권 (증권사별 범위 상이)</li>
-          <li>REST · WebSocket · 실시간 시세 연동</li>
-          <li>킬스위치·주문 전 잔고·한도 사전 점검</li>
+          <li data-i18n="arch.s3li1">국내주식 · 선물옵션 · 해외주식 · 채권 (증권사별 범위 상이)</li>
+          <li data-i18n="arch.s3li2">REST · WebSocket · 실시간 시세 연동</li>
+          <li data-i18n="arch.s3li3">킬스위치·주문 전 잔고·한도 사전 점검</li>
         </ul>
       </div>
     </div>
@@ -888,10 +984,10 @@
     <div class="flow-foot rv">
       <div class="lat">
         <b>μs~0.1s</b>
-        <span>3단 계층 설계 — 웹훅 · API · DMA</span>
+        <span data-i18n="arch.latspan">3단 계층 설계 — 웹훅 · API · DMA</span>
       </div>
       <div class="sep"></div>
-      <p>
+      <p data-i18n="arch.foot">
         실제 지연은 네트워크·증권사 게이트웨이 응답·호가 상황에 따라 달라집니다. 그래서 속도만이 아니라
         <b class="gold">끊겨도 사고가 나지 않는 구조</b>(연결 끊김 시 주문 중단, 미확인 주문 재전송 금지, 강제 청산 규칙)를 함께 설계합니다.
       </p>
@@ -904,8 +1000,8 @@
   <div class="wrap">
     <div class="sec-head rv wide">
       <span class="eyebrow">VERIFIED STRATEGY ARCHITECTURE</span>
-      <h2>대표 검증 전략 5종, 국내 파생 3종과 해외 코인 2종</h2>
-      <p>실전에서 검증해 둔 구조 중 지금도 기준으로 쓰는 대표 레퍼런스 모델입니다. 매매를 대신해 드리는 상품이 아니라,
+      <h2 data-i18n="models.h2">대표 검증 전략 5종, 국내 파생 3종과 해외 코인 2종</h2>
+      <p data-i18n="models.p">실전에서 검증해 둔 구조 중 지금도 기준으로 쓰는 대표 레퍼런스 모델입니다. 매매를 대신해 드리는 상품이 아니라,
         고객님의 계좌·비용·시장에 맞춰 구현하는 <b class="gold">출발점</b>입니다. 다섯 모델 모두 규칙이 문서로 남아 있어
         파라미터와 청산 조건을 같은 언어로 검증하고, 그 위에 고객 고유의 로직을 얹을 수 있습니다.</p>
     </div>
@@ -913,8 +1009,8 @@
     <div class="model-group rv">
       <div class="mg-head">
         <span class="mg-k">DOMESTIC DERIVATIVES · 01–03</span>
-        <b>국내 파생 3종 — 교보 · DB · 유안타 OpenAPI</b>
-        <span class="mir">지수선물 · 코스피200 옵션</span>
+        <b data-i18n="models.g1b">국내 파생 3종 — 교보 · DB · 유안타 OpenAPI</b>
+        <span class="mir" data-i18n="models.g1mir">지수선물 · 코스피200 옵션</span>
       </div>
       <div class="mg-grid">
 
@@ -923,16 +1019,16 @@
             <span class="mc-n">01</span>
             <span class="mc-mk">Intraday Breakout</span>
           </div>
-          <h4>지수선물 당일 돌파<br>ORB + 노이즈 필터</h4>
-          <div class="mc-sub">코스피200 지수선물 · 08:45~09:00 레인지 · 당일 청산</div>
-          <p class="mc-desc">시가가 만들어지는 구간의 박스 상·하단을 이탈할 때 진입하고, 장 마감 전에 정리하는 당일 매매 구조입니다.
+          <h4 data-i18n="models.m1h">지수선물 당일 돌파<br>ORB + 노이즈 필터</h4>
+          <div class="mc-sub" data-i18n="models.m1sub">코스피200 지수선물 · 08:45~09:00 레인지 · 당일 청산</div>
+          <p class="mc-desc" data-i18n="models.m1p">시가가 만들어지는 구간의 박스 상·하단을 이탈할 때 진입하고, 장 마감 전에 정리하는 당일 매매 구조입니다.
             방향을 맞히는 것보다 <b>박스 폭과 비용</b>이 성과를 가르기 때문에, 폭 필터를 먼저 봅니다.</p>
           <ul>
-            <li><b>박스 폭 1~3pt 구간만</b> 진입 — 폭이 넓으면 손절이 멀어져 손익비가 무너집니다.</li>
-            <li><b>노이즈 비율(20~30일 평균)</b>을 k로 써서 시가 + k×전일 레인지로 목표가를 잡습니다.</li>
-            <li>+1pt·+2pt <b>분할 익절</b>과 박스 반대단 손절, 야간 갭 보정 후 진입.</li>
+            <li data-i18n="models.m1li1"><b>박스 폭 1~3pt 구간만</b> 진입 — 폭이 넓으면 손절이 멀어져 손익비가 무너집니다.</li>
+            <li data-i18n="models.m1li2"><b>노이즈 비율(20~30일 평균)</b>을 k로 써서 시가 + k×전일 레인지로 목표가를 잡습니다.</li>
+            <li data-i18n="models.m1li3">+1pt·+2pt <b>분할 익절</b>과 박스 반대단 손절, 야간 갭 보정 후 진입.</li>
           </ul>
-          <div class="tags"><span>교보</span><span>DB</span><span>유안타</span><span>국내선물</span></div>
+          <div class="tags"><span data-i18n="models.tag.kyobo">교보</span><span>DB</span><span data-i18n="models.tag.yuanta">유안타</span><span data-i18n="models.tag.kfut">국내선물</span></div>
         </article>
 
         <article class="mcard">
@@ -940,16 +1036,16 @@
             <span class="mc-n">02</span>
             <span class="mc-mk">Conditional Long Vol</span>
           </div>
-          <h4>코스피200 옵션<br>조건부 양매수</h4>
-          <div class="mc-sub">KOSPI200 옵션(위클리 포함) · DTE 21~45 · 풋 편향 OTM</div>
-          <p class="mc-desc">풋과 콜을 함께 사서 방향을 지우고 변동성만 남기는 구조입니다. 무조건 사면 세타에 지기 때문에
+          <h4 data-i18n="models.m2h">코스피200 옵션<br>조건부 양매수</h4>
+          <div class="mc-sub" data-i18n="models.m2sub">KOSPI200 옵션(위클리 포함) · DTE 21~45 · 풋 편향 OTM</div>
+          <p class="mc-desc" data-i18n="models.m2p">풋과 콜을 함께 사서 방향을 지우고 변동성만 남기는 구조입니다. 무조건 사면 세타에 지기 때문에
             <b>들어갈 때를 조건으로 거릅니다</b> — 변동성이 눌린 구간에서만, 손익분기 거리가 가까울 때만.</p>
           <ul>
-            <li><b>IV 하위 구간 + 촉매</b>가 있을 때만 진입, 손익분기 거리 ≤ 0.5×기대변동폭.</li>
-            <li>총 프리미엄 <b>1~2% 상한</b>·세트 3개 이내, 풋:콜 65:35~70:30.</li>
-            <li><b>−30% / +40% 기계적 청산</b>, 만기 당일 보유 금지.</li>
+            <li data-i18n="models.m2li1"><b>IV 하위 구간 + 촉매</b>가 있을 때만 진입, 손익분기 거리 ≤ 0.5×기대변동폭.</li>
+            <li data-i18n="models.m2li2">총 프리미엄 <b>1~2% 상한</b>·세트 3개 이내, 풋:콜 65:35~70:30.</li>
+            <li data-i18n="models.m2li3"><b>−30% / +40% 기계적 청산</b>, 만기 당일 보유 금지.</li>
           </ul>
-          <div class="tags"><span>교보 파생</span><span>유안타 지수옵션</span><span>DB</span></div>
+          <div class="tags"><span data-i18n="models.tag.kyoboDeriv">교보 파생</span><span data-i18n="models.tag.yuantaIdx">유안타 지수옵션</span><span>DB</span></div>
         </article>
 
         <article class="mcard">
@@ -957,16 +1053,16 @@
             <span class="mc-n">03</span>
             <span class="mc-mk">Multi-day Trend</span>
           </div>
-          <h4>중기 오버나잇 추세추종<br>일목균형표 · EMA</h4>
-          <div class="mc-sub">선물·현물 · 60분·일봉 · 오버나잇 보유</div>
-          <p class="mc-desc">일목 전환선·기준선 교차와 EMA 21/55/200 정배열이 같은 방향을 가리킬 때 진입해 여러 날 보유합니다.
+          <h4 data-i18n="models.m3h">중기 오버나잇 추세추종<br>일목균형표 · EMA</h4>
+          <div class="mc-sub" data-i18n="models.m3sub">선물·현물 · 60분·일봉 · 오버나잇 보유</div>
+          <p class="mc-desc" data-i18n="models.m3p">일목 전환선·기준선 교차와 EMA 21/55/200 정배열이 같은 방향을 가리킬 때 진입해 여러 날 보유합니다.
             하루 안의 노이즈를 버리고 추세 구간을 가져오는 대신, <b>야간 갭과 변동성 사이징</b>을 설계에 넣습니다.</p>
           <ul>
-            <li>상위 주기 레짐으로 방향을 고정하고, 하위 주기 신호만 실행에 씁니다.</li>
-            <li><b>ATR 트레일</b>로 추세 종료를 기계적으로 처리 — 판단을 개입시키지 않습니다.</li>
-            <li><b>변동성 타겟팅 사이징</b>(1포지션 일변동 0.10% 목표)과 야간 세션 갭 규칙 포함.</li>
+            <li data-i18n="models.m3li1">상위 주기 레짐으로 방향을 고정하고, 하위 주기 신호만 실행에 씁니다.</li>
+            <li data-i18n="models.m3li2"><b>ATR 트레일</b>로 추세 종료를 기계적으로 처리 — 판단을 개입시키지 않습니다.</li>
+            <li data-i18n="models.m3li3"><b>변동성 타겟팅 사이징</b>(1포지션 일변동 0.10% 목표)과 야간 세션 갭 규칙 포함.</li>
           </ul>
-          <div class="tags"><span>교보</span><span>DB</span><span>유안타</span><span>60분·일봉</span></div>
+          <div class="tags"><span data-i18n="models.tag.kyobo">교보</span><span>DB</span><span data-i18n="models.tag.yuanta">유안타</span><span data-i18n="models.tag.60m">60분·일봉</span></div>
         </article>
 
       </div>
@@ -975,8 +1071,8 @@
     <div class="model-group rv">
       <div class="mg-head">
         <span class="mg-k">CRYPTO FUTURES · 04–05</span>
-        <b>해외 코인 2종 — Binance · Bybit USDT-M</b>
-        <span class="mir">4시간봉 추세 · 델타 뉴트럴 캐리</span>
+        <b data-i18n="models.g2b">해외 코인 2종 — Binance · Bybit USDT-M</b>
+        <span class="mir" data-i18n="models.g2mir">4시간봉 추세 · 델타 뉴트럴 캐리</span>
       </div>
       <div class="mg-grid two">
 
@@ -985,14 +1081,14 @@
             <span class="mc-n">04</span>
             <span class="mc-mk">4H Trend Follow</span>
           </div>
-          <h4>코인 선물 4H<br>일목 추세추종</h4>
-          <div class="mc-sub">Binance · Bybit USDT-M 무기한 · 4시간봉 · 1일 레짐 게이트</div>
-          <p class="mc-desc">4시간 일목 구름 돌파와 Donchian 채널 갱신이 겹칠 때만 따라가고, 1일 레짐이 역방향이면 쉬는 구조입니다.
+          <h4 data-i18n="models.m4h">코인 선물 4H<br>일목 추세추종</h4>
+          <div class="mc-sub" data-i18n="models.m4sub">Binance · Bybit USDT-M 무기한 · 4시간봉 · 1일 레짐 게이트</div>
+          <p class="mc-desc" data-i18n="models.m4p">4시간 일목 구름 돌파와 Donchian 채널 갱신이 겹칠 때만 따라가고, 1일 레짐이 역방향이면 쉬는 구조입니다.
             코인은 수수료·펀딩이 무거워 <b>회전을 줄이는 것</b>이 전략의 절반입니다.</p>
           <ul>
-            <li>1일 레짐 게이트가 꺼져 있으면 <b>신규 진입 금지</b> — 횡보 구간을 구조로 걸러냅니다.</li>
-            <li>ATR 트레일 청산, 레버리지 <b>2~3배 상한</b>, 포지션당 리스크 예산 고정.</li>
-            <li>펀딩·수수료를 손익 계산에 포함하고, 미체결·재접속 상태를 별도로 표시합니다.</li>
+            <li data-i18n="models.m4li1">1일 레짐 게이트가 꺼져 있으면 <b>신규 진입 금지</b> — 횡보 구간을 구조로 걸러냅니다.</li>
+            <li data-i18n="models.m4li2">ATR 트레일 청산, 레버리지 <b>2~3배 상한</b>, 포지션당 리스크 예산 고정.</li>
+            <li data-i18n="models.m4li3">펀딩·수수료를 손익 계산에 포함하고, 미체결·재접속 상태를 별도로 표시합니다.</li>
           </ul>
           <div class="tags"><span>Binance</span><span>Bybit</span><span>USDT-M</span><span>4H</span></div>
         </article>
@@ -1002,16 +1098,16 @@
             <span class="mc-n">05</span>
             <span class="mc-mk">Delta Neutral Carry</span>
           </div>
-          <h4>코인 펀딩비 캐리<br>델타 뉴트럴</h4>
-          <div class="mc-sub">Binance · Bybit(OKX 참고) · 현물 + 무기한 숏 · 방향 노출 제거</div>
-          <p class="mc-desc">현물을 사고 같은 수량의 무기한 선물을 숏으로 잡아 가격 방향을 지우고, 롱이 지불하는 펀딩을 받는 구조입니다.
+          <h4 data-i18n="models.m5h">코인 펀딩비 캐리<br>델타 뉴트럴</h4>
+          <div class="mc-sub" data-i18n="models.m5sub">Binance · Bybit(OKX 참고) · 현물 + 무기한 숏 · 방향 노출 제거</div>
+          <p class="mc-desc" data-i18n="models.m5p">현물을 사고 같은 수량의 무기한 선물을 숏으로 잡아 가격 방향을 지우고, 롱이 지불하는 펀딩을 받는 구조입니다.
             방향성 베팅이 아니라 <b>비용과 잔고를 관리하는 일</b>이 본체입니다.</p>
           <ul>
-            <li><b>델타 밴드(예: ±2%)</b> 이탈 시 자동 리밸런스 — 두 다리 중 하나만 남지 않게.</li>
-            <li>펀딩이 역전되면 신규 축소·청산 판단을 규칙으로 미리 정합니다.</li>
-            <li>거래소 분산, <b>출금 권한 없는 API 키</b>, 증거금 여유율 경보를 기본값으로.</li>
+            <li data-i18n="models.m5li1"><b>델타 밴드(예: ±2%)</b> 이탈 시 자동 리밸런스 — 두 다리 중 하나만 남지 않게.</li>
+            <li data-i18n="models.m5li2">펀딩이 역전되면 신규 축소·청산 판단을 규칙으로 미리 정합니다.</li>
+            <li data-i18n="models.m5li3">거래소 분산, <b>출금 권한 없는 API 키</b>, 증거금 여유율 경보를 기본값으로.</li>
           </ul>
-          <div class="tags"><span>Binance</span><span>Bybit</span><span>현물 + 선물</span><span>캐리</span></div>
+          <div class="tags"><span>Binance</span><span>Bybit</span><span data-i18n="models.tag.spotPerp">현물 + 선물</span><span data-i18n="models.tag.carry">캐리</span></div>
         </article>
 
       </div>
@@ -1020,131 +1116,131 @@
     <div class="msgs rv">
       <div class="msg">
         <div class="mh"><span>01 · REFERENCE, NOT MENU</span></div>
-        <p>“위 5종은 당사가 실전 검증해 둔 <b>대표 레퍼런스 모델</b>일 뿐, 고객 고유의 어떤 매매 로직·지표·다계좌 구조든
+        <p data-i18n="models.msg1">“위 5종은 당사가 실전 검증해 둔 <b>대표 레퍼런스 모델</b>일 뿐, 고객 고유의 어떤 매매 로직·지표·다계좌 구조든
           <b>1:1 맞춤 설계 및 구현</b>이 가능합니다.”</p>
       </div>
       <div class="msg">
         <div class="mh"><span>02 · WITHIN PROVIDER POLICY</span></div>
-        <p>“각 증권사·거래소가 <b>공식 API/DMA로 제공하는 서비스 범위·정책 제한 내</b>에서 구현 가능하며,
+        <p data-i18n="models.msg2">“각 증권사·거래소가 <b>공식 API/DMA로 제공하는 서비스 범위·정책 제한 내</b>에서 구현 가능하며,
           상담 시 사용 계좌의 <b>지원 여부를 무료로 사전 검토</b>해 드립니다.”</p>
       </div>
     </div>
 
     <div class="mfoot rv">
-      <span>※ 위 5종은 <b>구조와 규칙을 설명한 레퍼런스</b>이며, 어떤 모델도 수익·성과를 보장하지 않습니다. 파라미터는 계좌 규모·실제 수수료율·호가 유동성에 맞춰 다시 검증한 뒤 적용합니다.</span>
-      <span>※ 국내 파생 3종은 <b>교보·DB·유안타증권의 공식 OpenAPI·DMA 지원 범위</b>에서, 해외 코인 2종은 <b>Binance·Bybit USDT-M의 공식 API 범위</b>에서 구현합니다. 증권사·계좌·상품별 지원 여부와 정책 제한은 상담에서 무료로 확인해 드립니다.</span>
-      <span>※ 투자일임·대리매매·수익률 보장이 아니며, 매매 판단과 실행의 최종 책임은 계좌 소유자에게 있습니다.</span>
+      <span data-i18n="models.foot1">※ 위 5종은 <b>구조와 규칙을 설명한 레퍼런스</b>이며, 어떤 모델도 수익·성과를 보장하지 않습니다. 파라미터는 계좌 규모·실제 수수료율·호가 유동성에 맞춰 다시 검증한 뒤 적용합니다.</span>
+      <span data-i18n="models.foot2">※ 국내 파생 3종은 <b>교보·DB·유안타증권의 공식 OpenAPI·DMA 지원 범위</b>에서, 해외 코인 2종은 <b>Binance·Bybit USDT-M의 공식 API 범위</b>에서 구현합니다. 증권사·계좌·상품별 지원 여부와 정책 제한은 상담에서 무료로 확인해 드립니다.</span>
+      <span data-i18n="models.foot3">※ 투자일임·대리매매·수익률 보장이 아니며, 매매 판단과 실행의 최종 책임은 계좌 소유자에게 있습니다.</span>
     </div>
 
     <div class="sub-head rv" id="ui4">
       <span class="eyebrow">4-TAB INTEGRATED UI</span>
-      <h3>전용 4탭 통합 UI, 실행부터 검증까지</h3>
-      <p>전략이 돌아가는 동안 사람이 봐야 하는 것은 차트가 아니라 <b>주문과 리스크의 상태</b>입니다.
+      <h3 data-i18n="ui4.h3">전용 4탭 통합 UI, 실행부터 검증까지</h3>
+      <p data-i18n="ui4.p">전략이 돌아가는 동안 사람이 봐야 하는 것은 차트가 아니라 <b>주문과 리스크의 상태</b>입니다.
         그래서 화면을 네 탭으로 나눴습니다. 한 화면에서 감시하고, 막고, 다시 재현할 수 있어야 실계좌에 올릴 수 있습니다.</p>
     </div>
 
     <div class="u4 rv" aria-hidden="true">
       <div class="u4bar">
         <span class="mode">MODE · PAPER</span>
-        <span class="ok"><i></i>세션 정상</span>
-        <span>시세 수신 <b>p50 / p99</b></span>
-        <span>주문 거부율 <b>—</b></span>
-        <span>당일 손익 <b>—</b></span>
-        <span>킬스위치 <b>ARMED</b></span>
+        <span class="ok" data-i18n="ui4.bar.session"><i></i>세션 정상</span>
+        <span data-i18n="ui4.bar.quote">시세 수신 <b>p50 / p99</b></span>
+        <span data-i18n="ui4.bar.reject">주문 거부율 <b>—</b></span>
+        <span data-i18n="ui4.bar.pnl">당일 손익 <b>—</b></span>
+        <span data-i18n="ui4.bar.kill">킬스위치 <b>ARMED</b></span>
       </div>
       <div class="u4tabs">
-        <span class="on"><i>01</i>실행</span>
-        <span><i>02</i>전략</span>
-        <span><i>03</i>리스크</span>
-        <span><i>04</i>검증</span>
+        <span class="on" data-i18n="ui4.tab1"><i>01</i>실행</span>
+        <span data-i18n="ui4.tab2"><i>02</i>전략</span>
+        <span data-i18n="ui4.tab3"><i>03</i>리스크</span>
+        <span data-i18n="ui4.tab4"><i>04</i>검증</span>
       </div>
       <div class="u4panels">
         <div class="u4p">
           <div class="pn-t">EXECUTION</div>
           <ul>
-            <li>신호 → 접수 → 체결 타임라인 <em>원장</em></li>
-            <li>포지션별 청산가·보유시간·미실현손익</li>
-            <li>미확인(UNKNOWN) 주문 · 재전송 금지</li>
-            <li>세션·시세·연결 끊김 상태 표시</li>
+            <li data-i18n="ui4.p1li1">신호 → 접수 → 체결 타임라인 <em>원장</em></li>
+            <li data-i18n="ui4.p1li2">포지션별 청산가·보유시간·미실현손익</li>
+            <li data-i18n="ui4.p1li3">미확인(UNKNOWN) 주문 · 재전송 금지</li>
+            <li data-i18n="ui4.p1li4">세션·시세·연결 끊김 상태 표시</li>
           </ul>
         </div>
         <div class="u4p">
           <div class="pn-t">STRATEGY</div>
           <ul>
-            <li>파라미터 YAML <em>버전·해시·이력</em></li>
-            <li>신호 로그 — <em>통과 / 탈락 사유</em></li>
-            <li>슬리피지 분포 · 체결 품질</li>
-            <li>DRY / PAPER / LIVE 모드 배지</li>
+            <li data-i18n="ui4.p2li1">파라미터 YAML <em>버전·해시·이력</em></li>
+            <li data-i18n="ui4.p2li2">신호 로그 — <em>통과 / 탈락 사유</em></li>
+            <li data-i18n="ui4.p2li3">슬리피지 분포 · 체결 품질</li>
+            <li data-i18n="ui4.p2li4">DRY / PAPER / LIVE 모드 배지</li>
           </ul>
         </div>
         <div class="u4p">
           <div class="pn-t">RISK</div>
           <ul>
-            <li>2단 킬스위치 <em>계좌 / 전략</em></li>
-            <li>WARN → REDUCE → FLATTEN → HALT</li>
-            <li>일일 손실 한도 · 주문 수 · 노출 게이지</li>
-            <li>발동자·사유 기록, 재개는 수동</li>
+            <li data-i18n="ui4.p3li1">2단 킬스위치 <em>계좌 / 전략</em></li>
+            <li data-i18n="ui4.p3li2">WARN → REDUCE → FLATTEN → HALT</li>
+            <li data-i18n="ui4.p3li3">일일 손실 한도 · 주문 수 · 노출 게이지</li>
+            <li data-i18n="ui4.p3li4">발동자·사유 기록, 재개는 수동</li>
           </ul>
         </div>
         <div class="u4p">
           <div class="pn-t">VERIFICATION</div>
           <ul>
-            <li>백테스트 · <em>워크포워드 IS/OOS</em></li>
-            <li>실제 수수료율 · 호가 슬리피지 모델</li>
-            <li>몬테카를로 — 거래 순서·비용 분포</li>
-            <li>“OOS 아님” 경고 배지 · 해시 결박</li>
+            <li data-i18n="ui4.p4li1">백테스트 · <em>워크포워드 IS/OOS</em></li>
+            <li data-i18n="ui4.p4li2">실제 수수료율 · 호가 슬리피지 모델</li>
+            <li data-i18n="ui4.p4li3">몬테카를로 — 거래 순서·비용 분포</li>
+            <li data-i18n="ui4.p4li4">“OOS 아님” 경고 배지 · 해시 결박</li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="u4cap rv">화면은 표준안의 구조 예시입니다. 자리표시자 값은 실제 계좌·성과와 무관하며, 상태는 색만이 아니라 글자로도 표시합니다(원격 접속·색각 대비).</p>
+    <p class="u4cap rv" data-i18n="ui4.cap">화면은 표준안의 구조 예시입니다. 자리표시자 값은 실제 계좌·성과와 무관하며, 상태는 색만이 아니라 글자로도 표시합니다(원격 접속·색각 대비).</p>
 
     <div class="feat3 rv">
       <div class="feat">
         <span class="fk">SMART SPLIT EXIT</span>
-        <h4>스마트 분할 청산</h4>
-        <p>시장가 한 번에 던지는 청산은 호가를 밀어 체결가를 스스로 나쁘게 만듭니다. <b>호가 잔량을 보며 지정가로 나눠</b> 청산하고,
+        <h4 data-i18n="feat.1h">스마트 분할 청산</h4>
+        <p data-i18n="feat.1p1">시장가 한 번에 던지는 청산은 호가를 밀어 체결가를 스스로 나쁘게 만듭니다. <b>호가 잔량을 보며 지정가로 나눠</b> 청산하고,
           최대 10단 분할익절·트레일링·본전 이동을 규칙으로 고정합니다.</p>
-        <p>미체결은 정해진 시간·가격 조건에서 취소합니다 — 남겨 둔 주문이 다음 날 포지션이 되는 일을 막습니다.</p>
+        <p data-i18n="feat.1p2">미체결은 정해진 시간·가격 조건에서 취소합니다 — 남겨 둔 주문이 다음 날 포지션이 되는 일을 막습니다.</p>
       </div>
       <div class="feat">
         <span class="fk">TWO-STAGE KILL SWITCH</span>
-        <h4>2단 킬스위치</h4>
-        <p><b>1단 일시정지</b> — 신규 주문을 막고 미체결을 취소하되 포지션은 유지합니다. <b>2단 정지</b> — 전량 청산 후 엔진을 멈춥니다.
+        <h4 data-i18n="feat.2h">2단 킬스위치</h4>
+        <p data-i18n="feat.2p1"><b>1단 일시정지</b> — 신규 주문을 막고 미체결을 취소하되 포지션은 유지합니다. <b>2단 정지</b> — 전량 청산 후 엔진을 멈춥니다.
           계좌 단위와 전략 단위를 따로 두어, 한 전략의 오류가 다른 전략까지 끌고 가지 않게 합니다.</p>
-        <p>재개는 <b>사람이 사유를 남겨야</b> 풀립니다. 자동 재개는 두지 않습니다.</p>
+        <p data-i18n="feat.2p2">재개는 <b>사람이 사유를 남겨야</b> 풀립니다. 자동 재개는 두지 않습니다.</p>
       </div>
       <div class="feat">
         <span class="fk">CUSTOM SIMULATOR</span>
-        <h4>맞춤형 성과 시뮬레이터</h4>
-        <p>내 계좌의 <b>실제 수수료율과 호가 슬리피지</b>를 넣고, 구간을 갈라 <b>워크포워드</b>로 검증하며,
+        <h4 data-i18n="feat.3h">맞춤형 성과 시뮬레이터</h4>
+        <p data-i18n="feat.3p1">내 계좌의 <b>실제 수수료율과 호가 슬리피지</b>를 넣고, 구간을 갈라 <b>워크포워드</b>로 검증하며,
           <b>몬테카를로</b>로 거래 순서가 바뀌어도 버티는지 봅니다.</p>
-        <p>결과는 수익 예측이 아니라 “이 비용 구조에서 이 규칙이 성립하는가”의 판정입니다. 통과하지 못한 설정은 실계좌로 올리지 않습니다.</p>
+        <p data-i18n="feat.3p2">결과는 수익 예측이 아니라 “이 비용 구조에서 이 규칙이 성립하는가”의 판정입니다. 통과하지 못한 설정은 실계좌로 올리지 않습니다.</p>
       </div>
     </div>
 
     <div class="simrep rv">
       <div class="sr-head">
         <span class="eyebrow">SIMULATION REPORT · SAMPLE</span>
-        <h3>검증 리포트는 이렇게 나옵니다</h3>
-        <p>누적 수익곡선과 벤치마크, 언더워터 낙폭, 월별 수익률 히트맵, 그리고 샤프·MDD·워크포워드·몬테카를로 요약까지
+        <h3 data-i18n="simrep.h3">검증 리포트는 이렇게 나옵니다</h3>
+        <p data-i18n="simrep.p">누적 수익곡선과 벤치마크, 언더워터 낙폭, 월별 수익률 히트맵, 그리고 샤프·MDD·워크포워드·몬테카를로 요약까지
           한 장으로 정리합니다. <b>아래 이미지는 형식을 보여 드리는 예시(샘플 데이터)</b>이고, 실제 검증은 고객님 계좌의 수수료율·호가 슬리피지로
           다시 돌려 나온 값으로 갱신합니다.</p>
       </div>
       <figure class="shot simrep-fig">
-        <div class="bar"><span class="n">SIM</span><span class="t">전략검증 시뮬레이션 리포트 — 예시 / 샘플 데이터</span><span class="r">SAMPLE</span></div>
-        <div class="body"><img src="assets/sim-report-sample.png" width="2240" height="1400" alt="전략검증 시뮬레이션 리포트 예시 — 누적 수익곡선 vs 벤치마크, 언더워터 낙폭, 월별 수익률 히트맵, 샤프·MDD·워크포워드·몬테카를로 요약(샘플 데이터)" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n">SIM</span><span class="t" data-i18n="simrep.bart">전략검증 시뮬레이션 리포트 — 예시 / 샘플 데이터</span><span class="r">SAMPLE</span></div>
+        <div class="body"><img src="assets/sim-report-sample.png" width="2240" height="1400" alt="전략검증 시뮬레이션 리포트 예시 — 누적 수익곡선 vs 벤치마크, 언더워터 낙폭, 월별 수익률 히트맵, 샤프·MDD·워크포워드·몬테카를로 요약(샘플 데이터)" data-i18n-alt="simrep.alt" loading="lazy" decoding="async"></div>
         <figcaption>
-          <b>① 누적 수익곡선 ② 언더워터 낙폭 ③ 월별 히트맵 ④ 검증 요약</b>
-          예시 값은 무작위 샘플 데이터로 만들어졌고 실제 성과·수익률이 아닙니다. 실계좌 이관 전에는 같은 리포트를
-          <em>고객님 계좌의 실제 수수료율과 슬리피지 가정</em>으로 다시 계산해, 통과한 설정만 남깁니다.
+          <b data-i18n="simrep.figb">① 누적 수익곡선 ② 언더워터 낙폭 ③ 월별 히트맵 ④ 검증 요약</b>
+          <span data-i18n="simrep.figt">예시 값은 무작위 샘플 데이터로 만들어졌고 실제 성과·수익률이 아닙니다. 실계좌 이관 전에는 같은 리포트를
+          <em>고객님 계좌의 실제 수수료율과 슬리피지 가정</em>으로 다시 계산해, 통과한 설정만 남깁니다.</span>
         </figcaption>
       </figure>
     </div>
 
     <div class="hero-actions rv" style="margin-top:30px">
-      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">내 계좌 지원 범위 무료 검토 신청 →</a>
-      <a class="btn btn-ghost" href="#service">3단계 서비스 보기</a>
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener" data-i18n="models.btn1">내 계좌 지원 범위 무료 검토 신청 →</a>
+      <a class="btn btn-ghost" href="#service" data-i18n="models.btn2">3단계 서비스 보기</a>
     </div>
   </div>
 </section>
@@ -1154,87 +1250,87 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">GET READY</span>
-      <h2>시작 전에 준비할 공식 사이트 4곳</h2>
-      <p>세 단계 모두 도구는 각 사 공식 사이트에서 본인 명의로 준비합니다. 아래 링크는 새 탭에서 열립니다.</p>
+      <h2 data-i18n="links.h2">시작 전에 준비할 공식 사이트 4곳</h2>
+      <p data-i18n="links.p">세 단계 모두 도구는 각 사 공식 사이트에서 본인 명의로 준비합니다. 아래 링크는 새 탭에서 열립니다.</p>
     </div>
 
     <div class="linkgrid rv">
       <a class="linkcard" href="https://kr.tradingview.com/" target="_blank" rel="noopener">
         <span class="ln">STEP 01 · SIGNAL</span>
-        <h3>트레이딩뷰</h3>
+        <h3 data-i18n="links.c1h">트레이딩뷰</h3>
         <span class="dom">kr.tradingview.com</span>
-        <p>차트와 파인스크립트 전략을 만들고, 조건이 맞을 때 웹훅 알림이 나가도록 설정하는 곳입니다.</p>
-        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <p data-i18n="links.c1p">차트와 파인스크립트 전략을 만들고, 조건이 맞을 때 웹훅 알림이 나가도록 설정하는 곳입니다.</p>
+        <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
       <a class="linkcard" href="https://www.iprovest.com/" target="_blank" rel="noopener">
         <span class="ln">STEP 02 · ACCOUNT</span>
-        <h3>교보증권</h3>
+        <h3 data-i18n="links.c2h">교보증권</h3>
         <span class="dom">www.iprovest.com</span>
-        <p>계좌 개설과 OpenAPI·파생 DMA 신청 창구. 국내주식·국내선물옵션에 더해 해외선물은 Provest K Global OpenAPI로 지원하며(해외주식은 미지원), 자동주문에 쓸 계좌와 인증 수단을 여기서 준비합니다.</p>
-        <span class="tags"><span>국내주식</span><span>국내선물옵션</span><span>해외선물</span></span>
-        <span class="off">해외주식 미지원</span>
-        <span class="mods">OpenAPI · Provest K Global OpenAPI(해외선물) · 윈도우 C/C++ 모듈</span>
-        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <p data-i18n="links.c2p">계좌 개설과 OpenAPI·파생 DMA 신청 창구. 국내주식·국내선물옵션에 더해 해외선물은 Provest K Global OpenAPI로 지원하며(해외주식은 미지원), 자동주문에 쓸 계좌와 인증 수단을 여기서 준비합니다.</p>
+        <div class="tags"><span data-i18n="links.c2tag1">국내주식</span><span data-i18n="links.c2tag2">국내선물옵션</span><span data-i18n="links.c2tag3">해외선물</span></div>
+        <span class="off" data-i18n="links.c2off">해외주식 미지원</span>
+        <span class="mods" data-i18n="links.c2mods">OpenAPI · Provest K Global OpenAPI(해외선물) · 윈도우 C/C++ 모듈</span>
+        <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
       <a class="linkcard" href="https://openapi.dbsec.co.kr/" target="_blank" rel="noopener">
         <span class="ln">STEP 03 · API KEY</span>
-        <h3>DB증권 OPEN API</h3>
+        <h3 data-i18n="links.c3h">DB증권 OPEN API</h3>
         <span class="dom">openapi.dbsec.co.kr</span>
-        <p>오픈API 사용신청·가이드·테스트베드·개발자 콘솔. API 키는 본인 계정에서 직접 발급받습니다.</p>
-        <span class="tags"><span>국내주식 ETF·ETN·ELW</span><span>해외주식(미국)</span><span>국내선물옵션</span><span>해외선물옵션</span><span>장내채권</span></span>
-        <span class="mods">REST / WebSocket OpenAPI · 해외선물은 실계좌 전용</span>
-        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <p data-i18n="links.c3p">오픈API 사용신청·가이드·테스트베드·개발자 콘솔. API 키는 본인 계정에서 직접 발급받습니다.</p>
+        <span class="tags"><span data-i18n="links.c3tag1">국내주식 ETF·ETN·ELW</span><span data-i18n="links.c3tag2">해외주식(미국)</span><span data-i18n="links.c3tag3">국내선물옵션</span><span data-i18n="links.c3tag4">해외선물옵션</span><span data-i18n="links.c3tag5">장내채권</span></span>
+        <span class="mods" data-i18n="links.c3mods">REST / WebSocket OpenAPI · 해외선물은 실계좌 전용</span>
+        <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
       <a class="linkcard" href="https://www.myasset.com/myasset/trading/apiSvc/TR_1604001_P1.cmd" target="_blank" rel="noopener">
-        <span class="ln">STEP 03B · API (국내+해외)</span>
-        <h3>유안타증권 티레이더 Open API</h3>
+        <span class="ln" data-i18n="links.c4ln">STEP 03B · API (국내+해외)</span>
+        <h3 data-i18n="links.c4h">유안타증권 티레이더 Open API</h3>
         <span class="dom">www.myasset.com</span>
-        <p>국내와 해외를 한 계좌·한 API로 커버하는 창구. 국내(주식·지수/상품선물·지수옵션)와 해외(미국·대만 주식·해외선물옵션)를 함께 쓸 때 검토합니다.</p>
-        <span class="tags"><span>국내주식</span><span>지수·상품선물</span><span>지수옵션</span><span>미국·대만 주식</span><span>해외선물옵션</span></span>
-        <span class="mods">Windows COM · 표준 DLL (C/C++ · C# · VB)</span>
-        <span class="go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <p data-i18n="links.c4p">국내와 해외를 한 계좌·한 API로 커버하는 창구. 국내(주식·지수/상품선물·지수옵션)와 해외(미국·대만 주식·해외선물옵션)를 함께 쓸 때 검토합니다.</p>
+        <span class="tags"><span data-i18n="links.c4tag1">국내주식</span><span data-i18n="links.c4tag2">지수·상품선물</span><span data-i18n="links.c4tag3">지수옵션</span><span data-i18n="links.c4tag4">미국·대만 주식</span><span data-i18n="links.c4tag5">해외선물옵션</span></span>
+        <span class="mods" data-i18n="links.c4mods">Windows COM · 표준 DLL (C/C++ · C# · VB)</span>
+        <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
 
     </div>
 
     <div class="ptables rv">
       <div class="ptable-wrap">
-        <div class="ptable-h"><b>표 1</b><span>증권사 OpenAPI 지원 상품</span></div>
+        <div class="ptable-h"><b data-i18n="links.t1n">표 1</b><span data-i18n="links.t1h">증권사 OpenAPI 지원 상품</span></div>
         <table class="ptable">
-          <thead><tr><th>증권사</th><th>국내</th><th>해외</th><th>연결 방식</th></tr></thead>
+          <thead><tr><th data-i18n="links.t1hd1">증권사</th><th data-i18n="links.t1hd2">국내</th><th data-i18n="links.t1hd3">해외</th><th data-i18n="links.t1hd4">연결 방식</th></tr></thead>
           <tbody>
-            <tr><th>교보증권<small>파생 DMA 강점</small></th><td class="yes"><span class="o">O</span>주식 · 선물옵션<small>ETF 포함 · 장내채권 확인 전</small></td><td class="yes"><span class="o">O</span>해외선물<small>Provest K Global OpenAPI</small><small style="color:var(--red)">해외주식 X 미지원</small></td><td style="font-size:11.5px">OpenAPI · Provest K Global OpenAPI · 윈도우 C/C++ 모듈</td></tr>
-            <tr><th>DB증권<small>해외 커버</small></th><td class="yes"><span class="o">O</span>주식 · 선물옵션 · 장내채권<small>ETF·ETN·ELW · 주간·야간</small></td><td class="yes"><span class="o">O</span>미국 주식 · 해외선물옵션<small>미국만 · 실계좌 전용</small></td><td style="font-size:11.5px">REST / WebSocket</td></tr>
-            <tr><th>유안타증권<small>티레이더 Open API</small></th><td class="yes"><span class="o">O</span>주식 · 지수/상품선물 · 지수옵션</td><td class="yes"><span class="o">O</span>미국·대만 주식 · 해외선물옵션</td><td style="font-size:11.5px">Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
+            <tr><th data-i18n="links.t1r1h">교보증권<small>파생 DMA 강점</small></th><td class="yes" data-i18n="links.t1r1d1"><span class="o">O</span>주식 · 선물옵션<small>ETF 포함 · 장내채권 확인 전</small></td><td class="yes" data-i18n="links.t1r1d2"><span class="o">O</span>해외선물<small>Provest K Global OpenAPI</small><small style="color:var(--red)">해외주식 X 미지원</small></td><td style="font-size:11.5px" data-i18n="links.t1r1d3">OpenAPI · Provest K Global OpenAPI · 윈도우 C/C++ 모듈</td></tr>
+            <tr><th data-i18n="links.t1r2h">DB증권<small>해외 커버</small></th><td class="yes" data-i18n="links.t1r2d1"><span class="o">O</span>주식 · 선물옵션 · 장내채권<small>ETF·ETN·ELW · 주간·야간</small></td><td class="yes" data-i18n="links.t1r2d2"><span class="o">O</span>미국 주식 · 해외선물옵션<small>미국만 · 실계좌 전용</small></td><td style="font-size:11.5px" data-i18n="links.t1r2d3">REST / WebSocket</td></tr>
+            <tr><th data-i18n="links.t1r3h">유안타증권<small>티레이더 Open API</small></th><td class="yes" data-i18n="links.t1r3d1"><span class="o">O</span>주식 · 지수/상품선물 · 지수옵션</td><td class="yes" data-i18n="links.t1r3d2"><span class="o">O</span>미국·대만 주식 · 해외선물옵션</td><td style="font-size:11.5px" data-i18n="links.t1r3d3">Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
           </tbody>
         </table>
-        <p class="ptable-f">교보증권은 <b>국내(주식·선물옵션) + 해외선물(Provest K Global OpenAPI)</b>·파생 DMA 강점이지만 <b>해외주식은 미지원</b>, DB증권은 <b>해외주식(미국)·해외선물옵션</b>까지 커버, 유안타증권 티레이더 Open API는 <b>국내·해외를 한 창구</b>에서 — 계좌 구조에 맞춰 고릅니다.</p>
+        <p class="ptable-f" data-i18n="links.t1f">교보증권은 <b>국내(주식·선물옵션) + 해외선물(Provest K Global OpenAPI)</b>·파생 DMA 강점이지만 <b>해외주식은 미지원</b>, DB증권은 <b>해외주식(미국)·해외선물옵션</b>까지 커버, 유안타증권 티레이더 Open API는 <b>국내·해외를 한 창구</b>에서 — 계좌 구조에 맞춰 고릅니다.</p>
       </div>
 
       <div class="ptable-wrap">
-        <div class="ptable-h"><b>표 2</b><span>암호화폐 거래소 API 지원 상품</span></div>
+        <div class="ptable-h"><b data-i18n="links.t2n">표 2</b><span data-i18n="links.t2h">암호화폐 거래소 API 지원 상품</span></div>
         <table class="ptable">
-          <thead><tr><th>거래소</th><th>현물</th><th>선물</th></tr></thead>
+          <thead><tr><th data-i18n="links.t2hd1">거래소</th><th data-i18n="links.t2hd2">현물</th><th data-i18n="links.t2hd3">선물</th></tr></thead>
           <tbody>
-            <tr><th>국내<small>코인원 · 업비트 · 빗썸</small></th><td class="yes"><span class="o">O</span>가능</td><td class="no"><span class="x">X</span>미지원</td></tr>
-            <tr><th>해외<small>바이낸스 · OKX · 바이비트</small></th><td class="yes"><span class="o">O</span>가능</td><td class="yes"><span class="o">O</span>가능<small>선물 포함</small></td></tr>
+            <tr><th data-i18n="links.t2r1h">국내<small>코인원 · 업비트 · 빗썸</small></th><td class="yes" data-i18n="links.t2r1d1"><span class="o">O</span>가능</td><td class="no" data-i18n="links.t2r1d2"><span class="x">X</span>미지원</td></tr>
+            <tr><th data-i18n="links.t2r2h">해외<small>바이낸스 · OKX · 바이비트</small></th><td class="yes" data-i18n="links.t2r2d1"><span class="o">O</span>가능</td><td class="yes" data-i18n="links.t2r2d2"><span class="o">O</span>가능<small>선물 포함</small></td></tr>
           </tbody>
         </table>
-        <p class="ptable-f">트레이딩뷰 시그널(웹훅) 연동 가능 · 증권사 OpenAPI와 <b>별도 트랙</b>입니다.</p>
+        <p class="ptable-f" data-i18n="links.t2f">트레이딩뷰 시그널(웹훅) 연동 가능 · 증권사 OpenAPI와 <b>별도 트랙</b>입니다.</p>
       </div>
     </div>
 
     <div class="affil-note rv">
       <span class="an-t">INDEPENDENT DEVELOPER — NOT AFFILIATED</span>
-      <p><b>※ 당사는 트레이딩뷰 및 각 증권사·암호화폐 거래소와 제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사입니다.</b> 표기된 회사명·서비스명은 고객 본인 계좌의 공식 OpenAPI·웹훅 호환 범위를 안내하기 위한 것이며, 해당 기관의 보증이나 공식 지원을 의미하지 않습니다.</p>
+      <p data-i18n="links.affil"><b>※ 당사는 트레이딩뷰 및 각 증권사·암호화폐 거래소와 제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사입니다.</b> 표기된 회사명·서비스명은 고객 본인 계좌의 공식 OpenAPI·웹훅 호환 범위를 안내하기 위한 것이며, 해당 기관의 보증이나 공식 지원을 의미하지 않습니다.</p>
     </div>
 
-    <p class="ptable-note rv">※ 증권사·계좌·상품별 지원 범위가 달라, 상담에서 사용 중인 계좌 기준으로 최종 구성을 확정합니다. DB증권 해외선물옵션은 실계좌에서만 가능하고, 거래소 API 키는 본인 계정에서 <b>주문 권한만</b> 발급(출금 권한 제외)하며 키는 고객님 PC·서버 밖으로 나가지 않습니다. 국내 거래소는 원화 입출금 계좌·실명 확인이 먼저 필요합니다.</p>
+    <p class="ptable-note rv" data-i18n="links.note1">※ 증권사·계좌·상품별 지원 범위가 달라, 상담에서 사용 중인 계좌 기준으로 최종 구성을 확정합니다. DB증권 해외선물옵션은 실계좌에서만 가능하고, 거래소 API 키는 본인 계정에서 <b>주문 권한만</b> 발급(출금 권한 제외)하며 키는 고객님 PC·서버 밖으로 나가지 않습니다. 국내 거래소는 원화 입출금 계좌·실명 확인이 먼저 필요합니다.</p>
 
     <div class="linknote rv">
-      <span>※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
-      <span>※ 위 4곳은 각 사가 운영하는 <b>공식 사이트</b>로, 당사는 트레이딩뷰 및 각 증권사·거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 링크는 본인 명의 계좌·키를 준비하는 경로 안내일 뿐, 해당 기관의 보증이나 공식 지원을 뜻하지 않습니다.</span>
-      <span>상담은 <b>상담 신청서(구글폼)로 24시간 접수</b>합니다. 아래 상담 문의 버튼에서 바로 작성할 수 있습니다.</span>
+      <span data-i18n="links.note2">※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
+      <span data-i18n="links.note3">※ 위 4곳은 각 사가 운영하는 <b>공식 사이트</b>로, 당사는 트레이딩뷰 및 각 증권사·거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 링크는 본인 명의 계좌·키를 준비하는 경로 안내일 뿐, 해당 기관의 보증이나 공식 지원을 뜻하지 않습니다.</span>
+      <span data-i18n="links.note4">상담은 <b>상담 신청서(구글폼)로 24시간 접수</b>합니다. 아래 상담 문의 버튼에서 바로 작성할 수 있습니다.</span>
     </div>
   </div>
 </section>
@@ -1244,17 +1340,17 @@
   <div class="wrap">
     <div class="sec-head rv wide">
       <span class="eyebrow">SERVICE LINE-UP · 3 STAGES</span>
-      <h2>1·2·3단계 — 지금 맞는 단계를 골라 시작하세요</h2>
-      <p>같은 실행 엔진을 쓰는 세 단계입니다. 1단계(트레이딩뷰 연동)로 시작해 2단계(증권사 API 단독), 3단계(DMA 직결)로 올라가도 새로 만드는 부분이 줄어듭니다. <b class="gold">아래 카드를 누르면</b> 그 단계의 상담 문의 문구가 바로 아래에 채워집니다.</p>
+      <h2 data-i18n="svc.h2">1·2·3단계 — 지금 맞는 단계를 골라 시작하세요</h2>
+      <p data-i18n="svc.p">같은 실행 엔진을 쓰는 세 단계입니다. 1단계(트레이딩뷰 연동)로 시작해 2단계(증권사 API 단독), 3단계(DMA 직결)로 올라가도 새로 만드는 부분이 줄어듭니다. <b class="gold">아래 카드를 누르면</b> 그 단계의 상담 문의 문구가 바로 아래에 채워집니다.</p>
     </div>
 
-    <p class="shot-lead rv"><span class="ld"></span><span>비로그인 공개 차트 캡처가 아닙니다. <b>직접 개발해 지금 구동 중인 트레이딩뷰 전략 · 웹훅 수신 서버 · 파생 DMA 통합 관제(콘솔·검증 화면)</b>의 실제 화면입니다. 계좌번호·웹훅 주소 등 식별정보는 가렸습니다.</span></p>
+    <p class="shot-lead rv"><span class="ld"></span><span data-i18n="svc.lead">비로그인 공개 차트 캡처가 아닙니다. <b>직접 개발해 지금 구동 중인 트레이딩뷰 전략 · 웹훅 수신 서버 · 파생 DMA 통합 관제(콘솔·검증 화면)</b>의 실제 화면입니다. 계좌번호·웹훅 주소 등 식별정보는 가렸습니다.</span></p>
 
     <div class="shot-group rv">
       <figure class="shot">
-        <div class="bar"><span class="n">①</span><span class="t">kr.tradingview.com — 실제 구동 차트 · HD현대중공업(329180) 1분</span><span class="r">LIVE CAPTURE</span></div>
-        <div class="body"><img src="assets/tv-real-chart.jpg" width="1280" height="619" alt="트레이딩뷰 국내주식 1분 차트에서 파인스크립트 전략이 BUY·DCA 타점을 표시하고 우측 알림 목록에 신호가 쌓인 실제 구동 화면" decoding="async"></div>
-        <figcaption>
+        <div class="bar"><span class="n">①</span><span class="t" data-i18n="svc.f1bart">kr.tradingview.com — 실제 구동 차트 · HD현대중공업(329180) 1분</span><span class="r">LIVE CAPTURE</span></div>
+        <div class="body"><img src="assets/tv-real-chart.jpg" width="1280" height="619" data-i18n-alt="svc.f1alt" alt="트레이딩뷰 국내주식 1분 차트에서 파인스크립트 전략이 BUY·DCA 타점을 표시하고 우측 알림 목록에 신호가 쌓인 실제 구동 화면" decoding="async"></div>
+        <figcaption data-i18n="svc.f1fig">
           <b>① 1단계의 출발점 — 차트에서 전략이 BUY·DCA 타점을 찍고, 그 순간 알림이 나갑니다</b>
           HD현대중공업(329180) 1분 차트에 파인스크립트 전략(STG MACD·RSI Scalping)의 진입·분할매수 타점이 실제로 찍혀 있고, 우측 알림 목록에 그 신호가 쌓여 있습니다. 이 알림이 JSON 웹훅으로 넘어가 주문이 됩니다.
         </figcaption>
@@ -1262,30 +1358,30 @@
 
       <div class="shot-row">
         <figure class="shot shot--portrait">
-          <div class="bar"><span class="n">②</span><span class="t">웹훅 URL 설정</span><span class="r">1단계</span></div>
-          <div class="body"><img src="assets/tv-webhook-setup.jpg" width="410" height="507" alt="트레이딩뷰 알림 설정에서 웹훅 URL을 입력해 둔 실제 화면(주소 마스킹)" decoding="async"></div>
-          <figcaption>
+          <div class="bar"><span class="n">②</span><span class="t" data-i18n="svc.f2bart">웹훅 URL 설정</span><span class="r" data-i18n="svc.f2r">1단계</span></div>
+          <div class="body"><img src="assets/tv-webhook-setup.jpg" width="410" height="507" data-i18n-alt="svc.f2alt" alt="트레이딩뷰 알림 설정에서 웹훅 URL을 입력해 둔 실제 화면(주소 마스킹)" decoding="async"></div>
+          <figcaption data-i18n="svc.f2fig">
             <b>② 1단계 — 알림을 받을 웹훅 주소 연결</b>
             트레이딩뷰 알림 설정의 웹훅 URL에 수신 주소를 넣어 두면, 전략이 조건을 만족할 때마다 JSON POST가 도착합니다. (주소는 마스킹)
           </figcaption>
         </figure>
 
         <div class="shot-side">
-          <span class="ssh">② 화면에서 보이는 것</span>
+          <span class="ssh" data-i18n="svc.f2sh">② 화면에서 보이는 것</span>
           <ul class="ssul">
-            <li><b>웹훅 URL</b> — 트레이딩뷰가 신호를 쏘는 곳. 이 주소로 JSON POST가 도착하고, 받는 쪽이 제가 만든 웹훅 수신 서버입니다.</li>
-            <li><b>얼럿 조건</b> — 파인스크립트 전략이 조건을 만족한 순간 1회 발생. 신호가 몰려도 중복·재전송은 수신 서버에서 걸러냅니다.</li>
-            <li><b>이메일 보내기</b> — 알림 사본을 메일로도 남겨 두는 보조 옵션. 장애 때 추적용입니다.</li>
-            <li><b>그 다음</b> — 들어온 신호는 ③의 종목별 주문 규격(발사 가격·수량·간격·단계·컷오프)으로 바뀌어 주문이 됩니다.</li>
+            <li data-i18n="svc.f2li1"><b>웹훅 URL</b> — 트레이딩뷰가 신호를 쏘는 곳. 이 주소로 JSON POST가 도착하고, 받는 쪽이 제가 만든 웹훅 수신 서버입니다.</li>
+            <li data-i18n="svc.f2li2"><b>얼럿 조건</b> — 파인스크립트 전략이 조건을 만족한 순간 1회 발생. 신호가 몰려도 중복·재전송은 수신 서버에서 걸러냅니다.</li>
+            <li data-i18n="svc.f2li3"><b>이메일 보내기</b> — 알림 사본을 메일로도 남겨 두는 보조 옵션. 장애 때 추적용입니다.</li>
+            <li data-i18n="svc.f2li4"><b>그 다음</b> — 들어온 신호는 ③의 종목별 주문 규격(발사 가격·수량·간격·단계·컷오프)으로 바뀌어 주문이 됩니다.</li>
           </ul>
-          <p class="ssfoot">주소는 마스킹했습니다. 실제 주소는 고객님 PC·서버의 수신 주소가 들어가고, 그 밖으로 나가지 않습니다.</p>
+          <p class="ssfoot" data-i18n="svc.f2foot">주소는 마스킹했습니다. 실제 주소는 고객님 PC·서버의 수신 주소가 들어가고, 그 밖으로 나가지 않습니다.</p>
         </div>
       </div>
 
       <figure class="shot">
-        <div class="bar"><span class="n">③</span><span class="t">교보 파생 DMA 통합 관제 — 전략1 옵션 08:30 콘솔</span><span class="r">1–2단계</span></div>
-        <div class="body"><img src="assets/dma-p1-dashboard.jpg" width="2240" height="1260" alt="직접 개발한 교보 파생 DMA 통합 관제의 전략1 옵션 콘솔 실화면 — 종목별 사다리 가격·수량·컷오프 설정과 모의 실행 결과·진행 단계·패킷 빌드 로그(계좌·ISIN 자리표시)" decoding="async"></div>
-        <figcaption>
+        <div class="bar"><span class="n">③</span><span class="t" data-i18n="svc.f3bart">교보 파생 DMA 통합 관제 — 전략1 옵션 08:30 콘솔</span><span class="r" data-i18n="svc.f3r">1–2단계</span></div>
+        <div class="body"><img src="assets/dma-p1-dashboard.jpg" width="2240" height="1260" data-i18n-alt="svc.f3alt" alt="직접 개발한 교보 파생 DMA 통합 관제의 전략1 옵션 콘솔 실화면 — 종목별 사다리 가격·수량·컷오프 설정과 모의 실행 결과·진행 단계·패킷 빌드 로그(계좌·ISIN 자리표시)" decoding="async"></div>
+        <figcaption data-i18n="svc.f3fig">
           <b>③ 1·2단계 — <em>직접 개발해 지금 구동 중인</em> 파생 DMA 통합 관제 실화면</b>
           왼쪽 <em>아침 값 · 자동 설정</em>이 종목별 주문 규격(발사 가격·이상 호가·수량·간격·단계·첫오프 진입·컷오프)이고,
           오른쪽은 사다리 선정 종목과 모의 실행 결과·진행 단계·실행 출력입니다. 엔진은 실제 바이너리(p1dma)를
@@ -1294,9 +1390,9 @@
       </figure>
 
       <figure class="shot">
-        <div class="bar"><span class="n">④</span><span class="t">전략1 튜닝 — 실거래 호가 대비 주문 지연 · 접수 등수 대조</span><span class="r">검증</span></div>
-        <div class="body"><img src="assets/dma-tune-verify.jpg" width="2240" height="1260" alt="샘플 파생 호가와 주문 로그로 돌린 대조 화면 — 주문 25건의 내 접수 지연(µs)·등수·1등 대비 지연과 정상 1등·거부·미발견 집계" loading="lazy" decoding="async"></div>
-        <figcaption>
+        <div class="bar"><span class="n">④</span><span class="t" data-i18n="svc.f4bart">전략1 튜닝 — 실거래 호가 대비 주문 지연 · 접수 등수 대조</span><span class="r" data-i18n="svc.f4r">검증</span></div>
+        <div class="body"><img src="assets/dma-tune-verify.jpg" width="2240" height="1260" data-i18n-alt="svc.f4alt" alt="샘플 파생 호가와 주문 로그로 돌린 대조 화면 — 주문 25건의 내 접수 지연(µs)·등수·1등 대비 지연과 정상 1등·거부·미발견 집계" loading="lazy" decoding="async"></div>
+        <figcaption data-i18n="svc.f4fig">
           <b>④ 검증 — 주문이 호가에 닿은 시간을 µs로 대조합니다</b>
           샘플 파생 호가(.dat)와 샘플 주문 로그로 돌린 결과입니다. 주문 25건 각각의 내 접수 지연(µs)·등수·1등 대비 지연을
           종목별로 세우고, 정상 1등 4건 / 거부·재전송 1건 / 비정상 지연 1건 / 미발견 2건을 집계합니다.
@@ -1304,57 +1400,57 @@
         </figcaption>
       </figure>
     </div>
-    <p class="shot-foot">※ 네 장 모두 실제 구축·구동 화면을 그대로 캡처했습니다(합성·AI 생성 이미지 아님). 계좌번호·웹훅 주소 등 식별정보는 마스킹했고, ③④는 계좌·ISIN 자리표시·샘플 데이터 기준이며 체결·수익을 의미하지 않습니다. 같은 엔진으로 1단계(트레이딩뷰 연동)와 2단계(증권사 API 단독)를 구성합니다.</p>
+    <p class="shot-foot" data-i18n="svc.foot">※ 네 장 모두 실제 구축·구동 화면을 그대로 캡처했습니다(합성·AI 생성 이미지 아님). 계좌번호·웹훅 주소 등 식별정보는 마스킹했고, ③④는 계좌·ISIN 자리표시·샘플 데이터 기준이며 체결·수익을 의미하지 않습니다. 같은 엔진으로 1단계(트레이딩뷰 연동)와 2단계(증권사 API 단독)를 구성합니다.</p>
 
-    <div class="stage-grid rv" role="radiogroup" aria-label="서비스 단계 선택">
+    <div class="stage-grid rv" role="radiogroup" aria-label="서비스 단계 선택" data-i18n-aria="svc.groupAria">
       <button type="button" class="stage is-on" data-stage="1" role="radio" aria-checked="true">
-        <span class="st-top"><span class="st-no">1단계</span><span class="st-kicker">입문 · 세미프로</span></span>
-        <span class="st-title">트레이딩뷰 → 증권사·암호화폐 API<br>웹훅 연결</span>
-        <span class="st-desc">파인스크립트 전략·얼럿 신호를 JSON 웹훅으로 받아, 교보·DB·유안타 증권사 API와 국내·해외 코인 거래소 API로 자동 주문까지 연결합니다. ①~③ 화면이 실제로 구동 중인 같은 구조입니다.</span>
+        <span class="st-top"><span class="st-no" data-i18n="svc.st1no">1단계</span><span class="st-kicker" data-i18n="svc.st1k">입문 · 세미프로</span></span>
+        <span class="st-title" data-i18n="svc.st1t">트레이딩뷰 → 증권사·암호화폐 API<br>웹훅 연결</span>
+        <span class="st-desc" data-i18n="svc.st1d">파인스크립트 전략·얼럿 신호를 JSON 웹훅으로 받아, 교보·DB·유안타 증권사 API와 국내·해외 코인 거래소 API로 자동 주문까지 연결합니다. ①~③ 화면이 실제로 구동 중인 같은 구조입니다.</span>
         <span class="st-list">
-          <span>Pine Script 전략·얼럿 → JSON 웹훅</span>
-          <span>증권사 3사 · 코인 거래소 API 주문</span>
-          <span>중복주문 차단 · 승인/자동 모드</span>
+          <span data-i18n="svc.st1l1">Pine Script 전략·얼럿 → JSON 웹훅</span>
+          <span data-i18n="svc.st1l2">증권사 3사 · 코인 거래소 API 주문</span>
+          <span data-i18n="svc.st1l3">중복주문 차단 · 승인/자동 모드</span>
         </span>
-        <span class="st-pick"><span class="po">이 단계 선택하기</span><span class="pn">✓ 선택됨</span></span>
+        <span class="st-pick"><span class="po" data-i18n="svc.pick">이 단계 선택하기</span><span class="pn" data-i18n="svc.picked">✓ 선택됨</span></span>
       </button>
 
       <button type="button" class="stage" data-stage="2" role="radio" aria-checked="false">
-        <span class="st-top"><span class="st-no">2단계</span><span class="st-kicker">전업 · 자체로직</span></span>
-        <span class="st-title">증권사 API 단독<br>자동매매 구축</span>
-        <span class="st-desc">트레이딩뷰 없이 파이썬·C#·C++로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. ③④의 통합 관제·지연 대조 화면이 그 엔진의 실제 구동 화면입니다.</span>
+        <span class="st-top"><span class="st-no" data-i18n="svc.st2no">2단계</span><span class="st-kicker" data-i18n="svc.st2k">전업 · 자체로직</span></span>
+        <span class="st-title" data-i18n="svc.st2t">증권사 API 단독<br>자동매매 구축</span>
+        <span class="st-desc" data-i18n="svc.st2d">트레이딩뷰 없이 파이썬·C#·C++로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. ③④의 통합 관제·지연 대조 화면이 그 엔진의 실제 구동 화면입니다.</span>
         <span class="st-list">
-          <span>Python · C# · C++ 자체 실행 엔진</span>
-          <span>교보 · DB · 유안타 OpenAPI 직결</span>
-          <span>체결·정정·취소 + 리스크·킬스위치</span>
+          <span data-i18n="svc.st2l1">Python · C# · C++ 자체 실행 엔진</span>
+          <span data-i18n="svc.st2l2">교보 · DB · 유안타 OpenAPI 직결</span>
+          <span data-i18n="svc.st2l3">체결·정정·취소 + 리스크·킬스위치</span>
         </span>
-        <span class="st-pick"><span class="po">이 단계 선택하기</span><span class="pn">✓ 선택됨</span></span>
+        <span class="st-pick"><span class="po" data-i18n="svc.pick">이 단계 선택하기</span><span class="pn" data-i18n="svc.picked">✓ 선택됨</span></span>
       </button>
 
       <button type="button" class="stage" data-stage="3" role="radio" aria-checked="false">
-        <span class="st-top"><span class="st-no">3단계</span><span class="st-kicker">초고속 · 전문가/법인</span></span>
-        <span class="st-title">증권사 DMA 직결<br>인프라·엔진 컨설팅</span>
-        <span class="st-desc">FEP·주문 세션 직결과 초저지연(C/C++) 주문·청산·킬스위치 아키텍처를 설계하고, 거래소 동시호가·장중 고속 매매를 함께 검증합니다.</span>
+        <span class="st-top"><span class="st-no" data-i18n="svc.st3no">3단계</span><span class="st-kicker" data-i18n="svc.st3k">초고속 · 전문가/법인</span></span>
+        <span class="st-title" data-i18n="svc.st3t">증권사 DMA 직결<br>인프라·엔진 컨설팅</span>
+        <span class="st-desc" data-i18n="svc.st3d">FEP·주문 세션 직결과 초저지연(C/C++) 주문·청산·킬스위치 아키텍처를 설계하고, 거래소 동시호가·장중 고속 매매를 함께 검증합니다.</span>
         <span class="st-list">
-          <span>FEP · 주문 세션 직결 구조 설계</span>
-          <span>초저지연 C/C++ 주문·청산·킬스위치</span>
-          <span>동시호가 · 장중 고속 매매 컨설팅</span>
+          <span data-i18n="svc.st3l1">FEP · 주문 세션 직결 구조 설계</span>
+          <span data-i18n="svc.st3l2">초저지연 C/C++ 주문·청산·킬스위치</span>
+          <span data-i18n="svc.st3l3">동시호가 · 장중 고속 매매 컨설팅</span>
         </span>
-        <span class="st-pick"><span class="po">이 단계 선택하기</span><span class="pn">✓ 선택됨</span></span>
+        <span class="st-pick"><span class="po" data-i18n="svc.pick">이 단계 선택하기</span><span class="pn" data-i18n="svc.picked">✓ 선택됨</span></span>
       </button>
     </div>
 
     <div class="stage-summary rv" id="stageSummary" aria-live="polite">
       <div class="ss-top">
-        <span class="ss-eyebrow">선택한 단계</span>
+        <span class="ss-eyebrow" data-i18n="svc.sumEyebrow">선택한 단계</span>
         <b class="ss-name" id="ssName">1단계: 트레이딩뷰 연동</b>
         <span class="ss-meta" id="ssMeta">입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)</span>
       </div>
       <p class="ss-desc" id="ssDesc">트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 위 ②③의 웹훅 수신 서버·파생 DMA 통합 관제는 직접 개발해 현재 구동 중인 실제 화면입니다.</p>
       <div class="ss-grid">
         <div>
-          <div class="ss-label"><span>상담 문의 문구 — 그대로 복사해서 보내시면 됩니다</span><button type="button" class="ss-copy" id="copyBtn">복사</button></div>
-          <textarea class="ss-text" id="ssText" rows="9" readonly aria-label="선택한 단계 상담 문의 문구">[1단계 · 트레이딩뷰 연동] 상담 신청합니다.
+          <div class="ss-label"><span data-i18n="svc.copyLabel">상담 문의 문구 — 그대로 복사해서 보내시면 됩니다</span><button type="button" class="ss-copy" id="copyBtn">복사</button></div>
+          <textarea class="ss-text" id="ssText" rows="9" readonly aria-label="선택한 단계 상담 문의 문구" data-i18n-aria="svc.taAria">[1단계 · 트레이딩뷰 연동] 상담 신청합니다.
 
 · 증권사 / 거래소: (예: 교보증권 / 업비트)
 · 거래 상품: (국내주식 / 선물옵션 / 해외 / 현물)
@@ -1365,14 +1461,14 @@
 위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.</textarea>
         </div>
         <div class="ss-side">
-          <a class="ss-cta" id="ssCta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99" target="_blank" rel="noopener">이 단계로 상담 문의 →</a>
-          <p class="ss-note">문의 문구를 상담 창구에 붙여 넣으면 그 단계 기준으로 범위·일정·비용을 정리해 회신드립니다. 계좌번호·비밀번호·API 키는 요청하지 않습니다.</p>
+          <a class="ss-cta" id="ssCta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99" target="_blank" rel="noopener" data-i18n="svc.cta">이 단계로 상담 문의 →</a>
+          <p class="ss-note" data-i18n="svc.sideNote">문의 문구를 상담 창구에 붙여 넣으면 그 단계 기준으로 범위·일정·비용을 정리해 회신드립니다. 계좌번호·비밀번호·API 키는 요청하지 않습니다.</p>
         </div>
       </div>
     </div>
 
     <p class="mock-cap" style="text-align:left;margin-top:22px">
-      모든 단계는 계약 전 상담에서 범위·일정·비용을 문서로 확정합니다. 증권사 API 사용 신청 및 계좌 개설은 고객 명의로 진행됩니다.
+      <span data-i18n="svc.tail">모든 단계는 계약 전 상담에서 범위·일정·비용을 문서로 확정합니다. 증권사 API 사용 신청 및 계좌 개설은 고객 명의로 진행됩니다.</span>
     </p>
   </div>
 </section>
@@ -1382,29 +1478,29 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">PROCESS</span>
-      <h2>상담부터 실전 이관까지, 이 순서로 진행합니다</h2>
-      <p>실계좌에 들어가기 전에 모의 검증을 통과해야 다음 단계로 갑니다. 이 순서는 줄이지 않습니다.</p>
+      <h2 data-i18n="proc.h2">상담부터 실전 이관까지, 이 순서로 진행합니다</h2>
+      <p data-i18n="proc.p">실계좌에 들어가기 전에 모의 검증을 통과해야 다음 단계로 갑니다. 이 순서는 줄이지 않습니다.</p>
     </div>
     <div class="steps rv">
       <div class="step">
         <div class="num">01</div>
-        <h4>진단 상담</h4>
-        <p>사용 중인 증권사·상품, 전략의 형태(수동/자동), 원하는 자동화 수준을 확인하고 가능한 구성을 정리합니다.</p>
+        <h4 data-i18n="proc.s1h">진단 상담</h4>
+        <p data-i18n="proc.s1p">사용 중인 증권사·상품, 전략의 형태(수동/자동), 원하는 자동화 수준을 확인하고 가능한 구성을 정리합니다.</p>
       </div>
       <div class="step">
         <div class="num">02</div>
-        <h4>설계·견적 확정</h4>
-        <p>주문 규격, 안전장치, 알림 체계, 일정과 비용을 문서로 확정합니다. 범위 밖 요청은 별도로 합의합니다.</p>
+        <h4 data-i18n="proc.s2h">설계·견적 확정</h4>
+        <p data-i18n="proc.s2p">주문 규격, 안전장치, 알림 체계, 일정과 비용을 문서로 확정합니다. 범위 밖 요청은 별도로 합의합니다.</p>
       </div>
       <div class="step">
         <div class="num">03</div>
-        <h4>구축·모의 검증</h4>
-        <p>브릿지와 실행 모듈을 만들고 모의계좌에서 주문·정정·취소·장애 상황을 반복 검증합니다.</p>
+        <h4 data-i18n="proc.s3h">구축·모의 검증</h4>
+        <p data-i18n="proc.s3p">브릿지와 실행 모듈을 만들고 모의계좌에서 주문·정정·취소·장애 상황을 반복 검증합니다.</p>
       </div>
       <div class="step">
         <div class="num">04</div>
-        <h4>실전 이관·운영</h4>
-        <p>최소 수량으로 실계좌 이관 후 모니터링합니다. 운영 매뉴얼과 사고 대응 절차를 함께 인계합니다.</p>
+        <h4 data-i18n="proc.s4h">실전 이관·운영</h4>
+        <p data-i18n="proc.s4p">최소 수량으로 실계좌 이관 후 모니터링합니다. 운영 매뉴얼과 사고 대응 절차를 함께 인계합니다.</p>
       </div>
     </div>
   </div>
@@ -1415,45 +1511,45 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">STRUCTURE FIRST</span>
-      <h2>구조를 아는 설계가 사고를 줄입니다</h2>
-      <p>자동매매는 코드만의 문제가 아닙니다. 주문이 거래소까지 가는 경로, 증권사 시스템의 제약, 장 시작·마감의 규칙까지 확인한 설계여야 사고가 줄어듭니다.</p>
+      <h2 data-i18n="trust.h2">구조를 아는 설계가 사고를 줄입니다</h2>
+      <p data-i18n="trust.p">자동매매는 코드만의 문제가 아닙니다. 주문이 거래소까지 가는 경로, 증권사 시스템의 제약, 장 시작·마감의 규칙까지 확인한 설계여야 사고가 줄어듭니다.</p>
     </div>
 
     <div class="trust-grid">
       <div class="rv">
         <div class="quotebox">
-          <p>“차트에서 신호가 나왔을 때, 그 신호를 <b class="gold">내 계좌의 주문</b>으로 옮기는 마지막 구간을 직접 만듭니다. 화려한 수익률 대신, <b class="gold">꺼지지 않고 사고 안 나는 실행 구조</b>를 먼저 봅니다.”</p>
-          <p>웹훅 수신, 주문 규격 변환, 증권사 API 호출, 체결 확인과 재시도까지 — 각 구간을 나눠 만들고
+          <p data-i18n="trust.q1">“차트에서 신호가 나왔을 때, 그 신호를 <b class="gold">내 계좌의 주문</b>으로 옮기는 마지막 구간을 직접 만듭니다. 화려한 수익률 대신, <b class="gold">꺼지지 않고 사고 안 나는 실행 구조</b>를 먼저 봅니다.”</p>
+          <p data-i18n="trust.q2">웹훅 수신, 주문 규격 변환, 증권사 API 호출, 체결 확인과 재시도까지 — 각 구간을 나눠 만들고
              구간마다 로그와 안전장치를 붙입니다. 지금은 개인사업자로 프로그램 개발·기술 컨설팅을 하고 있습니다.</p>
-          <div class="who">— 아포피스 트레이딩 랩 · 대표 컨설턴트</div>
+          <div class="who" data-i18n="trust.who">— 아포피스 트레이딩 랩 · 대표 컨설턴트</div>
         </div>
         <div class="stacklist">
-          <span>Pine Script v5/v6</span><span>Webhook / JSON</span><span>FEP · 주문 세션</span>
+          <span>Pine Script v5/v6</span><span>Webhook / JSON</span><span data-i18n="stack.s1">FEP · 주문 세션</span>
           <span>Python</span><span>C / C++</span><span>REST · WebSocket</span>
-          <span>Windows · Linux</span><span>VPS · 전용 장비</span><span>PTP 시간 동기</span>
+          <span>Windows · Linux</span><span data-i18n="stack.s2">VPS · 전용 장비</span><span data-i18n="stack.s3">PTP 시간 동기</span>
         </div>
       </div>
 
       <div class="badges rv">
         <div class="badge">
           <span class="ic">BRIDGE</span>
-          <b>웹훅 → OpenAPI 실시간 브릿지</b>
-          <span>트레이딩뷰 알림(JSON)을 받아 증권사 주문 규격으로 변환·전송</span>
+          <b data-i18n="trust.b1">웹훅 → OpenAPI 실시간 브릿지</b>
+          <span data-i18n="trust.b1s">트레이딩뷰 알림(JSON)을 받아 증권사 주문 규격으로 변환·전송</span>
         </div>
         <div class="badge">
           <span class="ic">LATENCY</span>
-          <b>PTP 기반 저지연 설계</b>
-          <span>계층별 지연 측정(μs~ms) · PTP 하드웨어 타임스탬프 · 비동기 큐 · 중복 전송 차단</span>
+          <b data-i18n="trust.b2">PTP 기반 저지연 설계</b>
+          <span data-i18n="trust.b2s">계층별 지연 측정(μs~ms) · PTP 하드웨어 타임스탬프 · 비동기 큐 · 중복 전송 차단</span>
         </div>
         <div class="badge">
           <span class="ic">API</span>
-          <b>증권사 OpenAPI 연동</b>
-          <span>국내 증권사 규격 분석 → 모의계좌 검증 → 최소 수량 실계좌 이관</span>
+          <b data-i18n="trust.b3">증권사 OpenAPI 연동</b>
+          <span data-i18n="trust.b3s">국내 증권사 규격 분석 → 모의계좌 검증 → 최소 수량 실계좌 이관</span>
         </div>
         <div class="badge">
           <span class="ic">SAFETY</span>
-          <b>리스크 우선 설계</b>
-          <span>킬스위치 · 주문 전 한도 점검 · 연결 끊김 대응 · 미확인 주문 재전송 금지</span>
+          <b data-i18n="trust.b4">리스크 우선 설계</b>
+          <span data-i18n="trust.b4s">킬스위치 · 주문 전 한도 점검 · 연결 끊김 대응 · 미확인 주문 재전송 금지</span>
         </div>
       </div>
     </div>
@@ -1461,16 +1557,19 @@
     <div class="comp rv">
       <div class="ic">!</div>
       <div>
-        <h4>운영 원칙 — 투자일임·대리매매가 아닙니다</h4>
+        <h4 data-i18n="trust.compH">운영 원칙 — 투자일임·대리매매가 아닙니다</h4>
         <p>
-          본 서비스는 <b>프로그램 개발·구축 및 기술 컨설팅</b>입니다. 고객의 자금을 맡아 운용하거나 주문을 대신 판단·집행하지 않으며,
+          <span data-i18n="trust.comp1">본 서비스는 <b>프로그램 개발·구축 및 기술 컨설팅</b>입니다. 고객의 자금을 맡아 운용하거나 주문을 대신 판단·집행하지 않으며,
           수익률을 보장하거나 특정 종목·전략을 권유하지 않습니다. 계좌·API 키는 고객 명의와 고객 환경에 두고, 실행 여부와 주문 판단은 고객이 결정합니다.
+        </span>
         </p>
         <p>
-          자동매매에는 시스템·통신·시장 상황에 따른 손실 위험이 따르며, 과거의 성과나 모의 결과가 미래의 결과를 보장하지 않습니다.
+          <span data-i18n="trust.comp2">자동매매에는 시스템·통신·시장 상황에 따른 손실 위험이 따르며, 과거의 성과나 모의 결과가 미래의 결과를 보장하지 않습니다.
+        </span>
         </p>
         <p>
-          당사는 트레이딩뷰 및 각 증권사·암호화폐 거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 본 페이지에 적힌 회사명·서비스명은 고객 본인 계좌의 OpenAPI·웹훅 호환 범위를 안내하기 위한 표기이며, 해당 기관의 보증·공식 지원·제휴를 의미하지 않습니다.
+          <span data-i18n="trust.comp3">당사는 트레이딩뷰 및 각 증권사·암호화폐 거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 본 페이지에 적힌 회사명·서비스명은 고객 본인 계좌의 OpenAPI·웹훅 호환 범위를 안내하기 위한 표기이며, 해당 기관의 보증·공식 지원·제휴를 의미하지 않습니다.
+        </span>
         </p>
       </div>
     </div>
@@ -1482,40 +1581,40 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">FAQ</span>
-      <h2>자주 묻는 질문</h2>
+      <h2 data-i18n="faq.h2">자주 묻는 질문</h2>
     </div>
 
     <div class="faq-two rv">
       <div>
         <details class="faq" open>
-          <summary>서버 비용 없이도 정말 되나요?</summary>
-          <div class="ans">가능합니다. 트레이딩뷰 얼럿(웹훅)을 받는 수신 모듈과 증권사 API 주문 모듈을 집에 있는 PC에서 함께 돌리면 별도 클라우드 서버 없이 동작합니다. 다만 PC가 꺼지면 멈추므로, 무인 운영이 필요하면 소형 서버·미니PC 구성을 함께 설계합니다. 어느 쪽이 맞는지는 상담에서 사용 패턴을 보고 정합니다.</div>
+          <summary data-i18n="faq.q1">서버 비용 없이도 정말 되나요?</summary>
+          <div class="ans" data-i18n="faq.a1">가능합니다. 트레이딩뷰 얼럿(웹훅)을 받는 수신 모듈과 증권사 API 주문 모듈을 집에 있는 PC에서 함께 돌리면 별도 클라우드 서버 없이 동작합니다. 다만 PC가 꺼지면 멈추므로, 무인 운영이 필요하면 소형 서버·미니PC 구성을 함께 설계합니다. 어느 쪽이 맞는지는 상담에서 사용 패턴을 보고 정합니다.</div>
         </details>
         <details class="faq">
-          <summary>제 증권사에서도 자동주문이 되나요?</summary>
-          <div class="ans"><b>국내주식 · 해외주식(미국·대만) · 국내선물옵션 · 해외선물옵션 · 장내채권</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>교보증권은 국내주식·국내선물옵션에 더해 해외선물까지(Provest K Global OpenAPI) 지원하고 해외주식은 미지원</b>이라, 해외주식은 DB증권으로 구성합니다. 국내와 해외를 한 계좌에서 함께 쓰려면 <b>유안타증권 티레이더 Open API</b>(국내 주식·지수/상품선물·지수옵션 · 해외 미국·대만 주식·해외선물옵션 · Windows COM·표준 DLL)도 선택지입니다. 다만 증권사마다 OpenAPI 지원 범위가 다릅니다. 국내 주식만 되는 곳, 해외선물옵션까지 되는 곳, 파생 DMA가 되는 곳이 각각 다르고, 모의투자 지원 여부도 다릅니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / HTS 자동주문 / 증권사 협의)를 정리해 드립니다.</div>
+          <summary data-i18n="faq.q2">제 증권사에서도 자동주문이 되나요?</summary>
+          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식(미국·대만) · 국내선물옵션 · 해외선물옵션 · 장내채권</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>교보증권은 국내주식·국내선물옵션에 더해 해외선물까지(Provest K Global OpenAPI) 지원하고 해외주식은 미지원</b>이라, 해외주식은 DB증권으로 구성합니다. 국내와 해외를 한 계좌에서 함께 쓰려면 <b>유안타증권 티레이더 Open API</b>(국내 주식·지수/상품선물·지수옵션 · 해외 미국·대만 주식·해외선물옵션 · Windows COM·표준 DLL)도 선택지입니다. 다만 증권사마다 OpenAPI 지원 범위가 다릅니다. 국내 주식만 되는 곳, 해외선물옵션까지 되는 곳, 파생 DMA가 되는 곳이 각각 다르고, 모의투자 지원 여부도 다릅니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / HTS 자동주문 / 증권사 협의)를 정리해 드립니다.</div>
         </details>
         <details class="faq">
-          <summary>코딩을 몰라도 쓸 수 있나요?</summary>
-          <div class="ans">구축은 제가 합니다. 고객님께 필요한 것은 <b>전략의 규칙을 말로 설명하는 일</b>입니다. 언제 들어가고, 언제 나가고, 손절은 어디인지. 완성 후에는 설정 파일과 버튼 몇 개로 운영할 수 있게 만들고, 매뉴얼과 함께 인계합니다.</div>
+          <summary data-i18n="faq.q3">코딩을 몰라도 쓸 수 있나요?</summary>
+          <div class="ans" data-i18n="faq.a3">구축은 제가 합니다. 고객님께 필요한 것은 <b>전략의 규칙을 말로 설명하는 일</b>입니다. 언제 들어가고, 언제 나가고, 손절은 어디인지. 완성 후에는 설정 파일과 버튼 몇 개로 운영할 수 있게 만들고, 매뉴얼과 함께 인계합니다.</div>
         </details>
       </div>
       <div>
         <details class="faq">
-          <summary>실수로 주문이 폭주하면 어떻게 막나요?</summary>
-          <div class="ans">안전장치는 기본값입니다. <b>중복·재전송 차단</b>, 주문 전 잔고·한도·세션 점검, 1일 최대 주문 수 제한, 연결이 끊기면 주문을 멈추는 규칙, 즉시 정지·청산 버튼(킬스위치)을 함께 넣습니다. 어떤 상황에서 자동으로 멈출지도 설계 단계에서 문서로 정합니다.</div>
+          <summary data-i18n="faq.q4">실수로 주문이 폭주하면 어떻게 막나요?</summary>
+          <div class="ans" data-i18n="faq.a4">안전장치는 기본값입니다. <b>중복·재전송 차단</b>, 주문 전 잔고·한도·세션 점검, 1일 최대 주문 수 제한, 연결이 끊기면 주문을 멈추는 규칙, 즉시 정지·청산 버튼(킬스위치)을 함께 넣습니다. 어떤 상황에서 자동으로 멈출지도 설계 단계에서 문서로 정합니다.</div>
         </details>
         <details class="faq">
-          <summary>수익이 나는 전략도 주시나요?</summary>
-          <div class="ans">아니요. <b>전략 판단과 매매 권유는 하지 않습니다.</b> 이 서비스는 고객님이 정한 규칙을 정확하고 안전하게 실행하는 <b>기술 구축</b>입니다. 수익률 보장, 종목 추천, 투자일임은 자본시장법상 별도 인가가 필요한 영역이라 제공하지 않습니다.</div>
+          <summary data-i18n="faq.q5">수익이 나는 전략도 주시나요?</summary>
+          <div class="ans" data-i18n="faq.a5">아니요. <b>전략 판단과 매매 권유는 하지 않습니다.</b> 이 서비스는 고객님이 정한 규칙을 정확하고 안전하게 실행하는 <b>기술 구축</b>입니다. 수익률 보장, 종목 추천, 투자일임은 자본시장법상 별도 인가가 필요한 영역이라 제공하지 않습니다.</div>
         </details>
         <details class="faq">
-          <summary>비용과 기간은 어떻게 되나요?</summary>
-          <div class="ans">구성에 따라 다릅니다. 스타터는 비교적 단기에 가능하고, 맞춤 구축은 범위에 따라 며칠에서 몇 주가 걸립니다. <b>상담 → 범위 확정 → 견적 제시</b> 순서로 진행하며, 시작 전에 일정과 비용을 문서로 확정하고 진행합니다. 추가 요청은 별도로 합의합니다.</div>
+          <summary data-i18n="faq.q6">비용과 기간은 어떻게 되나요?</summary>
+          <div class="ans" data-i18n="faq.a6">구성에 따라 다릅니다. 스타터는 비교적 단기에 가능하고, 맞춤 구축은 범위에 따라 며칠에서 몇 주가 걸립니다. <b>상담 → 범위 확정 → 견적 제시</b> 순서로 진행하며, 시작 전에 일정과 비용을 문서로 확정하고 진행합니다. 추가 요청은 별도로 합의합니다.</div>
         </details>
         <details class="faq">
-          <summary>해외선물·옵션도 가능한가요?</summary>
-          <div class="ans">증권사 API의 지원 범위에 따릅니다. 예를 들어 해외주식은 지원 증권사가 제한적이고(교보증권은 해외주식 미지원 → DB증권·유안타, 교보증권의 해외선물은 Provest K Global OpenAPI), 시세는 유료 신청이 필요한 경우가 있습니다. 야간 세션 자동화는 <b>장 운영 시간·휴장일·증거금 규칙</b>까지 함께 설계해야 안전하므로, 이 부분은 상담에서 구체적으로 확인합니다. 증권사 계좌가 아니어도 <b>암호화폐 거래소 API</b>(국내 코인원·업비트·빗썸 / 해외 바이낸스·OKX·바이비트)로 같은 방식의 자동주문을 구성할 수 있습니다.</div>
+          <summary data-i18n="faq.q7">해외선물·옵션도 가능한가요?</summary>
+          <div class="ans" data-i18n="faq.a7">증권사 API의 지원 범위에 따릅니다. 예를 들어 해외주식은 지원 증권사가 제한적이고(교보증권은 해외주식 미지원 → DB증권·유안타, 교보증권의 해외선물은 Provest K Global OpenAPI), 시세는 유료 신청이 필요한 경우가 있습니다. 야간 세션 자동화는 <b>장 운영 시간·휴장일·증거금 규칙</b>까지 함께 설계해야 안전하므로, 이 부분은 상담에서 구체적으로 확인합니다. 증권사 계좌가 아니어도 <b>암호화폐 거래소 API</b>(국내 코인원·업비트·빗썸 / 해외 바이낸스·OKX·바이비트)로 같은 방식의 자동주문을 구성할 수 있습니다.</div>
         </details>
       </div>
     </div>
@@ -1529,33 +1628,33 @@
       <div class="cta-in">
         <div>
           <span class="eyebrow">CONTACT</span>
-          <h2 style="margin-top:14px">내 계좌·내 증권사에 맞는 구성부터<br class="pc"> 함께 정리해 드립니다</h2>
+          <h2 style="margin-top:14px" data-i18n="cta.h2">내 계좌·내 증권사에 맞는 구성부터<br class="pc"> 함께 정리해 드립니다</h2>
           <p>
-            “이 증권사에서 이 상품을 자동으로 돌릴 수 있을까?” 정도의 질문으로 시작하셔도 됩니다.
-            사용 중인 환경을 확인하고, 가능한 구성과 예상 기간·비용을 정리해 회신드립니다.
+            <span data-i18n="cta.p">“이 증권사에서 이 상품을 자동으로 돌릴 수 있을까?” 정도의 질문으로 시작하셔도 됩니다.
+            사용 중인 환경을 확인하고, 가능한 구성과 예상 기간·비용을 정리해 회신드립니다.</span>
           </p>
-          <p class="cta-small">
+          <p class="cta-small" data-i18n="cta.small1">
             상담은 무료이며, 상담 후 진행을 결정하지 않으셔도 됩니다.<br>
             계좌번호·비밀번호·API 키는 상담 단계에서 요청하지 않습니다.
           </p>
         </div>
         <div class="cta-actions">
           <a class="cta-btn" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">
-            <span>상담 신청서 작성하기</span><span>→</span>
+            <span data-i18n="cta.btn1">상담 신청서 작성하기</span><span>→</span>
           </a>
           <button type="button" class="cta-btn alt" id="ctaCopy">
-            <span>문의 문구 복사하기</span><span>⧉</span>
+            <span data-i18n="cta.btn2">문의 문구 복사하기</span><span>⧉</span>
           </button>
-          <p class="cta-small"><b>24시간 상담 접수 가능</b> — 구글폼 5문항(1분)을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 아래 문구를 복사해 신청서에 붙여 넣으면 범위·일정·비용 정리가 빨라집니다.</p>
+          <p class="cta-small" data-i18n="cta.small2"><b>24시간 상담 접수 가능</b> — 구글폼 5문항(1분)을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 아래 문구를 복사해 신청서에 붙여 넣으면 범위·일정·비용 정리가 빨라집니다.</p>
           <div class="contact-open on" id="contactOpen">
             <p class="co-stage" id="coStage">선택한 단계 · 1단계: 트레이딩뷰 연동</p>
-            <b>먼저 정리해 두시면 상담이 빨라집니다</b>
+            <b data-i18n="cta.coB">먼저 정리해 두시면 상담이 빨라집니다</b>
             <ol>
-              <li>사용 중인 증권사와 상품 (국내주식 / 해외선물옵션 / 국내 파생 등)</li>
-              <li>전략의 형태 — 어떤 조건에서 들어가고, 언제 나오고, 손절은 어디인지 한두 줄</li>
-              <li>원하는 수준 — 알림만 받고 직접 주문 / 자동 주문 / 완전 무인 운영</li>
+              <li data-i18n="cta.coLi1">사용 중인 증권사와 상품 (국내주식 / 해외선물옵션 / 국내 파생 등)</li>
+              <li data-i18n="cta.coLi2">전략의 형태 — 어떤 조건에서 들어가고, 언제 나오고, 손절은 어디인지 한두 줄</li>
+              <li data-i18n="cta.coLi3">원하는 수준 — 알림만 받고 직접 주문 / 자동 주문 / 완전 무인 운영</li>
             </ol>
-            <p class="co-note">계좌번호·비밀번호·API 키는 상담 단계에서 요청하지 않습니다.</p>
+            <p class="co-note" data-i18n="cta.coNote">계좌번호·비밀번호·API 키는 상담 단계에서 요청하지 않습니다.</p>
           </div>
         </div>
       </div>
@@ -1569,26 +1668,26 @@
       <div class="foot-brand">
         <div class="brand">
           <span class="mark">ATL</span>
-          <span>아포피스 트레이딩 랩
+          <span><span data-i18n="brand.name">아포피스 트레이딩 랩</span>
             <small>AUTOMATION · API BRIDGE</small>
           </span>
         </div>
         <p>
-          트레이딩뷰 시그널과 증권사 OpenAPI를 잇는 자동매매 프로그램 구축 및 기술 컨설팅.
-          개발·구축·모의검증·운영 인계까지 한 흐름으로 진행합니다.
+          <span data-i18n="foot.p">트레이딩뷰 시그널과 증권사 OpenAPI를 잇는 자동매매 프로그램 구축 및 기술 컨설팅.
+          개발·구축·모의검증·운영 인계까지 한 흐름으로 진행합니다.</span>
         </p>
       </div>
       <div class="foot-meta">
-        <b>운영</b> 랩쳐아포피스 (개인사업자)<br>
+        <span data-i18n="foot.meta"><b>운영</b> 랩쳐아포피스 (개인사업자)<br>
         <b>문의</b> 상담 신청서(구글폼) — 24시간 접수<br>
         <b>응답</b> 남겨 주신 연락처로 24시간 안에 회신<br>
-        <b>성격</b> <span class="affil-line">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음</span>
+        <b>성격</b> <span class="affil-line">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음</span></span>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 아포피스 트레이딩 랩. All rights reserved.</span>
-      <span>본 페이지는 프로그램 개발·기술 컨설팅 안내이며, 투자일임·대리매매·수익률 보장을 제공하지 않습니다.</span>
-      <span class="affil-foot">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음 · 트레이딩뷰와도 제휴 관계 없음</span>
+      <span data-i18n="foot.c1">© 2026 아포피스 트레이딩 랩. All rights reserved.</span>
+      <span data-i18n="foot.c2">본 페이지는 프로그램 개발·기술 컨설팅 안내이며, 투자일임·대리매매·수익률 보장을 제공하지 않습니다.</span>
+      <span class="affil-foot" data-i18n="foot.c3">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음 · 트레이딩뷰와도 제휴 관계 없음</span>
     </div>
   </div>
 </footer>
@@ -1648,33 +1747,58 @@
     try { document.execCommand('copy'); } catch (err) {}
     ssText.setAttribute('readonly', 'readonly');
     var lab = ctaCopy.querySelector('span');
-    if (lab) { lab.textContent = '복사됨 ✓'; setTimeout(function(){ lab.textContent = '문의 문구 복사하기'; }, 2200); }
+    if (lab) { lab.textContent = UI('copied'); setTimeout(function(){ lab.textContent = UI('copyLong'); }, 2200); }
   });
 
   // ── 서비스 3단계 선택 ──────────────────────────────
   var STAGES = {
     '1': {
       form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99',
-      name: '1단계: 트레이딩뷰 연동',
-      meta: '입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)',
-      desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈은 직접 개발해 현재 구동 중인 실제 화면입니다.',
-      text: '[1단계 · 트레이딩뷰 연동] 상담 신청합니다.\n\n· 증권사 / 거래소: (예: 교보증권 / 업비트)\n· 거래 상품: (국내주식 / 선물옵션 / 해외 / 현물)\n· 트레이딩뷰 전략: (지표·전략 이름과 진입·청산 조건 2~3줄)\n· 원하는 방식: 알림만 받고 직접 주문 / 자동 주문 / 완전 무인\n· 운영 환경: 집 PC / 상시 켜두는 미니PC·서버\n\n위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.'
+      ko: {
+        name: '1단계: 트레이딩뷰 연동',
+        meta: '입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)',
+        desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈은 직접 개발해 현재 구동 중인 실제 화면입니다.',
+        text: '[1단계 · 트레이딩뷰 연동] 상담 신청합니다.\n\n· 증권사 / 거래소: (예: 교보증권 / 업비트)\n· 거래 상품: (국내주식 / 선물옵션 / 해외 / 현물)\n· 트레이딩뷰 전략: (지표·전략 이름과 진입·청산 조건 2~3줄)\n· 원하는 방식: 알림만 받고 직접 주문 / 자동 주문 / 완전 무인\n· 운영 환경: 집 PC / 상시 켜두는 미니PC·서버\n\n위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.'
+      },
+      en: {
+        name: 'Stage 1: TradingView integration',
+        meta: 'Entry · semi-pro · typically 5–8 business days (paper validation included)',
+        desc: 'When a TradingView Pine Script strategy meets its condition a JSON webhook goes out, and the signal is executed as an order through the broker APIs (Kyobo, DB, Yuanta) and domestic and overseas crypto exchange APIs. It runs on your own PC with no extra server cost; the webhook receiving server and OpenAPI order module shown in section ②③ are real screens we built and currently run.',
+        text: '[Stage 1 · TradingView integration] Consultation request.\n\n· Broker / exchange: (e.g. Kyobo Securities / Upbit)\n· Instruments: (domestic equities / futures and options / overseas / spot)\n· TradingView strategy: (indicator or strategy name, entry and exit rules in 2–3 lines)\n· Preferred mode: alerts only, I place orders / automated orders / fully unattended\n· Runtime: home PC / always-on mini PC or server\n\nI would like the Stage 1 scope, timeline and cost for these conditions.'
+      }
     },
     '2': {
       form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=2%EB%8B%A8%EA%B3%84%20%C2%B7%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20API%20%EB%8B%A8%EB%8F%85%20%EA%B5%AC%EC%B6%95',
-      name: '2단계: 증권사 API 단독',
-      meta: '전업·자체로직 · 범위에 따라 2~6주',
-      desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 교보증권 OpenAPI 주문 모듈이 직접 개발해 구동 중인 실제 화면입니다.',
-      text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 국내선물옵션 / 해외선물옵션 / 장내채권)\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
+      ko: {
+        name: '2단계: 증권사 API 단독',
+        meta: '전업·자체로직 · 범위에 따라 2~6주',
+        desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 교보증권 OpenAPI 주문 모듈이 직접 개발해 구동 중인 실제 화면입니다.',
+        text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 국내선물옵션 / 해외선물옵션 / 장내채권)\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
+      },
+      en: {
+        name: 'Stage 2: standalone broker API',
+        meta: 'Full-time · own logic · 2–6 weeks depending on scope',
+        desc: 'Without TradingView, we build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Kyobo, DB and Yuanta OpenAPI. It is designed for running more than one strategy in a single account, and the Kyobo OpenAPI order module in section ③ is a real screen we built and run.',
+        text: '[Stage 2 · Standalone broker API build] Consultation request.\n\n· Broker: (Kyobo / DB / Yuanta)\n· Instruments: (domestic equities / domestic futures and options / overseas futures and options / listed bonds)\n· Own logic: (entry, exit and stop rules in 2–3 lines)\n· Preferred language: Python / C# / C++ (no preference included)\n· Risk rules: daily maximum order count, loss limit, kill-switch condition\n· Runtime: home PC / server / VPS\n\nI would like the Stage 2 scope, timeline and cost for these conditions.'
+      }
     },
     '3': {
       form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=3%EB%8B%A8%EA%B3%84%20%C2%B7%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20DMA%20%EC%A7%81%EA%B2%B0',
-      name: '3단계: 증권사 DMA 직결',
-      meta: '초고속·전문가/법인 · 프로젝트별 협의',
-      desc: 'FEP·주문 세션 직결, 초저지연(C/C++) 주문·청산·킬스위치 아키텍처와 거래소 동시호가·장중 고속 매매를 설계·검증하는 기술 컨설팅입니다. 개발팀과 함께 지연 구간을 측정하고 병목을 정리합니다.',
-      text: '[3단계 · 증권사 DMA 직결] 상담 신청합니다.\n\n· 증권사 / 계좌: (예: 교보증권 파생 DMA)\n· 거래 상품·시장: (지수선물옵션 / 해외선물 등)\n· 현재 환경: 호가 수신 방식, 서버·회선, 사용 언어(C/C++)\n· 목표: 주문 지연 구간, 동시호가 대응, 킬스위치·청산 요건\n· 검토 희망 범위: 아키텍처 설계 / 지연 측정·병목 분석 / 엔진·코드 리뷰\n\n위 조건으로 3단계 컨설팅 범위와 일정을 안내받고 싶습니다.'
+      ko: {
+        name: '3단계: 증권사 DMA 직결',
+        meta: '초고속·전문가/법인 · 프로젝트별 협의',
+        desc: 'FEP·주문 세션 직결, 초저지연(C/C++) 주문·청산·킬스위치 아키텍처와 거래소 동시호가·장중 고속 매매를 설계·검증하는 기술 컨설팅입니다. 개발팀과 함께 지연 구간을 측정하고 병목을 정리합니다.',
+        text: '[3단계 · 증권사 DMA 직결] 상담 신청합니다.\n\n· 증권사 / 계좌: (예: 교보증권 파생 DMA)\n· 거래 상품·시장: (지수선물옵션 / 해외선물 등)\n· 현재 환경: 호가 수신 방식, 서버·회선, 사용 언어(C/C++)\n· 목표: 주문 지연 구간, 동시호가 대응, 킬스위치·청산 요건\n· 검토 희망 범위: 아키텍처 설계 / 지연 측정·병목 분석 / 엔진·코드 리뷰\n\n위 조건으로 3단계 컨설팅 범위와 일정을 안내받고 싶습니다.'
+      },
+      en: {
+        name: 'Stage 3: direct broker DMA',
+        meta: 'Ultra-low latency · pro / institutional · scoped per project',
+        desc: 'Technical consulting that designs and validates FEP and order-session direct connection, the low-latency (C/C++) order, exit and kill-switch architecture, and exchange auction and intraday high-speed trading. We measure the latency segments together with your development team and clear the bottlenecks.',
+        text: '[Stage 3 · Direct broker DMA] Consultation request.\n\n· Broker / account: (e.g. Kyobo Securities derivatives DMA)\n· Instruments / market: (index futures and options / overseas futures, etc.)\n· Current setup: how quotes are received, server and line, language in use (C/C++)\n· Goals: order latency segments, auction handling, kill-switch and exit requirements\n· Scope to review: architecture design / latency measurement and bottleneck analysis / engine and code review\n\nI would like the Stage 3 consulting scope and timeline for these conditions.'
+      }
     }
   };
+
   var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.stage'));
   var ssName = document.getElementById('ssName');
   var ssMeta = document.getElementById('ssMeta');
@@ -1693,17 +1817,19 @@
       if (on) b.classList.add('on'); else b.classList.remove('on');
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    if (ssName) ssName.textContent = d.name;
-    if (ssMeta) ssMeta.textContent = d.meta;
-    if (ssDesc) ssDesc.textContent = d.desc;
+    currentStage = key;
+    var t = d[LANG] || d.ko;
+    if (ssName) ssName.textContent = t.name;
+    if (ssMeta) ssMeta.textContent = t.meta;
+    if (ssDesc) ssDesc.textContent = t.desc;
     if (ssText) {
-      ssText.value = d.text;
+      ssText.value = t.text;
       ssText.scrollTop = 0;
     }
-    if (coStage) coStage.textContent = '선택한 단계 · ' + d.name;
+    if (coStage) coStage.textContent = UI('stagePrefix') + t.name;
     if (ssCta && d.form) ssCta.setAttribute('href', d.form);
     if (ctaForm && d.form) ctaForm.setAttribute('href', d.form);
-    if (copyBtn) { copyBtn.textContent = '복사'; copyBtn.classList.remove('done'); }
+    if (copyBtn) { copyBtn.textContent = UI('copy'); copyBtn.classList.remove('done'); }
   }
 
   stageBtns.forEach(function(b){
@@ -1723,9 +1849,9 @@
 
   function copyDone(){
     if (!copyBtn) return;
-    copyBtn.textContent = '복사됨 ✓';
+    copyBtn.textContent = UI('copied');
     copyBtn.classList.add('done');
-    setTimeout(function(){ copyBtn.textContent = '복사'; copyBtn.classList.remove('done'); }, 2200);
+    setTimeout(function(){ copyBtn.textContent = UI('copy'); copyBtn.classList.remove('done'); }, 2200);
   }
   function copyFallback(){
     if (!ssText) return;
@@ -1743,12 +1869,91 @@
     });
   }
 
-  var ssCta = document.querySelector('.ss-cta');
-  if (ssCta) {
-    ssCta.addEventListener('click', function(){
+  var contactPanel = document.getElementById('contactOpen');
+  var ssCtaLink = document.querySelector('.ss-cta');
+  if (ssCtaLink) {
+    ssCtaLink.addEventListener('click', function(){
       if (contactPanel) contactPanel.classList.add('on');
     });
   }
+
+  // ── KR | EN language engine ─────────────────────────────
+  var EN = window.ATL_EN || {};
+  var KO_UI = { copy: '복사', copied: '복사됨 ✓', copyLong: '문의 문구 복사하기', stagePrefix: '선택한 단계 · ' };
+  var LANG = (document.documentElement.getAttribute('data-lang') === 'en') ? 'en' : 'ko';
+  var currentStage = '1';
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang-sw .ls'));
+
+  function UI(key){
+    if (LANG === 'en' && EN['ui.' + key]) return EN['ui.' + key];
+    return KO_UI[key] || '';
+  }
+
+  function applyMeta(lang){
+    var T = (lang === 'en') ? EN : (window.__KO_META || {});
+    if (T['meta.title']) document.title = T['meta.title'];
+    var d = document.querySelector('meta[name="description"]');
+    if (d && T['meta.description']) d.setAttribute('content', T['meta.description']);
+    var k = document.querySelector('meta[name="keywords"]');
+    if (k && T['meta.keywords']) k.setAttribute('content', T['meta.keywords']);
+    var ot = document.querySelector('meta[property="og:title"]');
+    if (ot && T['meta.ogTitle']) ot.setAttribute('content', T['meta.ogTitle']);
+    var od = document.querySelector('meta[property="og:description"]');
+    if (od && T['meta.ogDescription']) od.setAttribute('content', T['meta.ogDescription']);
+    var lo = document.querySelector('meta[property="og:locale"]');
+    if (lo) lo.setAttribute('content', lang === 'en' ? 'en_US' : 'ko_KR');
+    var ou = document.querySelector('meta[property="og:url"]');
+    if (ou) ou.setAttribute('content', lang === 'en' ? 'https://withhyun79-prog.github.io/?lang=en' : 'https://withhyun79-prog.github.io/');
+  }
+
+  function applyLang(next){
+    LANG = (next === 'en') ? 'en' : 'ko';
+    var root = document.documentElement;
+    root.setAttribute('lang', LANG);
+    root.setAttribute('data-lang', LANG);
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++){
+      var n = nodes[i];
+      if (!n.hasAttribute('data-ko')) n.setAttribute('data-ko', n.innerHTML);
+      var key = n.getAttribute('data-i18n');
+      if (LANG === 'en' && EN[key]) n.innerHTML = EN[key];
+      else n.innerHTML = n.getAttribute('data-ko');
+    }
+    var alts = document.querySelectorAll('[data-i18n-alt]');
+    for (var j = 0; j < alts.length; j++){
+      var a = alts[j], ak = a.getAttribute('data-i18n-alt');
+      if (!a.hasAttribute('data-ko-alt')) a.setAttribute('data-ko-alt', a.getAttribute('alt') || '');
+      a.setAttribute('alt', (LANG === 'en' && EN[ak]) ? EN[ak] : a.getAttribute('data-ko-alt'));
+    }
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    for (var m = 0; m < arias.length; m++){
+      var r = arias[m], rk = r.getAttribute('data-i18n-aria');
+      if (!r.hasAttribute('data-ko-aria')) r.setAttribute('data-ko-aria', r.getAttribute('aria-label') || '');
+      r.setAttribute('aria-label', (LANG === 'en' && EN[rk]) ? EN[rk] : r.getAttribute('data-ko-aria'));
+    }
+    applyMeta(LANG);
+    pickStage(currentStage);
+    for (var b = 0; b < langBtns.length; b++){
+      var on = langBtns[b].getAttribute('data-lang') === LANG;
+      if (on) langBtns[b].classList.add('on'); else langBtns[b].classList.remove('on');
+      langBtns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try {
+      var u = new URL(location.href);
+      if (LANG === 'en') u.searchParams.set('lang', 'en');
+      else u.searchParams.delete('lang');
+      var qs = u.searchParams.toString();
+      history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+    } catch (err) {}
+    try { localStorage.setItem('atl.lang', LANG); } catch (err) {}
+    if (root.className) root.className = root.className.replace(/\s*i18n-pending/g, '');
+  }
+
+  langBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang')); });
+  });
+  applyLang(LANG);
 })();
 </script>
 </body>
