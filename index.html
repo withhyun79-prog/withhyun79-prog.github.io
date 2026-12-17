@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자동매매 개발 컨설팅 | 트레이딩뷰 연동 · 증권사 API 단독 구축 · DMA 직결</title>
-<meta name="description" content="① 트레이딩뷰 연동(증권사·암호화폐 API) · ② 증권사 API 단독 구축 · ③ 증권사 DMA 직결 — 세 갈래를 통합한 자동매매 개발 컨설팅. 웹훅 수신 → 주문 규격 변환 → API 호출 구간을 직접 설계·구축하고 킬스위치·중복주문 방지·연결 끊김 대응까지 붙입니다.">
-<meta name="keywords" content="트레이딩뷰 자동매매, TradingView webhook, 증권사 API, OpenAPI 자동매매, 파인스크립트, 교보증권 API, DB증권 API, 유안타증권 티레이더 Open API, 자동매매 프로그램 제작, DMA 컨설팅">
+<meta name="description" content="① 트레이딩뷰 연동(증권사·암호화폐 API) · ② 증권사 API 단독 구축 · ③ 증권사 DMA 직결 — 세 갈래를 통합한 자동매매 개발 컨설팅. 웹훅 수신 → 주문 규격 변환 → API 호출 구간을 직접 설계·구축하고 킬스위치·중복주문 방지·연결 끊김 대응까지 붙입니다. 대표 검증 전략 5종(지수선물 ORB·코스피200 조건부 양매수·중기 추세추종·코인 4H 추세·펀딩비 캐리)과 실행·전략·리스크·검증 4탭 통합 UI, 스마트 분할 청산·2단 킬스위치·워크포워드/몬테카를로 시뮬레이터 포함.">
+<meta name="keywords" content="트레이딩뷰 자동매매, TradingView webhook, 증권사 API, OpenAPI 자동매매, 파인스크립트, 교보증권 API, DB증권 API, 유안타증권 티레이더 Open API, 자동매매 프로그램 제작, DMA 컨설팅, 지수선물 ORB, 변동성 돌파, 코스피200 옵션 양매수, 일목균형표 추세추종, 코인 선물 API, 바이낸스 선물 API, 바이비트 API, 펀딩비 캐리, 델타 뉴트럴, 킬스위치, 워크포워드 백테스트, 몬테카를로 시뮬레이션">
 <meta property="og:title" content="트레이딩뷰 연동 · 증권사 API 단독 구축 · DMA 직결 — 자동매매 개발 컨설팅">
 <meta property="og:description" content="트레이딩뷰 연동부터 증권사 API 단독 구축, 증권사 DMA 직결까지 — 같은 실행 엔진으로 3단계를 받는 자동매매 개발 컨설팅. 킬스위치·중복주문 방지·24/7 무인 감시 포함.">
 <meta property="og:type" content="website">
@@ -510,6 +510,88 @@
   .foot-meta .affil-line{color:var(--gold-bright);font-family:var(--font);font-weight:700}
   .foot-bottom .affil-foot{color:#7d8ba0;width:100%;padding-top:10px;border-top:1px dashed rgba(212,175,55,.2)}
 
+  /* ---------- verified strategy models ---------- */
+  .models{border-top:1px solid var(--line-soft)}
+  .model-group+.model-group{margin-top:34px}
+  .mg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+  .mg-k{font-family:var(--mono);font-size:10.6px;letter-spacing:.13em;color:var(--gold)}
+  .mg-head b{font-size:15.4px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .mg-head .mir{margin-left:auto;font-family:var(--mono);font-size:11.4px;color:var(--ink-mute)}
+  .mg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .mg-grid.two{grid-template-columns:repeat(2,1fr)}
+  .mcard{display:flex;flex-direction:column;padding:24px 22px 20px;border-radius:16px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));position:relative;overflow:hidden;transition:.26s ease}
+  .mcard:hover{border-color:rgba(212,175,55,.4);transform:translateY(-3px);box-shadow:0 22px 48px -26px rgba(0,0,0,.85)}
+  .mcard::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,210,122,.5),transparent)}
+  .mcard .mc-top{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .mcard .mc-n{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;
+    color:var(--gold-bright);background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3)}
+  .mcard .mc-mk{font-family:var(--mono);font-size:9.8px;letter-spacing:.1em;color:var(--ink-mute);text-transform:uppercase}
+  .mcard h4{font-size:17px;line-height:1.42;letter-spacing:-.025em}
+  .mcard .mc-sub{margin-top:6px;font-family:var(--mono);font-size:11.3px;color:var(--gold-dim);letter-spacing:.01em;line-height:1.6}
+  .mcard .mc-desc{margin-top:11px;font-size:13.2px;color:var(--ink-soft);line-height:1.72}
+  .mcard ul{margin-top:13px;padding-top:13px;border-top:1px solid var(--line-soft);display:grid;gap:7px}
+  .mcard li{font-size:12.5px;color:var(--ink-mute);line-height:1.62;padding-left:14px;position:relative}
+  .mcard li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
+  .mcard li b{color:var(--ink-soft);font-weight:700}
+  .mcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+  .mcard .tags span{font-size:11px;font-weight:700;color:var(--gold-bright);border:1px solid rgba(212,175,55,.3);background:rgba(212,175,55,.07);padding:3px 9px;border-radius:999px;line-height:1.55}
+  .msgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .msg{padding:22px 24px;border-radius:16px;border:1px solid rgba(212,175,55,.3);background:rgba(212,175,55,.05)}
+  .msg .mh{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.4px;letter-spacing:.12em;color:var(--gold-bright);margin-bottom:10px}
+  .msg p{font-size:14.2px;color:var(--ink);line-height:1.8;letter-spacing:-.01em}
+  .msg p b{color:var(--gold-bright)}
+  .mfoot{margin-top:18px;display:flex;flex-direction:column;gap:6px;padding:18px 22px;border-radius:14px;
+    border:1px dashed rgba(212,175,55,.26);background:rgba(212,175,55,.03);font-size:12.6px;color:var(--ink-mute);line-height:1.75}
+  .mfoot b{color:var(--gold-bright);font-weight:700}
+
+  /* ---------- 4-tab UI ---------- */
+  .sub-head{max-width:880px;margin:60px 0 22px}
+  .sub-head h3{font-size:clamp(23px,2.7vw,32px);margin-top:12px}
+  .sub-head p{margin-top:12px;font-size:15.2px;color:var(--ink-soft);line-height:1.8}
+  .sub-head p b{color:var(--ink)}
+  .u4{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,#08101d,#060b14);
+    box-shadow:0 30px 70px -34px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset}
+  .u4bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    background:rgba(255,255,255,.022);font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:.02em}
+  .u4bar b{color:var(--ink-soft);font-weight:700}
+  .u4bar .mode{color:var(--gold-bright);border:1px solid rgba(212,175,55,.34);padding:2px 8px;border-radius:999px;letter-spacing:.1em;font-size:10px}
+  .u4bar .ok{display:inline-flex;align-items:center;gap:6px;color:var(--green)}
+  .u4bar .ok i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:block}
+  .u4tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .u4tabs span{display:flex;align-items:baseline;gap:7px;padding:13px 14px;background:#070d16;font-size:12.6px;font-weight:800;color:var(--ink-mute)}
+  .u4tabs span i{font-family:var(--mono);font-style:normal;font-size:9.6px;letter-spacing:.1em;color:var(--gold-dim)}
+  .u4tabs span.on{background:rgba(212,175,55,.1);color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
+  .u4tabs span.on i{color:var(--gold-bright)}
+  .u4panels{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft)}
+  .u4p{background:#070d16;padding:18px 16px 20px;min-width:0}
+  .u4p .pn-t{font-family:var(--mono);font-size:9.6px;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+  .u4p ul{display:grid;gap:9px}
+  .u4p li{font-size:12px;color:var(--ink-soft);line-height:1.6;padding-left:13px;position:relative}
+  .u4p li::before{content:"·";position:absolute;left:2px;top:-1px;color:var(--gold-dim);font-weight:800}
+  .u4p li em{font-style:normal;font-family:var(--mono);font-size:10.8px;color:var(--ink-mute)}
+  .u4cap{margin-top:12px;font-size:11.6px;color:var(--ink-mute);line-height:1.7}
+  .feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .feat{padding:24px 22px;border-radius:16px;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.006))}
+  .feat .fk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold)}
+  .feat h4{font-size:16.4px;margin:10px 0 9px;letter-spacing:-.02em}
+  .feat p{font-size:13px;color:var(--ink-soft);line-height:1.74}
+  .feat p+p{margin-top:8px}
+  .feat p b{color:var(--gold-bright);font-weight:700}
+  @media (max-width:1000px){
+    .nav-links{gap:18px;font-size:13.4px}
+    .mg-grid,.mg-grid.two{grid-template-columns:1fr}
+    .msgs{grid-template-columns:1fr}
+    .u4panels{grid-template-columns:1fr 1fr}
+    .feat3{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .u4tabs span{padding:11px 9px;font-size:11.4px}
+    .u4tabs span i{display:none}
+    .u4panels{grid-template-columns:1fr}
+    .mcard{padding:20px 18px 18px}
+  }
+
   /* reveal */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
   .rv.in{opacity:1;transform:none}
@@ -587,6 +669,7 @@
     <nav class="nav-links">
       <a href="#promo">홍보영상</a>
       <a href="#arch">작동 구조</a>
+      <a href="#models">대표 전략</a>
       <a href="#links">준비 링크</a>
       <a href="#service">서비스</a>
       <a href="#process">진행 절차</a>
@@ -787,6 +870,237 @@
         실제 지연은 네트워크·증권사 게이트웨이 응답·호가 상황에 따라 달라집니다. 그래서 속도만이 아니라
         <b class="gold">끊겨도 사고가 나지 않는 구조</b>(연결 끊김 시 주문 중단, 미확인 주문 재전송 금지, 강제 청산 규칙)를 함께 설계합니다.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VERIFIED STRATEGY MODELS + 4-TAB UI ══════════ -->
+<section id="models" class="models">
+  <div class="wrap">
+    <div class="sec-head rv wide">
+      <span class="eyebrow">VERIFIED STRATEGY ARCHITECTURE</span>
+      <h2>대표 검증 전략 5종 — 국내 파생 3 · 해외 코인 2</h2>
+      <p>실전에서 검증해 둔 구조 중 지금도 기준으로 쓰는 대표 레퍼런스 모델입니다. 매매를 대신해 드리는 상품이 아니라,
+        고객님의 계좌·비용·시장에 맞춰 구현하는 <b class="gold">출발점</b>입니다. 다섯 모델 모두 규칙이 문서로 남아 있어
+        파라미터와 청산 조건을 같은 언어로 검증하고, 그 위에 고객 고유의 로직을 얹을 수 있습니다.</p>
+    </div>
+
+    <div class="model-group rv">
+      <div class="mg-head">
+        <span class="mg-k">DOMESTIC DERIVATIVES · 01–03</span>
+        <b>국내 파생 3종 — 교보 · DB · 유안타 OpenAPI</b>
+        <span class="mir">지수선물 · 코스피200 옵션</span>
+      </div>
+      <div class="mg-grid">
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">01</span>
+            <span class="mc-mk">Intraday Breakout</span>
+          </div>
+          <h4>지수선물 당일 돌파<br>ORB + 노이즈 필터</h4>
+          <div class="mc-sub">코스피200 지수선물 · 08:45~09:00 레인지 · 당일 청산</div>
+          <p class="mc-desc">시가가 만들어지는 구간의 박스 상·하단을 이탈할 때 진입하고, 장 마감 전에 정리하는 당일 매매 구조입니다.
+            방향을 맞히는 것보다 <b>박스 폭과 비용</b>이 성과를 가르기 때문에, 폭 필터를 먼저 봅니다.</p>
+          <ul>
+            <li><b>박스 폭 1~3pt 구간만</b> 진입 — 폭이 넓으면 손절이 멀어져 손익비가 무너집니다.</li>
+            <li><b>노이즈 비율(20~30일 평균)</b>을 k로 써서 시가 + k×전일 레인지로 목표가를 잡습니다.</li>
+            <li>+1pt·+2pt <b>분할 익절</b>과 박스 반대단 손절, 야간 갭 보정 후 진입.</li>
+          </ul>
+          <div class="tags"><span>교보</span><span>DB</span><span>유안타</span><span>국내선물</span></div>
+        </article>
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">02</span>
+            <span class="mc-mk">Conditional Long Vol</span>
+          </div>
+          <h4>코스피200 옵션<br>조건부 양매수</h4>
+          <div class="mc-sub">KOSPI200 옵션(위클리 포함) · DTE 21~45 · 풋 편향 OTM</div>
+          <p class="mc-desc">풋과 콜을 함께 사서 방향을 지우고 변동성만 남기는 구조입니다. 무조건 사면 세타에 지기 때문에
+            <b>들어갈 때를 조건으로 거릅니다</b> — 변동성이 눌린 구간에서만, 손익분기 거리가 가까울 때만.</p>
+          <ul>
+            <li><b>IV 하위 구간 + 촉매</b>가 있을 때만 진입, 손익분기 거리 ≤ 0.5×기대변동폭.</li>
+            <li>총 프리미엄 <b>1~2% 상한</b>·세트 3개 이내, 풋:콜 65:35~70:30.</li>
+            <li><b>−30% / +40% 기계적 청산</b>, 만기 당일 보유 금지.</li>
+          </ul>
+          <div class="tags"><span>교보 파생</span><span>유안타 지수옵션</span><span>DB</span></div>
+        </article>
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">03</span>
+            <span class="mc-mk">Multi-day Trend</span>
+          </div>
+          <h4>중기 오버나잇 추세추종<br>일목균형표 · EMA</h4>
+          <div class="mc-sub">선물·현물 · 60분·일봉 · 오버나잇 보유</div>
+          <p class="mc-desc">일목 전환선·기준선 교차와 EMA 21/55/200 정배열이 같은 방향을 가리킬 때 진입해 여러 날 보유합니다.
+            하루 안의 노이즈를 버리고 추세 구간을 가져오는 대신, <b>야간 갭과 변동성 사이징</b>을 설계에 넣습니다.</p>
+          <ul>
+            <li>상위 주기 레짐으로 방향을 고정하고, 하위 주기 신호만 실행에 씁니다.</li>
+            <li><b>ATR 트레일</b>로 추세 종료를 기계적으로 처리 — 판단을 개입시키지 않습니다.</li>
+            <li><b>변동성 타겟팅 사이징</b>(1포지션 일변동 0.10% 목표)과 야간 세션 갭 규칙 포함.</li>
+          </ul>
+          <div class="tags"><span>교보</span><span>DB</span><span>유안타</span><span>60분·일봉</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="model-group rv">
+      <div class="mg-head">
+        <span class="mg-k">CRYPTO FUTURES · 04–05</span>
+        <b>해외 코인 2종 — Binance · Bybit USDT-M</b>
+        <span class="mir">4시간봉 추세 · 델타 뉴트럴 캐리</span>
+      </div>
+      <div class="mg-grid two">
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">04</span>
+            <span class="mc-mk">4H Trend Follow</span>
+          </div>
+          <h4>코인 선물 4H<br>일목 추세추종</h4>
+          <div class="mc-sub">Binance · Bybit USDT-M 무기한 · 4시간봉 · 1일 레짐 게이트</div>
+          <p class="mc-desc">4시간 일목 구름 돌파와 Donchian 채널 갱신이 겹칠 때만 따라가고, 1일 레짐이 역방향이면 쉬는 구조입니다.
+            코인은 수수료·펀딩이 무거워 <b>회전을 줄이는 것</b>이 전략의 절반입니다.</p>
+          <ul>
+            <li>1일 레짐 게이트가 꺼져 있으면 <b>신규 진입 금지</b> — 횡보 구간을 구조로 걸러냅니다.</li>
+            <li>ATR 트레일 청산, 레버리지 <b>2~3배 상한</b>, 포지션당 리스크 예산 고정.</li>
+            <li>펀딩·수수료를 손익 계산에 포함하고, 미체결·재접속 상태를 별도로 표시합니다.</li>
+          </ul>
+          <div class="tags"><span>Binance</span><span>Bybit</span><span>USDT-M</span><span>4H</span></div>
+        </article>
+
+        <article class="mcard">
+          <div class="mc-top">
+            <span class="mc-n">05</span>
+            <span class="mc-mk">Delta Neutral Carry</span>
+          </div>
+          <h4>코인 펀딩비 캐리<br>델타 뉴트럴</h4>
+          <div class="mc-sub">Binance · Bybit(OKX 참고) · 현물 + 무기한 숏 · 방향 노출 제거</div>
+          <p class="mc-desc">현물을 사고 같은 수량의 무기한 선물을 숏으로 잡아 가격 방향을 지우고, 롱이 지불하는 펀딩을 받는 구조입니다.
+            방향성 베팅이 아니라 <b>비용과 잔고를 관리하는 일</b>이 본체입니다.</p>
+          <ul>
+            <li><b>델타 밴드(예: ±2%)</b> 이탈 시 자동 리밸런스 — 두 다리 중 하나만 남지 않게.</li>
+            <li>펀딩이 역전되면 신규 축소·청산 판단을 규칙으로 미리 정합니다.</li>
+            <li>거래소 분산, <b>출금 권한 없는 API 키</b>, 증거금 여유율 경보를 기본값으로.</li>
+          </ul>
+          <div class="tags"><span>Binance</span><span>Bybit</span><span>현물 + 선물</span><span>캐리</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="msgs rv">
+      <div class="msg">
+        <div class="mh"><span>01 · REFERENCE, NOT MENU</span></div>
+        <p>“위 5종은 당사가 실전 검증해 둔 <b>대표 레퍼런스 모델</b>일 뿐, 고객 고유의 어떤 매매 로직·지표·다계좌 구조든
+          <b>1:1 맞춤 설계 및 구현</b>이 가능합니다.”</p>
+      </div>
+      <div class="msg">
+        <div class="mh"><span>02 · WITHIN PROVIDER POLICY</span></div>
+        <p>“각 증권사·거래소가 <b>공식 API/DMA로 제공하는 서비스 범위·정책 제한 내</b>에서 구현 가능하며,
+          상담 시 사용 계좌의 <b>지원 여부를 무료로 사전 검토</b>해 드립니다.”</p>
+      </div>
+    </div>
+
+    <div class="mfoot rv">
+      <span>※ 위 5종은 <b>구조와 규칙을 설명한 레퍼런스</b>이며, 어떤 모델도 수익·성과를 보장하지 않습니다. 파라미터는 계좌 규모·실제 수수료율·호가 유동성에 맞춰 다시 검증한 뒤 적용합니다.</span>
+      <span>※ 국내 파생 3종은 <b>교보·DB·유안타증권의 공식 OpenAPI·DMA 지원 범위</b>에서, 해외 코인 2종은 <b>Binance·Bybit USDT-M의 공식 API 범위</b>에서 구현합니다. 증권사·계좌·상품별 지원 여부와 정책 제한은 상담에서 무료로 확인해 드립니다.</span>
+      <span>※ 투자일임·대리매매·수익률 보장이 아니며, 매매 판단과 실행의 최종 책임은 계좌 소유자에게 있습니다.</span>
+    </div>
+
+    <div class="sub-head rv" id="ui4">
+      <span class="eyebrow">4-TAB INTEGRATED UI</span>
+      <h3>전용 4탭 통합 UI — 실행 · 전략 · 리스크 · 검증</h3>
+      <p>전략이 돌아가는 동안 사람이 봐야 하는 것은 차트가 아니라 <b>주문과 리스크의 상태</b>입니다.
+        그래서 화면을 네 탭으로 나눴습니다. 한 화면에서 감시하고, 막고, 다시 재현할 수 있어야 실계좌에 올릴 수 있습니다.</p>
+    </div>
+
+    <div class="u4 rv" aria-hidden="true">
+      <div class="u4bar">
+        <span class="mode">MODE · PAPER</span>
+        <span class="ok"><i></i>세션 정상</span>
+        <span>시세 수신 <b>p50 / p99</b></span>
+        <span>주문 거부율 <b>—</b></span>
+        <span>당일 손익 <b>—</b></span>
+        <span>킬스위치 <b>ARMED</b></span>
+      </div>
+      <div class="u4tabs">
+        <span class="on"><i>01</i>실행</span>
+        <span><i>02</i>전략</span>
+        <span><i>03</i>리스크</span>
+        <span><i>04</i>검증</span>
+      </div>
+      <div class="u4panels">
+        <div class="u4p">
+          <div class="pn-t">EXECUTION</div>
+          <ul>
+            <li>신호 → 접수 → 체결 타임라인 <em>원장</em></li>
+            <li>포지션별 청산가·보유시간·미실현손익</li>
+            <li>미확인(UNKNOWN) 주문 · 재전송 금지</li>
+            <li>세션·시세·연결 끊김 상태 표시</li>
+          </ul>
+        </div>
+        <div class="u4p">
+          <div class="pn-t">STRATEGY</div>
+          <ul>
+            <li>파라미터 YAML <em>버전·해시·이력</em></li>
+            <li>신호 로그 — <em>통과 / 탈락 사유</em></li>
+            <li>슬리피지 분포 · 체결 품질</li>
+            <li>DRY / PAPER / LIVE 모드 배지</li>
+          </ul>
+        </div>
+        <div class="u4p">
+          <div class="pn-t">RISK</div>
+          <ul>
+            <li>2단 킬스위치 <em>계좌 / 전략</em></li>
+            <li>WARN → REDUCE → FLATTEN → HALT</li>
+            <li>일일 손실 한도 · 주문 수 · 노출 게이지</li>
+            <li>발동자·사유 기록, 재개는 수동</li>
+          </ul>
+        </div>
+        <div class="u4p">
+          <div class="pn-t">VERIFICATION</div>
+          <ul>
+            <li>백테스트 · <em>워크포워드 IS/OOS</em></li>
+            <li>실제 수수료율 · 호가 슬리피지 모델</li>
+            <li>몬테카를로 — 거래 순서·비용 분포</li>
+            <li>“OOS 아님” 경고 배지 · 해시 결박</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="u4cap rv">화면은 표준안의 구조 예시입니다. 자리표시자 값은 실제 계좌·성과와 무관하며, 상태는 색만이 아니라 글자로도 표시합니다(원격 접속·색각 대비).</p>
+
+    <div class="feat3 rv">
+      <div class="feat">
+        <span class="fk">SMART SPLIT EXIT</span>
+        <h4>스마트 분할 청산</h4>
+        <p>시장가 한 번에 던지는 청산은 호가를 밀어 체결가를 스스로 나쁘게 만듭니다. <b>호가 잔량을 보며 지정가로 나눠</b> 청산하고,
+          최대 10단 분할익절·트레일링·본전 이동을 규칙으로 고정합니다.</p>
+        <p>미체결은 정해진 시간·가격 조건에서 취소합니다 — 남겨 둔 주문이 다음 날 포지션이 되는 일을 막습니다.</p>
+      </div>
+      <div class="feat">
+        <span class="fk">TWO-STAGE KILL SWITCH</span>
+        <h4>2단 킬스위치</h4>
+        <p><b>1단 일시정지</b> — 신규 주문을 막고 미체결을 취소하되 포지션은 유지합니다. <b>2단 정지</b> — 전량 청산 후 엔진을 멈춥니다.
+          계좌 단위와 전략 단위를 따로 두어, 한 전략의 오류가 다른 전략까지 끌고 가지 않게 합니다.</p>
+        <p>재개는 <b>사람이 사유를 남겨야</b> 풀립니다. 자동 재개는 두지 않습니다.</p>
+      </div>
+      <div class="feat">
+        <span class="fk">CUSTOM SIMULATOR</span>
+        <h4>맞춤형 성과 시뮬레이터</h4>
+        <p>내 계좌의 <b>실제 수수료율과 호가 슬리피지</b>를 넣고, 구간을 갈라 <b>워크포워드</b>로 검증하며,
+          <b>몬테카를로</b>로 거래 순서가 바뀌어도 버티는지 봅니다.</p>
+        <p>결과는 수익 예측이 아니라 “이 비용 구조에서 이 규칙이 성립하는가”의 판정입니다. 통과하지 못한 설정은 실계좌로 올리지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="hero-actions rv" style="margin-top:30px">
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">내 계좌 지원 범위 무료 검토 신청 →</a>
+      <a class="btn btn-ghost" href="#service">3단계 서비스 보기</a>
     </div>
   </div>
 </section>
