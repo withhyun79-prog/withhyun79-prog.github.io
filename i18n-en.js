@@ -471,7 +471,7 @@ window.ATL_EN = {
   "price.pms": "broker API patch response · incident checks · fine-tuning of parameters and values inside existing strategies (new strategies, additional brokers and new UI features are quoted separately)",
   "price.t2c": "Ask about this scope →",
   "price.t3b": "≈50% of the going market rate",
-  "price.t3h": "Ultra-low-latency DMA infrastructure",
+  "price.t3h": "Ultra-low-latency DMA",
   "price.t3w": "Dedicated server, low-latency network and order engine. Auction and intraday high-speed trading measured in microseconds, with the bottlenecks cleared.",
   "price.t3v": "from KRW 20,000,000",
   "price.t3u": "scoped per project",
