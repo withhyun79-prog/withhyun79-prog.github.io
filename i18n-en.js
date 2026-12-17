@@ -93,7 +93,7 @@ window.ATL_EN = {
   /* ---------- strategy models ---------- */
   "models.h2": "9 Flagship Validated API Strategies — KR Derivatives 3 · Crypto 2 · KR Equities 2 · US Equities 2",
   "models.p": "These are reference models we have validated in live trading and still use as a baseline. They are not a product that trades for you; they are the <b class=\"gold\">starting point</b> we adapt to your account, your cost structure and your market. All nine come with their rules written down, so parameters and exit conditions can be validated in the same language — and your own logic can be layered on top.",
-  "models.g1b": "Three domestic derivative models — Kyobo · DB · Yuanta OpenAPI",
+  "models.g1b": "Three domestic derivative models — KIS (Korea Investment) · Kiwoom (OCX) · Kyobo · DB · Yuanta",
   "models.g1mir": "Index futures · KOSPI 200 options",
   "models.g2b": "Two crypto models — Binance · Bybit USDT-M",
   "models.g2mir": "4-hour trend · delta-neutral carry",
