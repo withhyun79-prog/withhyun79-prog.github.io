@@ -348,7 +348,7 @@ window.ATL_EN = {
   /* ---------- services ---------- */
   "svc.h2": "Stages 1 · 2 · 3 — start at the stage that fits you now",
   "svc.p": "Our flagship is <b class=\"gold\">Stage 2 — dedicated API automated trading</b>. All three stages run on the same execution engine, so starting at Stage 1 (TradingView integration) and moving up to Stage 2 (standalone broker API) or Stage 3 (direct DMA) means less gets rebuilt each time; the explanation follows difficulty order (TradingView, then API, then DMA). <b class=\"gold\">Press a card below</b> and its consultation text is filled in underneath.",
-  "svc.lead": "These are not captures of public charts. They are <b>real screens of the TradingView strategy, webhook receiving server and derivatives DMA console we built and currently run</b>. Account numbers, webhook addresses and other identifiers are masked.",
+  "svc.lead": "These are not captures of public charts. They are <b>real demo screens of the TradingView strategy, webhook receiving server and derivatives DMA console</b>. Account numbers, webhook addresses and other identifiers are masked.",
   "svc.f1bart": "kr.tradingview.com — live chart · HD Hyundai Heavy Industries (329180), 1-minute",
   "svc.f1alt": "Live TradingView domestic equity 1-minute chart where a Pine Script strategy plots BUY and DCA entries, with the signals stacked in the alert list on the right",
   "svc.f1b": "① Where Stage 1 begins — the strategy plots BUY and DCA entries, and the alert fires at that moment",

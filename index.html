@@ -1542,7 +1542,7 @@
       <p data-i18n="svc.p">대표 주력은 <b class="gold">2단계 전용 API 자동매매</b>입니다. 같은 실행 엔진을 쓰는 세 단계이고, 1단계(트레이딩뷰 연동)로 시작해 2단계(증권사 API 단독), 3단계(DMA 직결)로 올라가도 새로 만드는 부분이 줄어듭니다 — 설명은 난이도순(트레이딩뷰 → API → DMA)으로 정리했습니다. <b class="gold">아래 카드를 누르면</b> 그 단계의 상담 문의 문구가 바로 아래에 채워집니다.</p>
     </div>
 
-    <p class="shot-lead rv"><span class="ld"></span><span data-i18n="svc.lead">비로그인 공개 차트 캡처가 아닙니다. <b>직접 개발해 지금 구동 중인 트레이딩뷰 전략 · 웹훅 수신 서버 · 파생 DMA 통합 관제(콘솔·검증 화면)</b>의 실제 화면입니다. 계좌번호·웹훅 주소 등 식별정보는 가렸습니다.</span></p>
+    <p class="shot-lead rv"><span class="ld"></span><span data-i18n="svc.lead">비로그인 공개 차트 캡처가 아닙니다. <b>트레이딩뷰 전략 · 웹훅 수신 서버 · 파생 DMA 통합 관제(데모 콘솔·검증 화면)</b>의 실제 화면입니다. 계좌번호·웹훅 주소 등 식별정보는 가렸습니다.</span></p>
 
     <div class="shot-group rv">
       <figure class="shot">
@@ -1644,7 +1644,7 @@
         <b class="ss-name" id="ssName">1단계: 트레이딩뷰 연동</b>
         <span class="ss-meta" id="ssMeta">입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)</span>
       </div>
-      <p class="ss-desc" id="ssDesc">트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타·한투 KIS·키움) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 위 ②③의 웹훅 수신 서버·파생 DMA 통합 관제는 직접 개발해 현재 구동 중인 실제 화면입니다.</p>
+      <p class="ss-desc" id="ssDesc">트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타·한투(KIS)·키움 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 OpenAPI 주문·파생 DMA 통합 관제 데모 화면에서 실제 구조를 확인하실 수 있습니다.</p>
       <div class="ss-grid">
         <div>
           <div class="ss-label"><span data-i18n="svc.copyLabel">상담 문의 문구 — 그대로 복사해서 보내시면 됩니다</span><button type="button" class="ss-copy" id="copyBtn">복사</button></div>
@@ -2040,14 +2040,14 @@
       ko: {
         name: '1단계: 트레이딩뷰 연동',
         meta: '입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)',
-        desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타·한투 KIS·키움) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈은 직접 개발해 현재 구동 중인 실제 화면입니다.',
-        text: '[1단계 · 트레이딩뷰 연동] 상담 신청합니다.\n\n· 증권사 / 거래소: (예: 교보증권 / 업비트)\n· 거래 상품: (국내주식 / 선물옵션 / 해외 / 현물)\n· 트레이딩뷰 전략: (지표·전략 이름과 진입·청산 조건 2~3줄)\n· 원하는 방식: 알림만 받고 직접 주문 / 자동 주문 / 완전 무인\n· 운영 환경: 집 PC / 상시 켜두는 미니PC·서버\n\n위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.'
+        desc: '트레이딩뷰 파인스크립트 전략의 조건이 맞으면 JSON 웹훅이 나가고, 그 신호를 증권사(교보·DB·유안타·한투 KIS·키움) API와 국내·해외 코인 거래소 API 주문으로 실행합니다. 내 PC에서 돌아가 추가 서버 비용 없이 시작할 수 있고, 서비스 섹션 ②③의 웹훅 수신 서버·OpenAPI 주문 모듈 데모 화면으로 구조를 확인하실 수 있습니다.',
+        text: '[1단계 · 트레이딩뷰 연동] 상담 신청합니다.\n\n· 증권사 / 거래소: (예: 한투 KIS / 키움 / 업비트)\n· 거래 상품: (국내주식 / 미국주식 / 선물옵션 / 해외 / 현물)\n· 트레이딩뷰 전략: (지표·전략 이름과 진입·청산 조건 2~3줄)\n· 원하는 방식: 알림만 받고 직접 주문 / 자동 주문 / 완전 무인\n· 운영 환경: 집 PC / 상시 켜두는 미니PC·서버\n\n위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.'
       },
       en: {
         name: 'Stage 1: TradingView integration',
         meta: 'Entry · semi-pro · typically 5–8 business days (paper validation included)',
-        desc: 'When a TradingView Pine Script strategy meets its condition a JSON webhook goes out, and the signal is executed as an order through the broker APIs (Kyobo, DB, Yuanta, Korea Investment KIS, Kiwoom) and domestic and overseas crypto exchange APIs. It runs on your own PC with no extra server cost; the webhook receiving server and OpenAPI order module shown in section ②③ are real screens we built and currently run.',
-        text: '[Stage 1 · TradingView integration] Consultation request.\n\n· Broker / exchange: (e.g. Kyobo Securities / Upbit)\n· Instruments: (domestic equities / futures and options / overseas / spot)\n· TradingView strategy: (indicator or strategy name, entry and exit rules in 2–3 lines)\n· Preferred mode: alerts only, I place orders / automated orders / fully unattended\n· Runtime: home PC / always-on mini PC or server\n\nI would like the Stage 1 scope, timeline and cost for these conditions.'
+        desc: 'When a TradingView Pine Script strategy meets its condition a JSON webhook goes out, and the signal is executed as an order through the broker APIs (Kyobo, DB, Yuanta, Korea Investment KIS, Kiwoom) and domestic and overseas crypto exchange APIs. It runs on your own PC with no extra server cost, and you can inspect the structure in the webhook receiving server and OpenAPI order module demo screens in section ②③.',
+        text: '[Stage 1 · TradingView integration] Consultation request.\n\n· Broker / exchange: (e.g. KIS / Kiwoom / Upbit)\n· Instruments: (Korean equities / US equities / futures and options / overseas / spot)\n· TradingView strategy: (indicator or strategy name, entry and exit rules in 2–3 lines)\n· Preferred mode: alerts only, I place orders / automated orders / fully unattended\n· Runtime: home PC / always-on mini PC or server\n\nI would like the Stage 1 scope, timeline and cost for these conditions.'
       }
     },
     '2': {
@@ -2055,14 +2055,14 @@
       ko: {
         name: '2단계: 증권사 API 단독',
         meta: '전업·자체로직 · 범위에 따라 2~6주',
-        desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타·한투(KIS)·키움 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 교보증권 OpenAPI 주문 모듈이 직접 개발해 구동 중인 실제 화면입니다.',
-        text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 국내선물옵션 / 해외선물옵션 / 장내채권)\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
+        desc: '트레이딩뷰 없이 파이썬·C#·C++ 기반으로 교보·DB·유안타·한투(KIS)·키움 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션 ③의 OpenAPI 주문·파생 DMA 통합 관제 데모 화면에서 실제 구조를 확인하실 수 있습니다.',
+        text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (한투 KIS / 키움 / 교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 미국주식 / 국내선물옵션 / 해외선물옵션 / 코인)\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
       },
       en: {
         name: 'Stage 2: standalone broker API',
         meta: 'Full-time · own logic · 2–6 weeks depending on scope',
-        desc: 'Without TradingView, we build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Kyobo, DB, Yuanta, Korea Investment (KIS) and Kiwoom OpenAPI. It is designed for running more than one strategy in a single account, and the Kyobo OpenAPI order module in section ③ is a real screen we built and run.',
-        text: '[Stage 2 · Standalone broker API build] Consultation request.\n\n· Broker: (Kyobo / DB / Yuanta)\n· Instruments: (domestic equities / domestic futures and options / overseas futures and options / listed bonds)\n· Own logic: (entry, exit and stop rules in 2–3 lines)\n· Preferred language: Python / C# / C++ (no preference included)\n· Risk rules: daily maximum order count, loss limit, kill-switch condition\n· Runtime: home PC / server / VPS\n\nI would like the Stage 2 scope, timeline and cost for these conditions.'
+        desc: 'Without TradingView, we build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Kyobo, DB, Yuanta, Korea Investment (KIS) and Kiwoom OpenAPI. It is designed for running more than one strategy in a single account, and you can see the structure in the OpenAPI order and derivatives DMA console demo screen in section ③.',
+        text: '[Stage 2 · Standalone broker API build] Consultation request.\n\n· Broker: (KIS / Kiwoom / Kyobo / DB / Yuanta)\n· Instruments: (Korean equities / US equities / domestic futures and options / overseas futures and options / crypto)\n· Own logic: (entry, exit and stop rules in 2–3 lines)\n· Preferred language: Python / C# / C++ (no preference included)\n· Risk rules: daily maximum order count, loss limit, kill-switch condition\n· Runtime: home PC / server / VPS\n\nI would like the Stage 2 scope, timeline and cost for these conditions.'
       }
     },
     '3': {
@@ -2071,13 +2071,13 @@
         name: '3단계: 증권사 DMA 직결',
         meta: '초고속·전문가/법인 · 프로젝트별 협의',
         desc: 'FEP·주문 세션 직결, 초저지연(C/C++) 주문·청산·킬스위치 아키텍처와 거래소 동시호가·장중 고속 매매를 설계·검증하는 기술 컨설팅입니다. 개발팀과 함께 지연 구간을 측정하고 병목을 정리합니다.',
-        text: '[3단계 · 증권사 DMA 직결] 상담 신청합니다.\n\n· 증권사 / 계좌: (예: 교보증권 파생 DMA)\n· 거래 상품·시장: (지수선물옵션 / 해외선물 등)\n· 현재 환경: 호가 수신 방식, 서버·회선, 사용 언어(C/C++)\n· 목표: 주문 지연 구간, 동시호가 대응, 킬스위치·청산 요건\n· 검토 희망 범위: 아키텍처 설계 / 지연 측정·병목 분석 / 엔진·코드 리뷰\n\n위 조건으로 3단계 컨설팅 범위와 일정을 안내받고 싶습니다.'
+        text: '[3단계 · 증권사 DMA 직결] 상담 신청합니다.\n\n· 증권사 / 계좌: (예: 국내 증권사 파생 DMA)\n· 거래 상품·시장: (지수선물옵션 / 해외선물 등)\n· 현재 환경: 호가 수신 방식, 서버·회선, 사용 언어(C/C++)\n· 목표: 주문 지연 구간, 동시호가 대응, 킬스위치·청산 요건\n· 검토 희망 범위: 아키텍처 설계 / 지연 측정·병목 분석 / 엔진·코드 리뷰\n\n위 조건으로 3단계 컨설팅 범위와 일정을 안내받고 싶습니다.'
       },
       en: {
         name: 'Stage 3: direct broker DMA',
         meta: 'Ultra-low latency · pro / institutional · scoped per project',
         desc: 'Technical consulting that designs and validates FEP and order-session direct connection, the low-latency (C/C++) order, exit and kill-switch architecture, and exchange auction and intraday high-speed trading. We measure the latency segments together with your development team and clear the bottlenecks.',
-        text: '[Stage 3 · Direct broker DMA] Consultation request.\n\n· Broker / account: (e.g. Kyobo Securities derivatives DMA)\n· Instruments / market: (index futures and options / overseas futures, etc.)\n· Current setup: how quotes are received, server and line, language in use (C/C++)\n· Goals: order latency segments, auction handling, kill-switch and exit requirements\n· Scope to review: architecture design / latency measurement and bottleneck analysis / engine and code review\n\nI would like the Stage 3 consulting scope and timeline for these conditions.'
+        text: '[Stage 3 · Direct broker DMA] Consultation request.\n\n· Broker / account: (e.g. domestic broker derivatives DMA)\n· Instruments / market: (index futures and options / overseas futures, etc.)\n· Current setup: how quotes are received, server and line, language in use (C/C++)\n· Goals: order latency segments, auction handling, kill-switch and exit requirements\n· Scope to review: architecture design / latency measurement and bottleneck analysis / engine and code review\n\nI would like the Stage 3 consulting scope and timeline for these conditions.'
       }
     }
   };
