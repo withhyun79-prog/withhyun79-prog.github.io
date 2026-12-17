@@ -335,8 +335,12 @@
     border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
     box-shadow:0 24px 60px rgba(0,0,0,.32)}
   .shot .bar{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
-  .shot .bar .n{flex:none;font-family:var(--mono);font-size:11px;color:var(--gold-bright);border:1px solid rgba(212,175,55,.4);padding:1px 8px;border-radius:999px}
-  .shot .bar .t{font-family:var(--mono);font-size:11.2px;color:var(--ink-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 단계 배지: 작은 회색 원(A~E) 대신 단계 번호가 먼저 읽히는 알약형 배지 */
+  .shot .bar .n{flex:none;font-size:13px;font-weight:800;letter-spacing:.02em;white-space:nowrap;padding:3px 10px;border-radius:999px;
+    background:rgba(248,250,252,.14);color:#f8fafc;border:1px solid rgba(248,250,252,.35)}
+  .shot .bar .n.s2{background:rgba(245,158,11,.22);color:#fcd34d;border-color:rgba(251,191,36,.65)}
+  .shot .bar .n.s3{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.5)}
+  .shot .bar .t{font-family:var(--mono);font-size:13.5px;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .shot .bar .r{flex:none;margin-left:auto;font-family:var(--mono);font-size:9.8px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(212,175,55,.3);padding:2px 8px;border-radius:999px}
   .shot .body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#05080f}
   .shot img{display:block;width:100%;height:auto}
@@ -1062,11 +1066,11 @@
 
     <div id="arch-diagrams" class="shots rv" style="margin-top:34px;scroll-margin-top:84px">
       <figure class="shot">
-        <div class="bar"><span class="n">A</span><span class="t" data-i18n="arch.d1bart">2단계 · 전용 API 통합 시스템 아키텍처 (공용 코어 × 7대 브로커 × 5대 시장)</span><span class="r" data-i18n="arch.d1r">API 풀스택</span></div>
+        <div class="bar"><span class="n s2" data-i18n="arch.d1n">2단계</span><span class="t" data-i18n="arch.d1bart">전용 API 통합 시스템 아키텍처 (공용 코어 × 7대 브로커 × 5대 시장)</span><span class="r" data-i18n="arch.d1r">API 풀스택</span></div>
         <div class="body"><img src="assets/arch-api-overview.png" width="1920" height="1280" data-i18n-alt="arch.d1alt" alt="API 자동매매 통합 시스템 아키텍처 흐름도 — 4탭 통합 UI, 9대 전략 엔진, 4중 안전 게이트, 5대 시장 라우터, 7대 브로커 어댑터" loading="lazy" decoding="async"></div>
       </figure>
       <figure class="shot">
-        <div class="bar"><span class="n">B</span><span class="t" data-i18n="arch.d2bart">3단계 · 초고속 DMA 직결 인프라 아키텍처 (FEP 직결 × 커널 바이패스 × PTP ns)</span><span class="r" data-i18n="arch.d2r">초고속 DMA</span></div>
+        <div class="bar"><span class="n s3" data-i18n="arch.d2n">3단계</span><span class="t" data-i18n="arch.d2bart">초고속 DMA 직결 인프라 아키텍처 (FEP 직결 × 커널 바이패스 × PTP ns)</span><span class="r" data-i18n="arch.d2r">초고속 DMA</span></div>
         <div class="body"><img src="assets/arch-dma-overview.png" width="1920" height="1200" data-i18n-alt="arch.d2alt" alt="초고속 DMA 직결 인프라 아키텍처 흐름도 — 운영 콘솔, C/C++ 전략·주문 엔진, 커널 바이패스·PTP 하드웨어 타임스탬프, 증권사 FEP·거래소 직결" loading="lazy" decoding="async"></div>
       </figure>
     </div>
@@ -1557,7 +1561,7 @@
 
     <div class="shot-group rv">
       <figure class="shot">
-        <div class="bar"><span class="n">A</span><span class="t" data-i18n="svc.f1bart">1단계 · kr.tradingview.com — 실제 구동 차트 · HD현대중공업(329180) 1분</span><span class="r">LIVE CAPTURE</span></div>
+        <div class="bar"><span class="n" data-i18n="svc.f1n">1단계</span><span class="t" data-i18n="svc.f1bart">kr.tradingview.com — 실제 구동 차트 · HD현대중공업(329180) 1분</span><span class="r">LIVE CAPTURE</span></div>
         <div class="body"><img src="assets/tv-real-chart.jpg" width="1280" height="619" data-i18n-alt="svc.f1alt" alt="트레이딩뷰 국내주식 1분 차트에서 파인스크립트 전략이 BUY·DCA 타점을 표시하고 우측 알림 목록에 신호가 쌓인 실제 구동 화면" decoding="async"></div>
         <figcaption data-i18n="svc.f1fig">
           <b>1단계의 출발점 — 차트에서 전략이 BUY·DCA 타점을 찍고, 그 순간 알림이 나갑니다</b>
@@ -1567,7 +1571,7 @@
 
       <div class="shot-row">
         <figure class="shot shot--portrait">
-          <div class="bar"><span class="n">B</span><span class="t" data-i18n="svc.f2bart">1단계 · 웹훅 URL 설정</span><span class="r" data-i18n="svc.f2r">1단계</span></div>
+          <div class="bar"><span class="n" data-i18n="svc.f2n">1단계</span><span class="t" data-i18n="svc.f2bart">웹훅 URL 설정</span><span class="r" data-i18n="svc.f2r">설정 화면</span></div>
           <div class="body"><img src="assets/tv-webhook-setup.jpg" width="410" height="507" data-i18n-alt="svc.f2alt" alt="트레이딩뷰 알림 설정에서 웹훅 URL을 입력해 둔 실제 화면(주소 마스킹)" decoding="async"></div>
           <figcaption data-i18n="svc.f2fig">
             <b>1단계 — 알림을 받을 웹훅 주소 연결</b>
@@ -1588,18 +1592,19 @@
       </div>
 
       <figure class="shot">
-        <div class="bar"><span class="n">C</span><span class="t" data-i18n="svc.f3bart">2단계 · 전용 API 4탭 통합 콘솔 — 9전략 · 모의/실계좌 · 시뮬레이터</span><span class="r" data-i18n="svc.f3r">2단계 · 주력</span></div>
-        <div class="body"><img src="assets/api-4tab-console.png" width="2480" height="2413" data-i18n-alt="svc.f3alt" alt="2단계 전용 API 4탭 통합 콘솔 데모 화면 — 대시보드·전략/옵션(A1~A9)·주문/체결·성과 시뮬레이터 4탭과 2단 킬스위치, 모의(paper) 모드" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n s2" data-i18n="svc.f3n">2단계 · 주력</span><span class="t" data-i18n="svc.f3bart">전용 API 4탭 통합 콘솔 — 주문 · 체결 관제</span><span class="r" data-i18n="svc.f3r">모의 체결</span></div>
+        <div class="body"><img src="assets/api-4tab-console.png" width="2250" height="1503" data-i18n-alt="svc.f3alt" alt="2단계 전용 API 4탭 통합 콘솔의 3번 '주문 / 체결' 탭 — 모의 체결로 실행한 주문 5건의 지정가 호가 추격 로그, 스마트 분할 청산 진행률, 미체결 자동정정·취소 이력과 상단 2단 킬스위치" loading="lazy" decoding="async"></div>
         <figcaption data-i18n="svc.f3fig">
-          <b>2단계 — 대표 주력: 트레이딩뷰 없이 증권사·거래소 API에 직접 붙는 4탭 통합 콘솔</b>
-          트레이딩뷰 없이 교보·DB·유안타·한투(KIS)·키움 OpenAPI 및 거래소 API에 직접 붙는 4탭 통합 콘솔입니다.
-          전략·모의/실계좌 전환·백테스트/워크포워드·비상 킬스위치까지 한 화면에서 제어합니다.
-          화면은 <em>모의(paper) 체결·샘플 계좌</em> 기준이며 실주문은 나가지 않습니다.
+          <b>2단계 — 대표 주력: 주문·체결을 지정가 호가 추격과 2단 킬스위치로 관제합니다</b>
+          2단계 콘솔의 3번 <em>주문 / 체결</em> 탭입니다. 모의(paper) 체결로 주문 5건을 실행한 화면으로,
+          지정가 호가 추격 로그·스마트 분할 청산 진행률·미체결 자동정정/취소 이력이 실제 기록으로 남습니다.
+          상단 <em>1단 신규진입 올스톱 · 2단 전량 스마트 분할 청산</em> 킬스위치로 즉시 멈추거나 청산합니다.
+          계좌·종목은 샘플 자리표시이며 실주문은 나가지 않습니다.
         </figcaption>
       </figure>
 
       <figure class="shot">
-        <div class="bar"><span class="n">D</span><span class="t" data-i18n="svc.f4bart">3단계 · 파생 DMA 통합 관제 — 샘플 전략 콘솔</span><span class="r" data-i18n="svc.f4r">3단계 · 데모 예시</span></div>
+        <div class="bar"><span class="n s3" data-i18n="svc.f4n">3단계</span><span class="t" data-i18n="svc.f4bart">파생 DMA 통합 관제 — 샘플 전략 콘솔</span><span class="r" data-i18n="svc.f4r">샘플 계좌</span></div>
         <div class="body"><img src="assets/dma-p1-dashboard.jpg" width="2240" height="1260" data-i18n-alt="svc.f4alt" alt="파생 DMA 통합 관제 콘솔 데모 화면 — 종목별 주문 가격·수량·컷오프 설정과 모의 실행 결과·진행 단계·패킷 빌드 로그(샘플 계좌)" decoding="async"></div>
         <figcaption data-i18n="svc.f4fig">
           <b>3단계 — 실전형 파생 DMA 통합 관제 콘솔 예시 (모의 모드)</b>
@@ -1610,7 +1615,7 @@
       </figure>
 
       <figure class="shot">
-        <div class="bar"><span class="n">E</span><span class="t" data-i18n="svc.f5bart">3단계 · 엔진 지연 튜닝 — 샘플 호가 대비 주문 지연 · 접수 등수 대조</span><span class="r" data-i18n="svc.f5r">검증</span></div>
+        <div class="bar"><span class="n s3" data-i18n="svc.f5n">3단계</span><span class="t" data-i18n="svc.f5bart">엔진 지연 튜닝 — 샘플 호가 대비 주문 지연 · 접수 등수 대조</span><span class="r" data-i18n="svc.f5r">검증</span></div>
         <div class="body"><img src="assets/dma-tune-verify.jpg" width="2240" height="1260" data-i18n-alt="svc.f5alt" alt="샘플 파생 호가와 주문 로그로 돌린 대조 화면 — 주문 25건의 내 접수 지연(µs)·등수·1등 대비 지연과 정상 1등·거부·미발견 집계" loading="lazy" decoding="async"></div>
         <figcaption data-i18n="svc.f5fig">
           <b>3단계 검증 — 주문이 호가에 닿은 시간을 µs로 대조합니다</b>
