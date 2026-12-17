@@ -454,6 +454,8 @@ window.ATL_EN = {
   "price.t3l3": "Per-segment latency measurement, bottleneck analysis, exit and kill-switch design",
   "price.t3l4": "Auction and intraday high-speed scenarios validated with you",
   "price.t3c": "Ask about this scope →",
+  "price.calcLabel": "Pricing Criteria",
+  "price.calcBody": "Quotes follow a transparent modular structure anchored on our three tiers (TV webhook KRW 390,000–2,500,000 · dedicated API from KRW 10,000,000 · ultra-low-latency DMA from KRW 20,000,000), scaling clearly by ① the number of strategies ② connected brokers and asset classes (REST / OCX · dedicated line) ③ custom logic, a dedicated UI and 24/7 server setup. A comparative scope breakdown for each range is provided at consultation.",
   "price.note1": "These amounts are <b>development fees for trading software and infrastructure</b>. This is not discretionary management, investment advice or delegated trading; we do not guarantee returns or performance and do not recommend any instrument or strategy.",
   "price.note2": "Server, market-data and broker usage fees are separate depending on the configuration. Within the bands shown, scope, timeline and amount are fixed in a written quote before any agreement. All three tiers are built within each broker's and exchange's official API/DMA scope.",
   "price.note3": "Amounts are quoted in Korean won (KRW). International clients are welcome to inquire — we reply in English.",

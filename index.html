@@ -659,7 +659,18 @@
   .pnote{margin-top:20px;display:flex;flex-direction:column;gap:6px;padding:18px 22px;border-radius:14px;
     border:1px dashed rgba(212,175,55,.26);background:rgba(212,175,55,.03);font-size:12.4px;color:var(--ink-mute);line-height:1.75}
   .pnote b{color:var(--gold-bright);font-weight:700}
+  /* 견적 산정 기준 — 가격표 아래 안내 블록 */
+  .pcalc{margin-top:18px;display:flex;align-items:flex-start;gap:18px;padding:20px 22px;border-radius:14px;
+    border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.006));position:relative;overflow:hidden}
+  .pcalc::before{content:"";position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(242,210,122,.6),transparent)}
+  .pcalc .pc-label{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.32);background:rgba(212,175,55,.07);white-space:nowrap;
+    font-family:var(--mono);font-size:10.8px;font-weight:700;letter-spacing:.08em;color:var(--gold-bright);line-height:1.5}
+  .pcalc .pc-label::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .pcalc p{margin:0;font-size:12.8px;color:var(--ink-mute);line-height:1.85;overflow-wrap:anywhere}
+  .pcalc p b{color:var(--gold-bright);font-weight:700}
   @media (max-width:1000px){.price-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.pcalc{flex-direction:column;gap:12px;padding:18px 18px}}
   @media (max-width:640px){.pcard{padding:22px 18px 20px}.pcard h3{font-size:18px}}
 
   /* ---------- language switch (KR | EN) ---------- */
@@ -1746,6 +1757,11 @@
         </ul>
         <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2003%20%C2%B7%20%EC%B4%88%EA%B3%A0%EC%86%8D%20DMA%20%EC%9D%B8%ED%94%84%EB%9D%BC" target="_blank" rel="noopener" data-i18n="price.t3c">이 범위로 상담 문의 →</a></div>
       </article>
+    </div>
+
+    <div class="pcalc rv">
+      <span class="pc-label" data-i18n="price.calcLabel">견적 산정 기준</span>
+      <p data-i18n="price.calcBody">기본 틀(TV 웹훅 39~250만 · 전용 API 1,000만~ · 초고속 DMA 2,000만~)을 기준으로 ① 전략 개수 ② 연동 증권사·상품 수(REST / OCX·전용선) ③ 커스텀 로직·전용 UI·24시간 서버 구성에 따라 표준 모듈 단가로 투명하게 산정됩니다. 상담 시 범위별 비교 견적서를 함께 드립니다.</p>
     </div>
 
     <div class="pnote rv">
