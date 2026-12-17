@@ -633,7 +633,9 @@
   html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] h4{letter-spacing:-.028em}
   html[lang="en"] .stage.on::before{content:"✓ SELECTED";letter-spacing:.06em}
   html[lang="en"] .stage .st-title{letter-spacing:-.022em;font-size:18.5px}
-  html[lang="en"] .nav-links{gap:22px;font-size:13.8px}
+  html[lang="en"] .nav-links{gap:18px;font-size:13.6px}
+  html[lang="en"] .hero h1{font-size:clamp(31px,3.9vw,50px)}
+  @media (max-width:1080px){html[lang="en"] .nav-links{display:none}html[lang="en"] .menu-btn{display:block}}
   html[lang="en"] .hero-badge{letter-spacing:0}
   html[lang="en"] .hero-sub,html[lang="en"] .sec-head p,html[lang="en"] .cta-in p{letter-spacing:0}
   @media (max-width:1000px){
@@ -644,6 +646,7 @@
     .lang-sw button{font-size:10.4px;padding:5px 7px;letter-spacing:.06em}
   }
   @media (max-width:480px){
+    .nav-cta{display:none}
     .brand{font-size:15px;gap:9px}
     .brand small{display:none}
     .nav-cta{padding:9px 12px;font-size:12.4px}
