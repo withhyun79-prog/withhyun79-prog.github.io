@@ -496,6 +496,7 @@ window.ATL_EN = {
   "price.note1": "These amounts are <b>development fees for trading software and infrastructure</b>. This is not discretionary management, investment advice or delegated trading; we do not guarantee returns or performance and do not recommend any instrument or strategy.",
   "price.note2": "Server, market-data and broker usage fees are separate depending on the configuration. Within the bands shown, scope, timeline and amount are fixed in a written quote before any agreement. All three tiers are built within each broker's and exchange's official API/DMA scope.",
   "price.note3": "Amounts are quoted in Korean won (KRW). International clients are welcome to inquire — we reply in English.",
+  "price.note4": "Subscription plans (B-1 / B-2) carry a <b>6- or 12-month minimum commitment</b>. Until full payment, software is delivered under an account/term license; upon completion it converts to a perpetual license (or source handover), and early termination settles against the lump-sum build fee and ends license use.",
 
   /* ---------- process ---------- */
   "proc.h2": "From first call to live handover, in this order",
