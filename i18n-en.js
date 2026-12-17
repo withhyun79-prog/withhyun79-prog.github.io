@@ -70,6 +70,7 @@ window.ATL_EN = {
   "pain.c3p": "Webhook? API? Auto-order from the HTS? Every video says something different and every vendor sells a different contract structure. Choosing the combination that fits your account and your broker is the hard part.",
 
   /* ---------- architecture ---------- */
+  "arch.s1": "Stage 1",
   "arch.h2": "How a signal becomes an order",
   "arch.p": "Designed so you can start without a complex server, and so a live account does not blow up: the safety rails come first. The flow below is Stage 1 (TradingView integration); our flagship Stage 2 dedicated API engine skips levels ① and ② and orders straight into ③.",
   "arch.s1h": "TradingView alert",
