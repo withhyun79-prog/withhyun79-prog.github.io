@@ -27,7 +27,7 @@ window.ATL_EN = {
   "hero.h1": "API Automated Trading,<br>TradingView,<br><span class=\"line2\">to Low-Latency DMA.</span>",
   "hero.sub": "From a <strong>24/7 standalone broker API engine</strong> in your own account to <strong>TradingView webhook integration</strong> and <strong>ultra-low-latency DMA</strong> measured in <strong>µs and PTP ns</strong> — we design and build the entire execution pipeline, risk guards and kill switch.",
   "hero.btn1": "Request a free consultation →",
-  "hero.btn2": "See how it works",
+  "hero.btn2": "API Architecture",
   "hero.note": "This is software development, build and technical consulting. It is not discretionary management, delegated trading or a performance-guarantee product, and final responsibility for order decisions and execution rests with the account owner.",
   "hero.log.engine": "<span class=\"k\">engine</span> strat=<span class=\"s\">ORB_K200</span> dedicated API engine <span class=\"dim\">S2</span>",
   "hero.log.guard": "<span class=\"k\">guard</span> <span class=\"ok\">✓</span> session · balance · limits · duplicate check",
