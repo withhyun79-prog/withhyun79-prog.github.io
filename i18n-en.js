@@ -24,7 +24,7 @@ window.ATL_EN = {
 
   /* ---------- hero ---------- */
   "hero.badge": "Stage 1 TradingView integration · Stage 2 standalone broker API · Stage 3 direct DMA — consulting across all three",
-  "hero.h1": "Your charts, your strategy,<br>in your own account<br><span class=\"line2\">all the way to low-latency DMA.</span>",
+  "hero.h1": "Your charts, your strategy,<br>automated trading from your account<br><span class=\"line2\">all the way to low-latency DMA.</span>",
   "hero.sub": "<strong>Stage 1 — TradingView webhooks</strong> turn a chart alert into a live order. <strong>Stage 2 — a standalone API engine</strong> runs your strategy around the clock. <strong>Stage 3 — direct DMA</strong> trims the last microseconds to the book. Latency is measured per tier with <strong>µs and PTP nanosecond hardware timestamps</strong>. One execution engine carries the signal from webhook receipt through order normalisation and API or DMA dispatch to fill confirmation — that is the scope of this development and technical consulting practice.",
   "hero.btn1": "Request a free consultation →",
   "hero.btn2": "See how it works",
