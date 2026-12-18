@@ -15,7 +15,7 @@
         count: 'entry.1575093973',
         d1: 'entry.606948128', d2: 'entry.1329590291', d3: 'entry.162612674',
         d4: 'entry.1846432620', d5: 'entry.726639546', d6: 'entry.395095635', d7: 'entry.233407334',
-        addons: 'entry.886125032', due: 'entry.909705131', pay: 'entry.275750703', etc: 'entry.1139957330'
+        addons: 'entry.1554005999', due: 'entry.909705131', pay: 'entry.275750703', etc: 'entry.1139957330'
       },
       opt: {
         stage: {
@@ -40,7 +40,7 @@
       view: 'https://docs.google.com/forms/d/e/1FAIpQLSctNVECIxdwFdi2rW563WHHuGn_lHU2M2RnX62ghhhlT4mpmw/viewform',
       e: {
         name: 'entry.1791496511', contact: 'entry.937424114', pay: 'entry.1017989345',
-        addons: 'entry.321151256', approve: 'entry.1675610800', etc: 'entry.1318561618'
+        addons: 'entry.194725645', approve: 'entry.1675610800', etc: 'entry.1318561618'
       },
       opt: {
         pay: [
