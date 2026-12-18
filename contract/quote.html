@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온라인 표준 견적서 — TIER 02 기본 7모듈 합산표 · 추가 단가 · 구독형 비교 | 아포피스 트레이딩 랩</title>
+<meta name="description" content="아포피스 트레이딩 랩(ATL) 온라인 표준 견적서. TIER 02 전용 API 풀스택 기본 7모듈 합산표(공급가 1,000만 원 · VAT 포함 1,100만 원), 추가 전략·증권사 단가(REST +110만 / OCX +165만 / 신규 +220만~), API 유상 추가기능 메뉴판(VAT 포함), B-1 6개월·B-2 12개월 구독형 비교표를 제공합니다.">
+<meta name="keywords" content="온라인 표준 견적서, ATL 견적서, TIER 02 견적, 전용 API 자동매매 견적, 기본 7모듈, 구독형 B-1 B-2, API 유상 추가기능">
+<meta property="og:title" content="온라인 표준 견적서 — 아포피스 트레이딩 랩 (ATL)">
+<meta property="og:description" content="TIER 02 기본 7모듈 합산표(공급가 1,000만 / VAT 포함 1,100만) · 추가 증권사 REST +110만 / OCX +165만 / 신규 +220만~ · API 유상 추가기능 메뉴판 · B-1/B-2 구독형 비교.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://withhyun79-prog.github.io/contract/quote.html">
+<meta property="og:site_name" content="아포피스 트레이딩 랩">
+<meta property="og:image" content="https://withhyun79-prog.github.io/og-image.png?v=20261218">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://withhyun79-prog.github.io/contract/quote.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1120'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='21' font-weight='700' letter-spacing='0.5' fill='%23f2d27a' text-anchor='middle'%3EATL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="contract.css">
+</head>
+<body>
+
+<header class="c-top">
+  <div class="wrap c-nav">
+    <a class="brand" href="../">
+      <span class="mark">ATL</span>
+      <span>아포피스 트레이딩 랩<small>AUTOMATION · API BRIDGE</small></span>
+    </a>
+    <nav class="c-links" aria-label="계약 서류">
+      <a href="../">홈페이지</a>
+      <a href="spec.html">전략기술서</a>
+      <a class="on" href="quote.html" aria-current="page">표준 견적서</a>
+      <a href="agreement.html">용역계약서 (NDA)</a>
+    </nav>
+    <a class="c-home" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
+  </div>
+</header>
+
+<main>
+<section class="doc-hero">
+  <div class="wrap">
+    <span class="eyebrow">ONLINE STANDARD QUOTATION · TIER 02</span>
+    <h1>온라인 표준 견적서<span class="line2">기본 7모듈 합산에서 구독형 비교까지.</span></h1>
+    <p class="lead">
+      어디로 문의가 들어와도 같은 범위에는 같은 가격이 나오도록 정리한 <strong>표준 견적 산정 기준</strong>입니다.
+      대표 주력은 <strong>TIER 02 전용 API 풀스택 — 기본 2전략 + 1증권사 · 공급가 1,000만 원 + 부가세 100만 원 = VAT 포함 1,100만 원~</strong>입니다.
+      아래 표를 확인하고, 계산기에서 추가 항목을 고르면 <strong>견적 요약</strong>이 자동으로 만들어집니다.
+    </p>
+    <div class="pills">
+      <span class="pill">TIER 02 · 기본 2전략 + 1증권사</span>
+      <span class="pill">공급가 10,000,000원 + 부가세 1,000,000원</span>
+      <span class="pill">VAT 포함 11,000,000원~</span>
+      <span class="pill gray">견적 유효기간 14일 · 표준 납기 영업일 15일</span>
+    </div>
+    <div class="flowline" aria-label="비대면 계약 순서">
+      <a class="flowstep" href="spec.html"><b>01</b>전략기술서</a>
+      <span class="flowarrow">→</span>
+      <span class="flowstep cur"><b>02</b>표준 견적서</span>
+      <span class="flowarrow">→</span>
+      <a class="flowstep" href="agreement.html"><b>03</b>용역계약서 (NDA 포함)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 01 · 기본 7모듈 합산표 ══════════ -->
+<section class="doc-sec" id="base">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">01 · TIER 02 BASE · 7 MODULES</span>
+      <h2>TIER 02 기본 7모듈 합산표 — 공급가 1,000만 원 / VAT 포함 1,100만 원</h2>
+      <p>기본 포함 범위는 <b>2전략 + 1증권사</b>입니다. 아래 7개 모듈의 합이 기본 단가가 되며, 추가 전략·증권사·유상 추가기능은 다음 표의 단가로 가산합니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <div class="tblh"><b>표 1</b><span>기본 포함 7개 모듈 — 공급가 / VAT 포함</span></div>
+      <table class="tbl">
+        <thead><tr><th class="c">모듈</th><th>내용</th><th class="num">공급가</th><th class="num">VAT 포함</th></tr></thead>
+        <tbody>
+          <tr><td class="code">①</td><td><b>코어 엔진·리스크</b><small>주문 집행 · 포지션 동기화 · 중복 주문 차단 · 일일손실/낙폭 4단계 한도</small></td><td class="num">3,800,000</td><td class="num">4,180,000</td></tr>
+          <tr><td class="code">②</td><td><b>기본 전략 2종</b><small>A1 국내주식 일목+거래량 돌파 · A2 국내주식 20/55일 신고가</small></td><td class="num">2,200,000</td><td class="num">2,420,000</td></tr>
+          <tr><td class="code">③</td><td><b>증권사 1곳 연동</b><small>기본 예시 한국투자증권 · 고객 사용 증권사로 교체 · 5개 증권사 × 4대 시장</small></td><td class="num">900,000</td><td class="num">990,000</td></tr>
+          <tr><td class="code">④</td><td><b>4탭 통합 UI</b><small>실행 · 전략/옵션 · 주문/체결 · 성과 시뮬레이터</small></td><td class="num">1,000,000</td><td class="num">1,100,000</td></tr>
+          <tr><td class="code">⑤</td><td><b>워크포워드·몬테카를로 검증</b><small>구간별 IS/OOS 검증 · 부트스트랩 MDD 분포 · 파산 확률 리포트</small></td><td class="num">700,000</td><td class="num">770,000</td></tr>
+          <tr><td class="code">⑥</td><td><b>킬스위치·스마트 분할 청산</b><small>2단 비상 킬스위치 · 지정가 분할 청산 · 주문 원장</small></td><td class="num">600,000</td><td class="num">660,000</td></tr>
+          <tr><td class="code">⑦</td><td><b>알림·실전 전환·1개월 케어</b><small>텔레그램 체결·장애 알림 · 모의→실전 전환 1회 · 무상 하자보수 1개월</small></td><td class="num">800,000</td><td class="num">880,000</td></tr>
+          <tr class="total"><td></td><td>합계</td><td class="num">10,000,000</td><td class="num">11,000,000</td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot">표준 납기: 계약 후 영업일 15일(3주) — 개발 10영업일 + 모의검수 3영업일 + 실전 전환 지원 2영업일. 검수는 모의투자 환경에서 진행합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 · 추가 단가 ══════════ -->
+<section class="doc-sec" id="extras">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">02 · STRATEGY &amp; BROKER ADD-ONS</span>
+      <h2>추가 단가 — 전략 · 증권사 (VAT 포함)</h2>
+      <p>기본 포함(2전략 + 1증권사)을 넘는 만큼만 가산합니다. <b>추가 전략·추가 증권사 단가는 VAT 포함 금액</b>입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <div class="tblh"><b>표 2</b><span>추가 전략 · 추가 증권사 단가 (VAT 포함)</span></div>
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>기준 · 대상</th><th class="num">단가 (VAT 포함)</th><th class="num">공급가</th></tr></thead>
+        <tbody>
+          <tr><td><b>추가 전략 (3번째부터)</b><small>전용 API 기본 2전략 초과 1종</small></td><td>1종당 · 모의·백테스트 검증 포함 · 복합 전략은 별도 협의</td><td class="num">+1,100,000원~</td><td class="num">1,000,000원~</td></tr>
+          <tr><td><b>추가 증권사 — REST 어댑터</b><small>한투 · 키움주식 · DB · 코인</small></td><td>1곳당 · 어댑터 재사용 + 실계좌 키·TR 검증</td><td class="num">+1,100,000원</td><td class="num">1,000,000원</td></tr>
+          <tr><td><b>추가 증권사 — OCX/COM 사이드카</b><small>유안타 · 교보 · 키움선물</small></td><td>1곳당 · 32비트 환경·로그인·모의서버 실측</td><td class="num">+1,650,000원</td><td class="num">1,500,000원</td></tr>
+          <tr><td><b>추가 증권사 — 신규 어댑터</b><small>완전히 새로운 증권사·거래소</small></td><td>1곳당 · API 문서 분석 · 인증 · 주문/체결/잔고 전수 테스트</td><td class="num">+2,200,000원~</td><td class="num">2,000,000원~</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">
+      <h3>API 유상 추가기능 메뉴판 (VAT 포함)</h3>
+      <span class="r">2026-12-18 확정 · TIER 02 기준</span>
+    </div>
+    <div class="tblwrap">
+      <div class="tblh"><b>표 3</b><span>API 유상 추가기능 6종 — 단가 확정</span></div>
+      <table class="tbl">
+        <thead><tr><th class="c">#</th><th>기능</th><th class="num">단가 (VAT 포함)</th><th class="num">공급가</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td><b>고급 분할주문</b><small>TWAP / VWAP / 아이스버그</small></td><td class="num">+1,100,000원</td><td class="num">1,000,000원</td></tr>
+          <tr><td class="c">2</td><td><b>그릭스 자동헤지 · 포트폴리오 리밸런싱</b><small>상태머신 · 예외처리 · 시뮬레이션 검증</small></td><td class="num">+1,650,000원~</td><td class="num">1,500,000원~</td></tr>
+          <tr><td class="c">3</td><td><b>틱 단위 시세 DB 저장 &amp; 리플레이 검증</b><small>틱 시세 저장 · 구간 리플레이 · 검증 리포트</small></td><td class="num">+1,100,000원</td><td class="num">1,000,000원</td></tr>
+          <tr><td class="c">4</td><td><b>법인 감사 로그 &amp; 다계좌 분리 라우팅</b><small>주문·변경·접근 이력 감사 로그 / 계좌별 잔고·킬스위치 분리</small></td><td class="num">다계좌 라우팅 계좌당 +330,000원<br>감사 로그 +550,000원</td><td class="num">300,000원 / 500,000원</td></tr>
+          <tr><td class="c">5</td><td><b>24시간 해외·야간 세션 + VPS 자동복구 세팅</b><small>재부팅 자동복구 · 로그 로테이션 · 장애 알림 (서버 실비 별도)</small></td><td class="num">+440,000원</td><td class="num">400,000원</td></tr>
+          <tr><td class="c">6</td><td><b>일간·월간 PDF 결산 리포트 자동 발송</b><small>일간·월간 성과·손익 결산 PDF 자동 발송</small></td><td class="num">+330,000원</td><td class="num">300,000원</td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot">위 API 유상 추가기능과 추가 전략·증권사 단가는 <b>VAT 포함</b>입니다. 아래 기타 옵션과 구독형(B-1·B-2)은 <b>VAT 별도</b>입니다.</p>
+    </div>
+
+    <div class="sub-h"><h3>기타 옵션 (VAT 별도)</h3></div>
+    <div class="tblwrap">
+      <div class="tblh"><b>표 4</b><span>인프라 · 현장 · 유지보수 옵션 (VAT 별도)</span></div>
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>내용</th><th class="num">단가 (VAT 별도)</th></tr></thead>
+        <tbody>
+          <tr><td><b>오프라인 방문·현장 세팅</b></td><td>수도권 1회 · 지방 출장 실비 별도</td><td class="num">+300,000원</td></tr>
+          <tr><td><b>긴급 납기</b></td><td>표준 납기 50% 이하 단축</td><td class="num">총액 × 1.3</td></tr>
+          <tr><td><b>납품 후 변경</b></td><td>단순 파라미터 조정 / 로직 구조 변경 (무상 1개월 내 경미 수정 제외)</td><td class="num">100,000원 / 400,000원~</td></tr>
+          <tr><td><b>월간 정기 유지보수</b></td><td>API 패치 대응 · 장애 점검 · 기존 전략 내 파라미터 미세조정 (신규 개발 별도)</td><td class="num">T1 월 15~30만<br>T2 월 50~80만<br>T3 월 100~150만</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 · 결제 방식 비교 ══════════ -->
+<section class="doc-sec" id="plans">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">03 · PAYMENT OPTIONS</span>
+      <h2>결제 방식 비교 — A안 일시 구축형 · B-1 6개월 · B-2 12개월 구독형</h2>
+      <p>구독형 총액은 <b>VAT 별도</b>이고 기본 구성(TIER 02 · 2전략 + 1증권사) 기준입니다. 구독형은 약정 기간 유지보수·업데이트·장애 대응을 포함합니다.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="card hl">
+        <span class="k">A안 · 일시 구축형 (권장)</span>
+        <h3>구축비 일시불</h3>
+        <span class="big">VAT 포함 11,000,000원</span>
+        <span class="sub">공급가 10,000,000원 + 부가세 1,000,000원</span>
+        <ul>
+          <li><b>착수금 50%(5,000,000원) + 잔금 50%(5,000,000원)</b> · 부가세 별도 기준</li>
+          <li>월 고정비 0원 · 무상 하자보수 1개월</li>
+          <li>소스 및 사용권 이관 · 전자세금계산서 발행</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">B-1안 · 6개월 구독형</span>
+        <h3>초기 300만 + 월 150만 × 6</h3>
+        <span class="big">총 12,000,000원</span>
+        <span class="sub">VAT 별도 · 6개월 의무 약정</span>
+        <ul>
+          <li>초기 구축비 3,000,000원 + 월 1,500,000원 × 6개월</li>
+          <li>약정 기간 유지보수·업데이트·장애 대응 포함</li>
+          <li>완납 전 계좌·기간 한정 라이선스 · 완납 시 영구 사용 전환</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">B-2안 · 12개월 구독형</span>
+        <h3>초기 300만 + 월 80만 × 12</h3>
+        <span class="big">총 12,600,000원</span>
+        <span class="sub">VAT 별도 · 12개월 의무 약정</span>
+        <ul>
+          <li>초기 구축비 3,000,000원 + 월 800,000원 × 12개월</li>
+          <li>약정 기간 유지보수·업데이트·장애 대응 포함</li>
+          <li>완납 전 계좌·기간 한정 라이선스 · 완납 시 영구 사용 전환</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tblwrap" style="margin-top:16px">
+      <div class="tblh"><b>표 5</b><span>결제 방식 비교 — A안 / B-1안 / B-2안</span></div>
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>구성</th><th class="num">총액</th><th>약정 · 특징</th></tr></thead>
+        <tbody>
+          <tr><td><b>A안 · 일시 구축형</b><small>권장</small></td><td>구축비 일시불 · 착수금 50% / 잔금 50% · 소스 및 사용권 이관 · 무상 하자보수 1개월</td><td class="num"><b>11,000,000원</b><small>VAT 포함 (공급가 10,000,000 + 부가세 1,000,000)</small></td><td>월 고정비 0원 · 전자세금계산서 발행</td></tr>
+          <tr><td><b>B-1안 · 6개월 구독형</b></td><td>초기 구축비 3,000,000원 + 월 1,500,000원 × 6개월 · 약정 기간 유지보수·업데이트·장애 대응 포함</td><td class="num"><b>12,000,000원</b><small>VAT 별도</small></td><td>6개월 의무 약정 · 완납 전 계좌·기간 한정 라이선스</td></tr>
+          <tr><td><b>B-2안 · 12개월 구독형</b></td><td>초기 구축비 3,000,000원 + 월 800,000원 × 12개월 · 동일 포함 범위</td><td class="num"><b>12,600,000원</b><small>VAT 별도</small></td><td>12개월 의무 약정 · 완납 전 계좌·기간 한정 라이선스</td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot">구독형 공통 원칙 — ① 6개월 또는 12개월 의무 약정이며, 약정 기간 중 해지 시 잔여 금액이 발생합니다. ② 약정 금액을 완납하기 전까지는 계좌·기간 한정 라이선스만 부여되고, 완납 시 영구 사용권으로 전환됩니다. ③ 중도 해지 시 일시 구축형 공급가 1,000만 원(VAT 포함 1,100만 원)을 기준으로 실제 사용분을 정산한 뒤 사용이 종료됩니다. ④ 구독형 금액은 모두 VAT 별도입니다.</p>
+    </div>
+
+    <div class="note">
+      <b>선택 옵션</b> — 월간 정기 유지보수(선택) <b>월 50~80만 원</b> (영업일 기준 장애 대응·API 패치·파라미터 미세조정, 신규 개발 별도) · <b>24시간 해외·야간 세션 + VPS 자동복구 세팅 +440,000원(VAT 포함 · 서버 실비 별도)</b>. 구독형에 추가 옵션을 붙이는 경우 구독료와 별도로 협의합니다.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 · 온라인 견적 계산기 ══════════ -->
+<section class="doc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">04 · QUOTE CALCULATOR</span>
+      <h2>온라인 견적 계산기 — 추가 항목을 고르면 합계가 나옵니다</h2>
+      <p>기본 <b>TIER 02 전용 API 풀스택(2전략 + 1증권사 · VAT 포함 11,000,000원)</b> 위에 추가 전략·증권사·유상 추가기능을 골라 보세요. 합계·요약이 자동으로 만들어지고, <b>표준 견적서 구글폼(내용 미리 채움)</b>으로 바로 이어집니다.</p>
+    </div>
+
+    <form class="formcard" id="quoteForm" autocomplete="off" novalidate>
+      <div class="fsec">
+        <h3><span class="n">1</span> 견적 수신 정보</h3>
+        <div class="fgrid">
+          <div class="field">
+            <label for="q_name">의뢰인 성명 또는 법인명 <span class="req">*</span></label>
+            <input type="text" id="q_name" placeholder="예: 홍길동 / (주)예시">
+          </div>
+          <div class="field">
+            <label for="q_contact">연락처 (휴대폰 또는 이메일) <span class="req">*</span></label>
+            <input type="text" id="q_contact" placeholder="예: 010-0000-0000 / name@example.com">
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">2</span> 추가 전략 · 추가 증권사 <span class="hint" style="font-weight:500">(VAT 포함)</span></h3>
+        <div class="fgrid three">
+          <div class="field">
+            <label for="q_strategy_n">추가 전략 수 <span class="hint">1종당 +1,100,000원~</span></label>
+            <input type="number" id="q_strategy_n" min="0" max="8" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="q_rest_n">추가 증권사 — REST <span class="hint">1곳당 +1,100,000원</span></label>
+            <input type="number" id="q_rest_n" min="0" max="5" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="q_ocx_n">추가 증권사 — OCX <span class="hint">1곳당 +1,650,000원</span></label>
+            <input type="number" id="q_ocx_n" min="0" max="5" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="q_new_n">추가 증권사 — 신규 <span class="hint">1곳당 +2,200,000원~</span></label>
+            <input type="number" id="q_new_n" min="0" max="5" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="field span2">
+            <span class="hint">기본 포함은 <b>2전략 + 1증권사</b>입니다. 추가 전략·증권사 단가는 VAT 포함 금액입니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">3</span> API 유상 추가기능 메뉴판 <span class="hint" style="font-weight:500">(VAT 포함 · 2026-12-18 확정)</span></h3>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="q_twap"><span><b>고급 분할주문</b><small>TWAP / VWAP / 아이스버그</small></span><span class="price">+110만</span></label>
+          <label class="chk"><input type="checkbox" id="q_greeks"><span><b>그릭스 자동헤지 · 포트폴리오 리밸런싱</b><small>상태머신 · 예외처리 · 시뮬레이션 검증</small></span><span class="price">+165만~</span></label>
+          <label class="chk"><input type="checkbox" id="q_tickdb"><span><b>틱 단위 시세 DB 저장 &amp; 리플레이 검증</b><small>틱 시세 저장 · 구간 리플레이</small></span><span class="price">+110만</span></label>
+          <label class="chk"><input type="checkbox" id="q_audit"><span><b>법인 감사 로그</b><small>주문·변경·접근 이력 감사 로그</small></span><span class="price">+55만</span></label>
+          <label class="chk"><input type="checkbox" id="q_multiacct"><span><b>다계좌 분리 라우팅</b><small>계좌별 잔고·킬스위치 분리 · 계좌 수 <input type="number" id="q_multiacct_n" min="1" max="20" value="1" aria-label="다계좌 수" style="width:54px;padding:2px 6px;font-size:12px;border-radius:7px;border:1px solid var(--line-soft);background:rgba(4,8,14,.7);color:var(--ink)"> 계좌</small></span><span class="price">계좌당 +33만</span></label>
+          <label class="chk"><input type="checkbox" id="q_nightvps"><span><b>24시간 해외·야간 세션 + VPS 자동복구 세팅</b><small>재부팅 자동복구 · 로그 로테이션 · 장애 알림 (서버 실비 별도)</small></span><span class="price">+44만</span></label>
+          <label class="chk"><input type="checkbox" id="q_pdf"><span><b>일간·월간 PDF 결산 리포트 자동 발송</b><small>일간·월간 성과·손익 결산 PDF</small></span><span class="price">+33만</span></label>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">4</span> 기타 옵션 <span class="hint" style="font-weight:500">(VAT 별도)</span></h3>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="q_onsite"><span><b>오프라인 방문·현장 세팅</b><small>수도권 1회 · 지방 실비 별도</small></span><span class="price">+30만</span></label>
+          <label class="chk"><input type="checkbox" id="q_rush"><span><b>긴급 납기 단축</b><small>표준 납기 50% 단축 시</small></span><span class="price">총액 ×1.3</span></label>
+          <label class="chk"><input type="checkbox" id="q_maint"><span><b>월간 정기 유지보수</b><small>T1 월 15~30만 / T2 50~80만 / T3 100~150만</small></span><span class="price">월</span></label>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">5</span> 결제 방식 · 전자 동의</h3>
+        <div class="radios" id="q_pay_group">
+          <label class="radio"><input type="radio" name="qpay" value="a" checked> A안 · 일시 구축형</label>
+          <label class="radio"><input type="radio" name="qpay" value="b1"> B-1안 · 6개월 구독형</label>
+          <label class="radio"><input type="radio" name="qpay" value="b2"> B-2안 · 12개월 구독형</label>
+          <label class="radio"><input type="radio" name="qpay" value="edit"> 수정 견적 요청</label>
+        </div>
+        <div class="checks" style="margin-top:10px">
+          <label class="chk"><input type="checkbox" id="q_agree"><span><b>견적 내용 확인 및 승인 (전자 동의)</b><small>위 견적 금액·포함 범위·결제 조건을 확인하였으며 진행에 동의합니다</small></span></label>
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label for="q_etc">기타 요청사항 또는 수정 희망 내용 <span class="opt">(선택)</span></label>
+          <textarea id="q_etc" placeholder="예: 추가 희망 옵션, 일정 조율, 질문 (※ 계좌번호·비밀번호·API 키는 절대 적지 마세요.)"></textarea>
+        </div>
+      </div>
+
+      <div class="tblwrap" style="margin-top:18px">
+        <div class="tblh"><b>합산</b><span>선택 항목 합계 (원)</span></div>
+        <table class="tbl" id="calcTable">
+          <thead><tr><th>항목</th><th class="num">수량</th><th class="num">공급가</th><th class="num">VAT 포함</th></tr></thead>
+          <tbody id="calcBody"></tbody>
+        </table>
+        <p class="tblfoot" id="calcFoot">표기 기준: 기본 7모듈·추가 전략·추가 증권사·API 유상 추가기능은 VAT 포함 기준입니다. 기타 옵션(VAT 별도)은 합계에 넣지 않고 별도로 안내합니다.</p>
+      </div>
+
+      <div class="note">
+        <b>계산기 안내</b> — 위 합계는 표준 단가 기준의 <b>예상 견적</b>이며 구속력이 없습니다. 최종 금액·납기·범위는 범위 확정 후 견적서로 확정합니다. 견적 유효기간은 발행일로부터 14일입니다. 이 용역은 소프트웨어 개발이며 투자일임·자문·매매 대행이 아닙니다.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnOpenQuote">표준 견적서 폼 열기 (내용 미리 채움) →</button>
+        <button type="button" class="btn btn-ghost" id="btnCopyQuote">견적 요약 복사하기</button>
+        <a class="btn btn-ghost" href="spec.html">전략기술서 작성 →</a>
+        <a class="btn btn-ghost" href="agreement.html">용역계약서 (NDA) 보기 →</a>
+      </div>
+      <p class="err" id="quoteErr"></p>
+
+      <div class="summary">
+        <label for="quoteSummary" class="hint" style="display:block;margin-bottom:6px">견적 요약 (자동 생성 · 복사해서 폼·이메일·메신저로 보낼 수 있습니다)</label>
+        <textarea id="quoteSummary" readonly></textarea>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="c-foot">
+  <div class="wrap">
+    <div class="fb">
+      <span>© 2026 아포피스 트레이딩 랩 (랩쳐아포피스) · <a href="../">홈페이지</a> · <a href="spec.html">전략기술서</a> · <a href="quote.html">표준 견적서</a> · <a href="agreement.html">용역계약서 (NDA)</a></span>
+      <span>본 페이지는 프로그램 개발·기술 컨설팅 안내이며, 투자일임·대리매매·수익률 보장을 제공하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.ATL, F = A.FORMS.quote;
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function num(id) { var v = parseInt(($(id) || {}).value, 10); return isNaN(v) || v < 0 ? 0 : v; }
+  function chk(id) { var el = $(id); return !!(el && el.checked); }
+
+  var MENU = [
+    { id: 'twap', label: '고급 분할주문 (TWAP / VWAP / 아이스버그)', supply: 1000000, from: false },
+    { id: 'greeks', label: '그릭스 자동헤지 · 포트폴리오 리밸런싱', supply: 1500000, from: true },
+    { id: 'tickdb', label: '틱 단위 시세 DB 저장 & 리플레이 검증', supply: 1000000, from: false },
+    { id: 'audit', label: '법인 감사 로그', supply: 500000, from: false },
+    { id: 'multiacct', label: '다계좌 분리 라우팅', supply: 300000, from: false, count: true },
+    { id: 'nightvps', label: '24시간 해외·야간 세션 + VPS 자동복구 세팅 (서버 실비 별도)', supply: 400000, from: false },
+    { id: 'pdf', label: '일간·월간 PDF 결산 리포트 자동 발송', supply: 300000, from: false }
+  ];
+
+  function rows() {
+    var r = [];
+    r.push({ name: 'TIER 02 전용 API 풀스택 기본 (2전략 + 1증권사)', qty: 1, supply: 1000000 * 10, from: false });
+    var sn = num('q_strategy_n'); if (sn > 0) r.push({ name: '추가 전략', qty: sn, supply: sn * 1000000, from: true });
+    var rn = num('q_rest_n'); if (rn > 0) r.push({ name: '추가 증권사 — REST 어댑터', qty: rn, supply: rn * 1000000, from: false });
+    var on = num('q_ocx_n'); if (on > 0) r.push({ name: '추가 증권사 — OCX/COM 사이드카', qty: on, supply: on * 1500000, from: false });
+    var nn = num('q_new_n'); if (nn > 0) r.push({ name: '추가 증권사 — 신규 어댑터', qty: nn, supply: nn * 2000000, from: true });
+    MENU.forEach(function (m) {
+      if (!chk('q_' + m.id)) return;
+      var q = m.count ? Math.max(1, Math.min(20, num('q_multiacct_n') || 1)) : 1;
+      r.push({ name: m.label, qty: q, supply: m.supply * q, from: m.from });
+    });
+    return r;
+  }
+
+  function totals() {
+    var r = rows();
+    var supply = 0; r.forEach(function (x) { supply += x.supply; });
+    var vat = Math.round(supply / 10);
+    return { rows: r, supply: supply, vat: vat, total: supply + vat };
+  }
+
+  function payOpt() {
+    var el = document.querySelector('input[name="qpay"]:checked');
+    var v = el ? el.value : 'a';
+    if (v === 'a') return { key: 'a', label: F.opt.pay[0], pay: 'A안 · 일시 구축형' };
+    if (v === 'b1') return { key: 'b1', label: F.opt.pay[1], pay: 'B-1안 · 6개월 구독형' };
+    if (v === 'b2') return { key: 'b2', label: F.opt.pay[2], pay: 'B-2안 · 12개월 구독형' };
+    return { key: 'edit', label: F.opt.pay[3], pay: '수정 견적 요청' };
+  }
+
+  function etcList() {
+    var e = [];
+    if (chk('q_onsite')) e.push('오프라인 방문·현장 세팅 +300,000원 (VAT 별도)');
+    if (chk('q_rush')) e.push('긴급 납기 총액 × 1.3 (VAT 별도)');
+    if (chk('q_maint')) e.push('월간 정기 유지보수 (VAT 별도 · T2 월 50~80만 원)');
+    return e;
+  }
+
+  function render() {
+    var t = totals(), p = payOpt();
+    var body = $('calcBody');
+    var html = '';
+    t.rows.forEach(function (x) {
+      var vat = Math.round(x.supply / 10);
+      html += '<tr><td>' + x.name + (x.from ? '<small>협의(범위에 따라 변동) · VAT 포함</small>' : '') + '</td><td class="num">' + x.qty + '</td><td class="num">' + A.fmt(x.supply) + '</td><td class="num">' + A.fmt(x.supply + vat) + '</td></tr>';
+    });
+    html += '<tr class="total"><td>공급가 합계</td><td></td><td class="num">' + A.fmt(t.supply) + '</td><td></td></tr>';
+    html += '<tr><td>부가세 (VAT 10%)</td><td></td><td class="num">' + A.fmt(t.vat) + '</td><td></td></tr>';
+    html += '<tr class="total"><td>합계 금액 (VAT 포함)</td><td></td><td></td><td class="num">' + A.fmt(t.total) + '</td></tr>';
+    body.innerHTML = html;
+
+    // payment note
+    var note;
+    if (p.key === 'a') note = 'A안 일시 구축형 합계: 착수금 50% (' + A.fmt(Math.round(t.supply / 2)) + '원, 공급가 기준) + 잔금 50% (' + A.fmt(t.supply - Math.round(t.supply / 2)) + '원) · VAT 포함 총 ' + A.fmt(t.total) + '원';
+    else if (p.key === 'b1') note = 'B-1안 6개월 구독형: 초기 3,000,000원 + 월 1,500,000원 × 6 = 총 12,000,000원 (VAT 별도 · 기본 구성 기준). 추가 항목은 별도 협의합니다.';
+    else if (p.key === 'b2') note = 'B-2안 12개월 구독형: 초기 3,000,000원 + 월 800,000원 × 12 = 총 12,600,000원 (VAT 별도 · 기본 구성 기준). 추가 항목은 별도 협의합니다.';
+    else note = '수정 견적 요청 — 아래 기타 요청사항에 희망 범위를 적어 주세요.';
+    var extra = etcList();
+    $('calcFoot').innerHTML = note + (extra.length ? ' · 별도(VAT 별도): ' + extra.join(' / ') : '');
+
+    $('quoteSummary').value = buildSummary(t, p, extra);
+  }
+
+  function buildSummary(t, p, extra) {
+    var L = [];
+    L.push('[아포피스 트레이딩 랩 · 온라인 표준 견적서]');
+    L.push('');
+    L.push('수신: ' + ($('q_name').value.trim() || '(미입력)') + ' · 연락처: ' + ($('q_contact').value.trim() || '(미입력)'));
+    L.push('등급: TIER 02 전용 API 풀스택 (VAT 포함 1,100만 원~ · 기본 2전략 + 1증권사)');
+    L.push('표준 납기: 계약 후 영업일 15일(3주) · 견적 유효기간: 발행일로부터 14일');
+    L.push('');
+    L.push('■ 견적 내역');
+    t.rows.forEach(function (x) {
+      var vat = Math.round(x.supply / 10);
+      L.push(' · ' + x.name + ' × ' + x.qty + ' — 공급가 ' + A.fmt(x.supply) + '원 / VAT 포함 ' + A.fmt(x.supply + vat) + '원' + (x.from ? ' (협의)' : ''));
+    });
+    if (extra.length) extra.forEach(function (e) { L.push(' · [별도·VAT 별도] ' + e); });
+    L.push('');
+    L.push('■ 합계');
+    L.push(' 공급가액 ' + A.fmt(t.supply) + '원 + 부가세 ' + A.fmt(t.vat) + '원 = 합계 ' + A.fmt(t.total) + '원 (VAT 포함)');
+    L.push(' 결제 방식: ' + p.pay + (p.key === 'a' ? ' (착수 50% + 잔금 50%)' : p.key === 'b1' ? ' (초기 300만 + 월 150만×6 · 총 1,200만 · VAT 별도)' : p.key === 'b2' ? ' (초기 300만 + 월 80만×12 · 총 1,260만 · VAT 별도)' : ''));
+    if ($('q_agree').checked) L.push(' 승인: 견적 금액·포함 범위·결제 조건 확인 및 진행 동의');
+    if ($('q_etc').value.trim()) L.push(' 기타 요청: ' + $('q_etc').value.trim());
+    L.push('');
+    L.push('※ 위 금액은 소프트웨어 개발 용역비이며 투자일임·자문·수익 보장이 아닙니다. 계좌번호·비밀번호·API 키는 포함하지 않았습니다.');
+    return L.join('\n');
+  }
+
+  function addonLabels(t) {
+    var out = [];
+    if (num('q_strategy_n') > 0) out.push(F.opt.addons.strategy);
+    if (num('q_rest_n') > 0) out.push(F.opt.addons.rest);
+    if (num('q_ocx_n') > 0) out.push(F.opt.addons.ocx);
+    if (num('q_new_n') > 0) out.push(F.opt.addons.newb);
+    if (chk('q_onsite')) out.push(F.opt.addons.onsite);
+    if (chk('q_rush')) out.push(F.opt.addons.rush);
+    if (chk('q_maint')) out.push(F.opt.addons.maint);
+    if (!out.length) out.push(F.opt.addons.none);
+    return out;
+  }
+
+  function buildUrl() {
+    var t = totals(), p = payOpt();
+    var etcLines = [];
+    var menuSel = [];
+    MENU.forEach(function (m) {
+      if (!chk('q_' + m.id)) return;
+      var q = m.count ? Math.max(1, Math.min(20, num('q_multiacct_n') || 1)) : 1;
+      menuSel.push(m.label + (q > 1 ? ' × ' + q + '계좌' : '') + ' +' + A.fmt(m.supply * q) + '원 (공급가, VAT 포함 ' + A.fmt(Math.round(m.supply * q * 1.1)) + '원)');
+    });
+    if (menuSel.length) etcLines.push('추가기능 선택(VAT 포함): ' + menuSel.join(' ; '));
+    if (chk('q_onsite')) etcLines.push('현장 세팅 +300,000원 (VAT 별도)');
+    if (chk('q_rush')) etcLines.push('긴급 납기 총액 × 1.3 (VAT 별도)');
+    if (chk('q_maint')) etcLines.push('월간 정기 유지보수 (T2 월 50~80만 원 · VAT 별도)');
+    etcLines.push('합계: 공급가 ' + A.fmt(t.supply) + '원 + 부가세 ' + A.fmt(t.vat) + '원 = ' + A.fmt(t.total) + '원 (VAT 포함)');
+    if ($('q_etc').value.trim()) etcLines.push('기타: ' + $('q_etc').value.trim());
+    var pairs = [
+      [F.e.name, $('q_name').value.trim()],
+      [F.e.contact, $('q_contact').value.trim()],
+      [F.e.pay, p.label],
+      [F.e.addons, addonLabels(t)],
+      [F.e.approve, chk('q_agree') ? F.opt.approve[0] : ''],
+      [F.e.etc, etcLines.join('\n')]
+    ];
+    return A.prefill(F.view, pairs);
+  }
+
+  function validate() {
+    var errs = [];
+    if (!$('q_name').value.trim()) errs.push('의뢰인 성명(법인명)을 입력해 주세요.');
+    if (!$('q_contact').value.trim()) errs.push('연락처를 입력해 주세요.');
+    return errs;
+  }
+
+  $('quoteForm').addEventListener('change', render);
+  $('quoteForm').addEventListener('input', render);
+  $('btnCopyQuote').addEventListener('click', function () {
+    var ta = $('quoteSummary'); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var done = function () { toast('견적 요약을 복사했습니다.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) {} });
+    } else { try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+  $('btnOpenQuote').addEventListener('click', function () {
+    var errs = validate(), errEl = $('quoteErr');
+    if (errs.length) { errEl.textContent = '※ ' + errs.join(' / '); errEl.classList.add('on'); errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    errEl.classList.remove('on');
+    window.open(buildUrl(), '_blank', 'noopener');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온라인 전략기술서 — 5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장 | 아포피스 트레이딩 랩</title>
+<meta name="description" content="아포피스 트레이딩 랩(ATL) 온라인 전략기술서. 5대 자산군(국내주식·해외주식·국내파생·해외파생·코인거래소) 10전략(A1~A10), 5개 증권사 × 4대 시장 지원 매트릭스, TIER 02 기본 포함(2전략 + 1증권사 · VAT 포함 1,100만 원)과 추가 옵션 단가표(VAT 포함), API 유상 추가기능 메뉴판을 표로 확인하고 온라인으로 작성·제출합니다.">
+<meta name="keywords" content="온라인 전략기술서, 아포피스 트레이딩 랩, ATL, 전용 API 자동매매, A1 A10 전략, 5대 자산군, 증권사 API 매트릭스, TIER 02, 전략기술서 작성">
+<meta property="og:title" content="온라인 전략기술서 — 아포피스 트레이딩 랩 (ATL)">
+<meta property="og:description" content="5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장 매트릭스 · 기본 포함 2전략 + 1증권사 · 추가 옵션 단가표(VAT 포함). 표로 확인하고 온라인으로 작성합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://withhyun79-prog.github.io/contract/spec.html">
+<meta property="og:site_name" content="아포피스 트레이딩 랩">
+<meta property="og:image" content="https://withhyun79-prog.github.io/og-image.png?v=20261218">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://withhyun79-prog.github.io/contract/spec.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1120'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='21' font-weight='700' letter-spacing='0.5' fill='%23f2d27a' text-anchor='middle'%3EATL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="contract.css">
+</head>
+<body>
+
+<header class="c-top">
+  <div class="wrap c-nav">
+    <a class="brand" href="../">
+      <span class="mark">ATL</span>
+      <span>아포피스 트레이딩 랩<small>AUTOMATION · API BRIDGE</small></span>
+    </a>
+    <nav class="c-links" aria-label="계약 서류">
+      <a href="../">홈페이지</a>
+      <a class="on" href="spec.html" aria-current="page">전략기술서</a>
+      <a href="quote.html">표준 견적서</a>
+      <a href="agreement.html">용역계약서 (NDA)</a>
+    </nav>
+    <a class="c-home" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
+  </div>
+</header>
+
+<main>
+<!-- ══════════ HERO ══════════ -->
+<section class="doc-hero">
+  <div class="wrap">
+    <span class="eyebrow">ONLINE STRATEGY SPECIFICATION · TIER 02</span>
+    <h1>온라인 전략기술서<span class="line2">표로 먼저 확인하고, 그대로 접수합니다.</span></h1>
+    <p class="lead">
+      자동매매 개발 견적과 용역계약서 작성을 위한 사전 요구사항입니다. <strong>5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장 지원 매트릭스 · 기본 포함 범위와 추가 옵션 단가</strong>를
+      한 화면에서 확인하고, 아래 작성란을 채워 <strong>요약 복사 또는 온라인 전략기술서 폼(내용 미리 채움)</strong>으로 제출하세요.
+    </p>
+    <div class="pills">
+      <span class="pill">TIER 02 · 기본 2전략 + 1증권사</span>
+      <span class="pill">VAT 포함 1,100만 원~ (공급가 1,000만 원)</span>
+      <span class="pill gray">5대 자산군 · 10전략 A1~A10</span>
+      <span class="pill gray">5개 증권사 × 4대 시장</span>
+    </div>
+    <div class="flowline" aria-label="비대면 계약 순서">
+      <span class="flowstep cur"><b>01</b>전략기술서</span>
+      <span class="flowarrow">→</span>
+      <a class="flowstep" href="quote.html"><b>02</b>표준 견적서</a>
+      <span class="flowarrow">→</span>
+      <a class="flowstep" href="agreement.html"><b>03</b>용역계약서 (NDA 포함)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 01 · 5대 자산군 10전략 ══════════ -->
+<section class="doc-sec" id="strategies">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">01 · ASSETS &amp; STRATEGIES</span>
+      <h2>5대 자산군 · 10전략 (A1~A10) — 고객 많은 순</h2>
+      <p>실전에서 검증해 둔 <b>대표 레퍼런스 모델</b>입니다. 아래 전략은 출발점이며, 고객 고유의 매매 로직·지표·다계좌 구조도 1:1 맞춤 설계·구현합니다.
+        자산군 순서는 <b>국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소</b>입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <div class="tblh"><b>표 1</b><span>5대 자산군 · 10전략 — 대상 시장 · 주기 · 지원 증권사</span></div>
+      <table class="tbl">
+        <thead>
+          <tr><th class="c">코드</th><th>전략명 · 대상 · 주기</th><th>지원 증권사 · 거래소</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">① 국내주식 <small>고객 비중 1순위 · A1–A2 · 한투 · 키움 · 교보 · DB · 유안타</small></td></tr>
+          <tr><td class="code">A1</td><td><b>국내주식 일목 + 거래량 변동성 돌파</b><small>코스피·코스닥 · 일봉 지표 + 장중 신호 · 최대 5종목 · 하락 레짐 현금 대기</small></td><td>한투 · 키움 · 교보 · DB · 유안타</td></tr>
+          <tr><td class="code">A2</td><td><b>국내주식 20/55일 신고가 스윙 추세추종</b><small>코스피·코스닥 · 일봉 · 수일~수주 보유 · ATR 역가중 분산</small></td><td>한투 · 키움 · 교보 · DB · 유안타</td></tr>
+
+          <tr class="grp"><td colspan="3">② 해외주식 <small>A3–A4 · 한투 · 키움 · DB</small></td></tr>
+          <tr><td class="code">A3</td><td><b>해외주식 미국 섹터·지수 추세 추종</b><small>미국 섹터·지수 ETF/주식(SPY·QQQ·XLK·XLF·XLE) · 정규장 · 최대 5종목</small></td><td>한투 · 키움 · DB</td></tr>
+          <tr><td class="code">A4</td><td><b>글로벌 ETF 듀얼 모멘텀 로테이션</b><small>QQQ·SPY·SMH·GLD 등 주도 ETF · 6·12개월 복합 모멘텀 · 월 1회 리밸런스</small></td><td>한투 · 키움 · DB</td></tr>
+
+          <tr class="grp"><td colspan="3">③ 국내파생 <small>A5–A6 · 한투 · 키움 · 교보 · DB · 유안타</small></td></tr>
+          <tr><td class="code">A5</td><td><b>지수선물 당일 돌파 ORB + 노이즈 필터</b><small>코스피200 지수선물 · 08:45~09:00 레인지 · 당일 청산 · 롱/숏 양방향</small></td><td>한투 · 키움 · 교보 · DB · 유안타</td></tr>
+          <tr><td class="code">A6</td><td><b>코스피200 옵션 조건부 양매수</b><small>KOSPI200 옵션(위클리 포함) · 5중 진입 게이트 · 기계적 청산</small></td><td>한투 · 키움 · 교보 · DB · 유안타</td></tr>
+
+          <tr class="grp"><td colspan="3">④ 해외파생 <small>A7–A8 · 한투 · 키움 · DB · 유안타</small></td></tr>
+          <tr><td class="code">A7</td><td><b>CME 지수선물 세션 추세추종</b><small>MNQ(나스닥100 마이크로) · MES(S&amp;P500 마이크로) · 본장 + 야간 세션</small></td><td>한투 · 키움 · DB · 유안타</td></tr>
+          <tr><td class="code">A8</td><td><b>원자재·통화 레인지 돌파</b><small>MGC(금) · MCL(원유) · 6E(유로/달러) · 유럽~미국 개장 60분 레인지</small></td><td>한투 · 키움 · DB · 유안타</td></tr>
+
+          <tr class="grp"><td colspan="3">⑤ 코인거래소 <small>A9–A10 · Binance · Bybit USDT-M (국내 거래소는 현물)</small></td></tr>
+          <tr><td class="code">A9</td><td><b>코인 선물 일목·돈치안 돌파</b><small>Binance · Bybit USDT-M 무기한 · 4시간~일봉 · 1일 레짐 게이트</small></td><td>Binance · Bybit</td></tr>
+          <tr><td class="code">A10</td><td><b>코인 펀딩비 캐리 델타 뉴트럴</b><small>Binance · Bybit USDT-M · 현물 매수 + 선물 1배 숏 · 방향 노출 제거</small></td><td>Binance · Bybit</td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot">※ 위 10종은 대표 레퍼런스 모델이며, 각 증권사·거래소가 공식 API/DMA로 제공하는 서비스 범위·정책 안에서 구현합니다. 전략별 고유 파라미터는 상담·전략기술서에서 확정합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 · 매트릭스 ══════════ -->
+<section class="doc-sec" id="matrix">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">02 · BROKER × MARKET MATRIX</span>
+      <h2>5개 증권사 × 4대 시장 지원 매트릭스 (O/X)</h2>
+      <p>증권사·계좌·상품별 지원 범위가 다릅니다. 아래 표는 <b>홈페이지 라이브 가격표·지원표와 동일한 최신 확정 내용</b>이며, 최종 구성은 사용 중인 계좌 기준으로 상담에서 확인합니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <div class="tblh"><b>표 2</b><span>5개 증권사 × 4대 시장 지원 매트릭스 (O/X)</span></div>
+      <table class="tbl">
+        <thead>
+          <tr><th>증권사</th><th class="c">국내주식</th><th class="c">해외주식</th><th class="c">국내파생</th><th class="c">해외파생</th><th>연결 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>한국투자증권<small>4대 시장 REST</small></th><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td>REST / WebSocket</td></tr>
+          <tr><th>키움증권<small>주식 REST · 파생 OCX</small></th><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td>REST / WebSocket · OCX<small>주식 REST · 파생 OpenAPI+/W(OCX)</small></td></tr>
+          <tr><th>DB증권<small>4대 시장 REST</small></th><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td>REST / WebSocket</td></tr>
+          <tr><th>유안타증권<small>4대 시장 · 해외주식 미국·대만</small></th><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span><small>미국·대만</small></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span></td><td>Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
+          <tr><th>교보증권<small>국내주식·파생 + 해외파생 별도</small></th><td class="c"><span class="o">O</span></td><td class="c"><span class="x">X</span></td><td class="c"><span class="o">O</span></td><td class="c"><span class="o">O</span><small>국제선물부 별도 신청</small></td><td>OpenAPI · Windows C/C++ 모듈<small>해외파생은 국제선물부 별도 신청</small></td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot"><b>한국투자증권·DB증권</b>은 국내주식·해외주식·국내파생·해외파생 4대 시장을 REST·WebSocket으로, <b>키움증권</b>은 주식(국내·해외) REST와 파생(국내·해외) OCX(OpenAPI+/W)로 지원합니다. <b>교보증권</b>은 국내주식·국내파생(OpenAPI)과 해외파생(국제선물부 별도 신청)을 지원하고 해외주식은 미지원이며, <b>유안타증권</b>은 국내주식·해외주식(미국·대만)·국내파생·해외파생 4대 시장을 지원합니다.</p>
+    </div>
+
+    <div class="tblwrap" style="margin-top:14px">
+      <div class="tblh"><b>표 3</b><span>암호화폐(코인거래소) API 지원 상품</span></div>
+      <table class="tbl">
+        <thead><tr><th>거래소</th><th>현물</th><th>선물</th></tr></thead>
+        <tbody>
+          <tr><th>국내<small>코인원 · 업비트 · 빗썸</small></th><td><span class="o">O</span> 가능</td><td><span class="x">X</span> 미지원</td></tr>
+          <tr><th>해외<small>바이낸스 · OKX · 바이비트</small></th><td><span class="o">O</span> 가능</td><td><span class="o">O</span> 가능<small>선물 포함</small></td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot">트레이딩뷰 시그널(웹훅) 연동 가능 · 증권사 OpenAPI와 별도 트랙입니다. 거래소 API 키는 본인 계정에서 주문 권한만 발급(출금 권한 제외)합니다.</p>
+    </div>
+    <p class="tbl-note">※ 당사는 각 증권사·거래소와 제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사입니다. 표기된 회사명은 고객 본인 계좌의 공식 OpenAPI 호환 범위를 안내하기 위한 것입니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 03 · 기본 포함 vs 추가 옵션 ══════════ -->
+<section class="doc-sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">03 · BASE &amp; ADD-ONS</span>
+      <h2>기본 포함(2전략 + 1증권사) vs 추가 옵션 단가표 (VAT 포함 기준)</h2>
+      <p>대표 주력은 <b>TIER 02 전용 API 풀스택</b>입니다. 기본 포함은 <b>2전략 + 1증권사</b>이며 공급가 1,000만 원 · <b>VAT 포함 1,100만 원~</b>입니다.
+        추가 단가와 API 유상 추가기능은 아래 표기 기준을 따릅니다.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="card hl">
+        <span class="k">TIER 02 · 기본 포함</span>
+        <h3>전용 API 풀스택 기본</h3>
+        <span class="big">VAT 포함 11,000,000원~</span>
+        <span class="sub">공급가 10,000,000원 + 부가세 1,000,000원</span>
+        <ul>
+          <li><b>기본 2전략 + 1증권사</b> 포함</li>
+          <li>기본 포함 7개 모듈 (코어 엔진·리스크 / 기본 전략 2종 / 증권사 1곳 / 4탭 UI / 워크포워드·몬테카를로 / 킬스위치·분할청산 / 알림·실전 전환·1개월 케어)</li>
+          <li>표준 납기 4~6주 · 모의투자 검수 후 실전 전환</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">TIER 01 · 선택 연동</span>
+        <h3>트레이딩뷰 웹훅 / 경량 API</h3>
+        <span class="big">39만~250만 원</span>
+        <span class="sub">1회 구축 · 범위별 · VAT 별도</span>
+        <ul>
+          <li>Standard 39만 · Deluxe 89만 · Premium 250만 원</li>
+          <li>경량 구축 시 4탭 UI·검증·알림은 선택 유상</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">TIER 03 · 초고속 DMA</span>
+        <h3>저지연 DMA 인프라</h3>
+        <span class="big">VAT 포함 22,000,000원~</span>
+        <span class="sub">공급가 20,000,000원 · 프로젝트별 협의</span>
+        <ul>
+          <li>전용 서버·저지연 회선·PTP 시간 동기·저지연 주문 엔진(C/C++)</li>
+          <li>증권사 전산 협의·테스트장 검증 포함</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-h">
+      <h3>기본 포함 7개 모듈 — 공급가 1,000만 원 / VAT 포함 1,100만 원</h3>
+      <span class="r">2전략 + 1증권사</span>
+    </div>
+    <div class="tblwrap">
+      <div class="tblh"><b>표 4</b><span>TIER 02 기본 포함 7개 모듈 합산</span></div>
+      <table class="tbl">
+        <thead><tr><th>모듈</th><th class="num">공급가</th><th class="num">VAT 포함</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 코어 엔진·리스크</b><small>주문 집행 · 포지션 동기화 · 중복 주문 차단 · 일일손실/낙폭 4단계 한도</small></td><td class="num">3,800,000</td><td class="num">4,180,000</td></tr>
+          <tr><td><b>② 기본 전략 2종</b><small>A1 국내주식 일목+거래량 돌파 · A2 국내주식 20/55일 신고가</small></td><td class="num">2,200,000</td><td class="num">2,420,000</td></tr>
+          <tr><td><b>③ 증권사 1곳 연동</b><small>기본 예시 한국투자증권 · 고객 사용 증권사로 교체</small></td><td class="num">900,000</td><td class="num">990,000</td></tr>
+          <tr><td><b>④ 4탭 통합 UI</b><small>실행 · 전략/옵션 · 주문/체결 · 성과 시뮬레이터</small></td><td class="num">1,000,000</td><td class="num">1,100,000</td></tr>
+          <tr><td><b>⑤ 워크포워드·몬테카를로 검증</b><small>구간별 IS/OOS 검증 · 부트스트랩 MDD 분포 · 파산 확률 리포트</small></td><td class="num">700,000</td><td class="num">770,000</td></tr>
+          <tr><td><b>⑥ 킬스위치·스마트 분할 청산</b><small>2단 비상 킬스위치 · 지정가 분할 청산 · 주문 원장</small></td><td class="num">600,000</td><td class="num">660,000</td></tr>
+          <tr><td><b>⑦ 알림·실전 전환·1개월 케어</b><small>텔레그램 체결·장애 알림 · 모의→실전 전환 1회 · 무상 하자보수 1개월</small></td><td class="num">800,000</td><td class="num">880,000</td></tr>
+          <tr class="total"><td>합계</td><td class="num">10,000,000</td><td class="num">11,000,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">
+      <h3>추가 단가 — 전략·증권사 (VAT 포함)</h3>
+      <span class="r">3번째 전략부터 · 2번째 증권사부터</span>
+    </div>
+    <div class="tblwrap">
+      <div class="tblh"><b>표 5</b><span>추가 전략 · 추가 증권사 단가</span></div>
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>기준</th><th class="num">단가 (VAT 포함)</th><th class="num">공급가</th></tr></thead>
+        <tbody>
+          <tr><td><b>추가 전략</b><small>전용 API 기본 2전략 초과 1종</small></td><td>1종당 · 모의·백테스트 검증 포함 · 복합 전략은 별도 협의</td><td class="num">+1,100,000원~</td><td class="num">1,000,000원~</td></tr>
+          <tr><td><b>추가 증권사 — REST 어댑터</b><small>한투 · 키움주식 · DB · 코인</small></td><td>1곳당 · 어댑터 재사용 + 실계좌 키·TR 검증</td><td class="num">+1,100,000원</td><td class="num">1,000,000원</td></tr>
+          <tr><td><b>추가 증권사 — OCX/COM 사이드카</b><small>유안타 · 교보 · 키움선물</small></td><td>1곳당 · 32비트 환경·로그인·모의서버 실측</td><td class="num">+1,650,000원</td><td class="num">1,500,000원</td></tr>
+          <tr><td><b>추가 증권사 — 신규 어댑터</b><small>완전히 새로운 증권사·거래소</small></td><td>1곳당 · API 문서 분석 · 인증 · 주문/체결/잔고 전수 테스트</td><td class="num">+2,200,000원~</td><td class="num">2,000,000원~</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">
+      <h3>API 유상 추가기능 메뉴판 (VAT 포함)</h3>
+      <span class="r">2026-12-18 확정 · TIER 02 기준</span>
+    </div>
+    <div class="tblwrap">
+      <div class="tblh"><b>표 6</b><span>API 유상 추가기능 6종 — 단가 확정</span></div>
+      <table class="tbl">
+        <thead><tr><th class="c">#</th><th>기능</th><th class="num">단가 (VAT 포함)</th><th class="num">공급가</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td><b>고급 분할주문</b><small>TWAP / VWAP / 아이스버그</small></td><td class="num">+1,100,000원</td><td class="num">1,000,000원</td></tr>
+          <tr><td class="c">2</td><td><b>그릭스 자동헤지 · 포트폴리오 리밸런싱</b><small>상태머신 · 예외처리 · 시뮬레이션 검증</small></td><td class="num">+1,650,000원~</td><td class="num">1,500,000원~</td></tr>
+          <tr><td class="c">3</td><td><b>틱 단위 시세 DB 저장 &amp; 리플레이 검증</b><small>틱 시세 저장 · 구간 리플레이 · 검증 리포트</small></td><td class="num">+1,100,000원</td><td class="num">1,000,000원</td></tr>
+          <tr><td class="c">4</td><td><b>법인 감사 로그 &amp; 다계좌 분리 라우팅</b><small>주문·변경·접근 이력 감사 로그 / 계좌별 잔고·킬스위치 분리</small></td><td class="num">다계좌 라우팅 계좌당 +330,000원<br>감사 로그 +550,000원</td><td class="num">300,000원 / 500,000원</td></tr>
+          <tr><td class="c">5</td><td><b>24시간 해외·야간 세션 + VPS 자동복구 세팅</b><small>재부팅 자동복구 · 로그 로테이션 · 장애 알림 (서버 실비 별도)</small></td><td class="num">+440,000원</td><td class="num">400,000원</td></tr>
+          <tr><td class="c">6</td><td><b>일간·월간 PDF 결산 리포트 자동 발송</b><small>일간·월간 성과·손익 결산 PDF 자동 발송</small></td><td class="num">+330,000원</td><td class="num">300,000원</td></tr>
+        </tbody>
+      </table>
+      <p class="tblfoot">표기 규칙 — 위 API 유상 추가기능과 추가 전략·증권사 단가는 <b>VAT 포함</b>입니다. 아래 기타 옵션(현장 세팅·긴급 납기·월 유지보수)과 구독형 B-1·B-2는 <b>VAT 별도</b>입니다.</p>
+    </div>
+
+    <div class="sub-h">
+      <h3>기타 옵션 (VAT 별도)</h3>
+    </div>
+    <div class="tblwrap">
+      <div class="tblh"><b>표 7</b><span>인프라 · 현장 · 유지보수 옵션</span></div>
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>내용</th><th class="num">단가 (VAT 별도)</th></tr></thead>
+        <tbody>
+          <tr><td><b>오프라인 방문·현장 세팅</b></td><td>수도권 1회 · 지방 출장 실비 별도</td><td class="num">+300,000원</td></tr>
+          <tr><td><b>긴급 납기</b></td><td>표준 납기 50% 이하 단축</td><td class="num">총액 × 1.3</td></tr>
+          <tr><td><b>월간 정기 유지보수</b></td><td>API 패치 대응 · 장애 점검 · 파라미터 미세조정 (신규 개발 별도)</td><td class="num">T1 월 15~30만<br>T2 월 50~80만<br>T3 월 100~150만</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>표기 기준</b> — TIER 02·03 금액은 고객이 실제 지불하는 <b>VAT 포함 금액</b>입니다(TIER 02 공급가 1,000만 원 + 부가세 100만 원 = 1,100만 원~). TIER 01·기타 옵션·구독형은 VAT 별도입니다. 위 금액은 매매 프로그램·인프라 <b>개발 용역비</b>이며 투자일임·투자자문·대리매매가 아닙니다. 수익률·성과를 보장하지 않습니다.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 · 온라인 전략기술서 작성 ══════════ -->
+<section class="doc-sec" id="write">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">04 · WRITE ONLINE</span>
+      <h2>온라인 전략기술서 작성</h2>
+      <p>아래 항목을 채우면 <b>요약이 자동으로 만들어집니다.</b> 요약을 복사해 전략기술서 폼·이메일·메신저로 보내거나, <b>전략기술서 구글폼(내용 미리 채워진 상태)</b>을 열어 제출하세요.</p>
+    </div>
+
+    <form class="formcard" id="specForm" autocomplete="off" novalidate>
+      <div class="fsec">
+        <h3><span class="n">1</span> 의뢰인 정보</h3>
+        <div class="fgrid">
+          <div class="field">
+            <label for="f_name">의뢰인 성명 또는 법인명 <span class="req">*</span></label>
+            <input type="text" id="f_name" placeholder="예: 홍길동 / (주)예시">
+          </div>
+          <div class="field">
+            <label for="f_contact">연락처 (휴대폰 · 이메일 · 카톡ID) <span class="req">*</span></label>
+            <input type="text" id="f_contact" placeholder="예: 010-0000-0000 / name@example.com">
+          </div>
+          <div class="field span2">
+            <label for="f_invoice">세금계산서 발행용 정보 <span class="opt">(선택)</span></label>
+            <input type="text" id="f_invoice" placeholder="법인명·이메일 또는 현금영수증 여부">
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">2</span> 희망 개발 단계 <span class="req">*</span></h3>
+        <div class="fsec-hint">대표 주력은 2단계 전용 API 자동매매입니다. 한 가지만 선택합니다.</div>
+        <div class="radios" id="stageGroup" role="radiogroup" aria-label="희망 개발 단계">
+          <label class="radio"><input type="radio" name="stage" value="1"> 1단계 · 트레이딩뷰 웹훅 연동 (39만~250만 원 · VAT 별도)</label>
+          <label class="radio"><input type="radio" name="stage" value="2" checked> 2단계 · 전용 API 자동매매 (VAT 포함 1,100만 원~)</label>
+          <label class="radio"><input type="radio" name="stage" value="3"> 3단계 · 초고속 DMA 직결 (VAT 포함 2,200만 원~)</label>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">3</span> 사용 증권사 또는 거래소 (복수 선택) <span class="req">*</span></h3>
+        <div class="fsec-hint">기본 포함은 <b>1증권사</b>입니다. 2곳 이상이면 추가 증권사 단가가 자동 산정됩니다 (REST +110만 / OCX +165만 / 신규 +220만 원~ · VAT 포함).</div>
+        <div class="checks" id="brokerChecks">
+          <label class="chk"><input type="checkbox" name="broker" value="한국투자증권"><span><b>한국투자증권</b><small>4대 시장 · REST / WebSocket</small></span></label>
+          <label class="chk"><input type="checkbox" name="broker" value="키움증권"><span><b>키움증권</b><small>4대 시장 · 주식 REST · 파생 OCX</small></span></label>
+          <label class="chk"><input type="checkbox" name="broker" value="DB증권"><span><b>DB증권</b><small>4대 시장 · REST / WebSocket</small></span></label>
+          <label class="chk"><input type="checkbox" name="broker" value="유안타증권"><span><b>유안타증권</b><small>4대 시장 · 해외주식 미국·대만 · COM/DLL</small></span></label>
+          <label class="chk"><input type="checkbox" name="broker" value="교보증권"><span><b>교보증권</b><small>국내주식 · 국내파생 · 해외파생(별도) / 해외주식 X</small></span></label>
+          <label class="chk"><input type="checkbox" name="broker" value="바이낸스 · 바이비트"><span><b>바이낸스 · 바이비트</b><small>코인거래소 · USDT-M 선물</small></span></label>
+          <label class="chk"><input type="checkbox" name="broker" value="기타 국내 증권사"><span><b>기타 국내 증권사</b><small>신규 어댑터 +220만 원~</small></span></label>
+        </div>
+        <div class="hint" id="brokerHint" style="margin-top:8px"></div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">4</span> 대상 상품군 (복수 선택) <span class="req">*</span></h3>
+        <div class="checks" id="productChecks">
+          <label class="chk"><input type="checkbox" name="product" value="국내주식"><span><b>국내주식</b><small>A1 · A2</small></span></label>
+          <label class="chk"><input type="checkbox" name="product" value="해외주식"><span><b>해외주식</b><small>A3 · A4</small></span></label>
+          <label class="chk"><input type="checkbox" name="product" value="국내파생"><span><b>국내파생</b><small>A5 · A6 · 지수선물·옵션</small></span></label>
+          <label class="chk"><input type="checkbox" name="product" value="해외파생"><span><b>해외파생</b><small>A7 · A8 · CME·원자재·통화</small></span></label>
+          <label class="chk"><input type="checkbox" name="product" value="암호화폐(코인거래소)"><span><b>암호화폐(코인거래소)</b><small>A9 · A10</small></span></label>
+          <label class="chk"><input type="checkbox" name="product" value="기타"><span><b>기타</b><small>직접 설계 · 상담에서 확정</small></span></label>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">5</span> 구축 전략 선택 (A1~A10)</h3>
+        <div class="fsec-hint">레퍼런스 전략을 고르면 아래 <b>⑥ 전략 상세</b> 입력란이 전략별로 열립니다. 기본 포함은 <b>2전략</b>(TIER 02)이고, 3전략부터 1종당 <b>+110만 원~(VAT 포함)</b>이 가산됩니다.</div>
+        <div class="checks strat-grid" id="stratChecks"></div>
+        <div class="hint" id="stratCount" style="margin-top:8px"></div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">6</span> 전략 상세 — ①~⑦ 항목</h3>
+        <div class="fsec-hint">전략 하나를 아래 7개 항목으로 나누어 적습니다. 빈 칸이 있으면 개발 착수 전에 확인 질문으로 돌아옵니다. * 표시는 필수입니다.</div>
+        <div id="detailWrap" class="detail-wrap"><div class="empty-note">⑤번에서 전략을 선택하면 이곳에 전략별 ①~⑦ 상세 입력란이 열립니다.</div></div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">7</span> 추가 기능 · 인프라 · 유지보수 선택</h3>
+        <div class="fsec-hint">TIER 02(2단계)는 4탭 UI·킬스위치·검증·텔레그램이 기본 포함(0원)입니다. 1단계 경량 구축에서는 선택 유상입니다.</div>
+
+        <div class="sub-h" style="margin-top:4px"><h3 style="font-size:13.4px">TIER 02 기본 포함 / 경량 구축 시 유상</h3></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" name="addon" id="ad_ui" data-form="4탭 통합 웹 UI 커스터마이징 (TIER 02 기본 포함 / 경량 시 +70만 원)" data-light="700000"><span><b>4탭 통합 웹 UI 커스터마이징</b><small>TIER 02 기본 포함 / 경량 시 +700,000원</small></span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_kill" data-form="2단 비상 킬스위치 · 스마트 분할 청산 (TIER 02 기본 포함 / 경량 시 +40만 원)" data-light="400000"><span><b>2단 비상 킬스위치 · 스마트 분할 청산</b><small>TIER 02 기본 포함 / 경량 시 +400,000원</small></span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_wf" data-form="워크포워드 · 몬테카를로 통계 검증 (TIER 02 기본 포함 / 경량 시 +50만 원)" data-light="500000"><span><b>워크포워드 · 몬테카를로 통계 검증</b><small>TIER 02 기본 포함 / 경량 시 +500,000원</small></span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_tg" data-form="텔레그램 실시간 체결·장애 경보 봇 (TIER 02 기본 포함 / 경량 시 +10만 원)" data-light="100000"><span><b>텔레그램 실시간 체결·장애 경보 봇</b><small>TIER 02 기본 포함 / 경량 시 +100,000원</small></span></label>
+        </div>
+
+        <div class="sub-h"><h3 style="font-size:13.4px">API 유상 추가기능 메뉴판 <span class="gold">(VAT 포함 · 확정)</span></h3></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" name="addon" id="ad_twap" data-menu="twap"><span><b>고급 분할주문</b><small>TWAP / VWAP / 아이스버그</small></span><span class="price">+110만</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_greeks" data-menu="greeks"><span><b>그릭스 자동헤지 · 포트폴리오 리밸런싱</b><small>상태머신 · 예외처리 · 시뮬레이션 검증</small></span><span class="price">+165만~</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_tickdb" data-menu="tickdb"><span><b>틱 단위 시세 DB 저장 &amp; 리플레이 검증</b><small>틱 시세 저장 · 구간 리플레이</small></span><span class="price">+110만</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_audit" data-menu="audit"><span><b>법인 감사 로그</b><small>주문·변경·접근 이력 감사 로그</small></span><span class="price">+55만</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_multiacct" data-menu="multiacct"><span><b>다계좌 분리 라우팅</b><small>계좌별 잔고·킬스위치 분리 · 계좌 수 <input type="number" id="ad_multiacct_n" min="1" max="20" value="1" aria-label="다계좌 수" style="width:54px;padding:2px 6px;font-size:12px;border-radius:7px;border:1px solid var(--line-soft);background:rgba(4,8,14,.7);color:var(--ink)"> 계좌</small></span><span class="price">계좌당 +33만</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_nightvps" data-menu="nightvps"><span><b>24시간 해외·야간 세션 + VPS 자동복구 세팅</b><small>재부팅 자동복구 · 로그 로테이션 · 장애 알림 (서버 실비 별도)</small></span><span class="price">+44만</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_pdf" data-menu="pdfreport"><span><b>일간·월간 PDF 결산 리포트 자동 발송</b><small>일간·월간 성과·손익 결산 PDF</small></span><span class="price">+33만</span></label>
+        </div>
+
+        <div class="sub-h"><h3 style="font-size:13.4px">기타 옵션 <span style="color:var(--ink-mute);font-weight:600;font-size:11.5px">(VAT 별도)</span></h3></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" name="addon" id="ad_onsite" data-form="오프라인 방문·현장 세팅 (수도권 1회 +30만 원 · 지방 실비 별도)"><span><b>오프라인 방문·현장 세팅</b><small>수도권 1회 · 지방 실비 별도</small></span><span class="price">+30만</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_rush" data-form="긴급 납기 단축 (표준 납기 50% 단축 시 총액 ×1.3)"><span><b>긴급 납기 단축</b><small>표준 납기 50% 단축 시</small></span><span class="price">총액 ×1.3</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_maint" data-form="월간 정기 유지보수·API 스펙 변경 대응 (T1 월 15~30만 / T2 월 50~80만 / T3 월 100~150만)"><span><b>월간 정기 유지보수</b><small>T1 월 15~30만 / T2 50~80만 / T3 100~150만</small></span><span class="price">월</span></label>
+          <label class="chk"><input type="checkbox" name="addon" id="ad_none" data-form="기본 구성만 필요 (추가 옵션 없음)"><span><b>기본 구성만 필요</b><small>추가 옵션 없음</small></span></label>
+        </div>
+        <p class="hint" id="estLine" style="margin-top:10px"></p>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">8</span> 희망 납기 · 결제 방식</h3>
+        <div class="fgrid">
+          <div class="field">
+            <label for="f_due">희망 납기일 (또는 희망 기간) <span class="req">*</span></label>
+            <input type="text" id="f_due" placeholder="예: 계약 후 3주 이내 / 2027-01-15까지">
+          </div>
+          <div class="field">
+            <label>선호 결제 방식 <span class="req">*</span></label>
+            <div class="radios" id="payGroup">
+              <label class="radio"><input type="radio" name="pay" value="a" checked> A안 · 일시 구축형 (착수 50% + 잔금 50%)</label>
+              <label class="radio"><input type="radio" name="pay" value="b1"> B-1안 · 6개월 구독형</label>
+              <label class="radio"><input type="radio" name="pay" value="b2"> B-2안 · 12개월 구독형</label>
+              <label class="radio"><input type="radio" name="pay" value="escrow"> 플랫폼 에스크로 (크몽·위시켓·프리모아)</label>
+              <label class="radio"><input type="radio" name="pay" value="decide"> 상담 후 결정</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3><span class="n">9</span> 사전 비밀유지계약(NDA) · 기타 요청사항</h3>
+        <div class="checks" style="margin-bottom:10px">
+          <label class="chk"><input type="checkbox" id="f_nda"><span><b>사전 비밀유지계약(NDA) 필요</b><small>전략기술서·상담 시작 시점부터 비밀유지 적용 요청</small></span></label>
+        </div>
+        <div class="field">
+          <label for="f_etc">기타 요청사항 <span class="opt">(선택)</span></label>
+          <textarea id="f_etc" placeholder="추가 요청, 질문, 참고 사항을 자유롭게 적어 주세요. (※ 계좌번호·비밀번호·API 키는 절대 적지 마세요.)"></textarea>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>안전 안내</b> — 계좌번호·비밀번호·공동인증서·API 시크릿 키는 이 양식과 구글폼 어디에도 입력하지 마세요. 앱키는 설치 후 고객님 PC 설정 화면에서 직접 입력하며, 개발자는 수령·보관하지 않습니다.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnOpenForm">전략기술서 구글폼 열기 (내용 미리 채움) →</button>
+        <button type="button" class="btn btn-ghost" id="btnCopy">요약 복사하기</button>
+        <a class="btn btn-ghost" href="quote.html">표준 견적서 보기 →</a>
+        <a class="btn btn-ghost" id="lnkConsult" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 신청 폼으로 문의</a>
+      </div>
+      <p class="err" id="specErr"></p>
+
+      <div class="summary">
+        <label for="summaryText" class="hint" style="display:block;margin-bottom:6px">전략기술서 요약 (자동 생성 · 복사해서 폼·이메일·메신저로 보낼 수 있습니다)</label>
+        <textarea id="summaryText" readonly></textarea>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="c-foot">
+  <div class="wrap">
+    <div class="fb">
+      <span>© 2026 아포피스 트레이딩 랩 (랩쳐아포피스) · <a href="../">홈페이지</a> · <a href="spec.html">전략기술서</a> · <a href="quote.html">표준 견적서</a> · <a href="agreement.html">용역계약서 (NDA)</a></span>
+      <span>본 페이지는 프로그램 개발·기술 컨설팅 안내이며, 투자일임·대리매매·수익률 보장을 제공하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.ATL, F = A.FORMS.spec;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+  function selectedValues(name) {
+    return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
+  }
+  function checked(id) { var el = $(id); return !!(el && el.checked); }
+
+  /* ---------- strategies ---------- */
+  var stratWrap = $('stratChecks');
+  A.STRATEGIES.forEach(function (s) {
+    var lab = document.createElement('label');
+    lab.className = 'chk';
+    lab.innerHTML = '<input type="checkbox" name="strategy" value="' + s.code + '"><span><b>' + s.code + ' · ' + s.name + '</b><small>' + s.assetName + ' · ' + s.sub + '</small></span>';
+    stratWrap.appendChild(lab);
+  });
+
+  var DETAIL_FIELDS = [
+    { key: 'd1', no: '①', label: '대상 종목 및 1회 주문 수량 · 투자금 한도', ph: '예: [코스피200 미니선물] 최근월물 1계약(최대 2매), 총 투입자금 20% 이내' },
+    { key: 'd2', no: '②', label: '봉주기 및 운용 시간대 · 장마감 청산 시각', ph: '예: 5분봉, 08:45~09:00 박스 측정, 14:50 신규 마감, 15:30 일괄청산' },
+    { key: 'd3', no: '③', label: '진입 조건 (지표·수치·신호 확정 기준)', ph: '예: 봉 완성 기준, 일목 전환선>기준선, 거래량 20봉 평균 2배, 박스 상단 돌파' },
+    { key: 'd4', no: '④', label: '익절 및 분할청산 규칙', ph: '예: +1pt 도달 시 50% 지정가 익절, +2pt 잔량 전량 청산' },
+    { key: 'd5', no: '⑤', label: '손절 · 트레일링 · 시간청산 규칙', ph: '예: 박스 반대단 이탈 손절, ATR 2.5배 트레일링, 15:30 미청산 청산' },
+    { key: 'd6', no: '⑥', label: '예외·리스크 필터 (하락장 대기 · 일일 손실한도 · 중복차단)', ph: '예: 하락 레짐 시 전량 청산·현금 대기, 일일 -2% 중단, 동일 방향 중복 진입 금지' }
+  ];
+
+  function renderDetails() {
+    var codes = selectedValues('strategy');
+    var wrap = $('detailWrap');
+    if (!codes.length) {
+      wrap.innerHTML = '<div class="empty-note">⑤번에서 전략을 선택하면 이곳에 전략별 ①~⑦ 상세 입력란이 열립니다.</div>';
+      return;
+    }
+    var prev = {};
+    wrap.querySelectorAll('[data-dkey]').forEach(function (el) { prev[el.getAttribute('data-dkey')] = el.value; });
+    wrap.innerHTML = '';
+    codes.forEach(function (code, idx) {
+      var s = A.STRATEGIES.filter(function (x) { return x.code === code; })[0];
+      var box = document.createElement('div');
+      box.className = 'strat-detail';
+      box.setAttribute('data-code', code);
+      var html = '<h4><span class="code">' + code + '</span>' + s.name + ' <small>· ' + s.assetName + '</small></h4><div class="fgrid">';
+      DETAIL_FIELDS.forEach(function (f) {
+        var k = code + ':' + f.key;
+        html += '<div class="field' + (f.key === 'd1' || f.key === 'd3' || f.key === 'd6' ? '' : '') + '"><label for="in_' + code + '_' + f.key + '">' + f.no + ' ' + f.label + ' <span class="req">*</span></label>' +
+          '<textarea id="in_' + code + '_' + f.key + '" data-dkey="' + k + '" data-field="' + f.key + '" placeholder="' + f.ph + '"></textarea></div>';
+      });
+      html += '<div class="field"><label for="in_' + code + '_d7">⑦ 기존 보유 자료 여부 (파인스크립트·엑셀·수식 문서 등) <span class="opt">(선택)</span></label>' +
+        '<input type="text" id="in_' + code + '_d7" data-dkey="' + code + ':d7" data-field="d7" placeholder="보유 중인 코드·문서 종류만 적어 주세요 (※ API 키·계좌 비밀번호 금지)"></div>';
+      html += '</div>';
+      box.innerHTML = html;
+      wrap.appendChild(box);
+      box.querySelectorAll('[data-dkey]').forEach(function (el) { if (prev[el.getAttribute('data-dkey')] != null) el.value = prev[el.getAttribute('data-dkey')]; });
+    });
+  }
+
+  function detailValue(fieldKey) {
+    var codes = selectedValues('strategy');
+    var parts = [];
+    codes.forEach(function (code) {
+      var el = document.querySelector('[data-dkey="' + code + ':' + fieldKey + '"]');
+      var v = el ? el.value.trim() : '';
+      if (v) parts.push('[' + code + '] ' + v);
+    });
+    return parts.join('\n');
+  }
+
+  /* ---------- brokers / products ---------- */
+  function syncBrokerHint() {
+    var vals = selectedValues('broker');
+    var hint = $('brokerHint');
+    if (!vals.length) { hint.textContent = ''; return; }
+    var notes = [];
+    vals.forEach(function (v) {
+      var b = A.BROKERS.filter(function (x) { return x.formValue === v; })[0];
+      if (!b) return;
+      var markets = [];
+      if (b.kr) markets.push('국내주식'); if (b.us) markets.push('해외주식' + (b.usNote ? '(' + b.usNote + ')' : ''));
+      if (b.kd) markets.push('국내파생'); if (b.od) markets.push('해외파생' + (b.odNote ? '(' + b.odNote + ')' : ''));
+      notes.push(b.name + ': ' + markets.join('·') + (b.us ? '' : ' · 해외주식 X'));
+    });
+    hint.textContent = notes.join(' / ');
+  }
+
+  function onStrategyChange(e) {
+    var t = e.target;
+    if (t && t.name === 'strategy' && t.checked) {
+      var s = A.STRATEGIES.filter(function (x) { return x.code === t.value; })[0];
+      if (s) {
+        var p = document.querySelector('input[name="product"][value="' + s.product + '"]');
+        if (p && !p.checked) p.checked = true;
+      }
+    }
+    renderDetails();
+    update();
+  }
+
+  /* ---------- add-ons & estimate ---------- */
+  function baseCount() { var st = document.querySelector('input[name="stage"]:checked'); return st && st.value === '2' ? 2 : 1; }
+  function stage() { var st = document.querySelector('input[name="stage"]:checked'); return st ? st.value : '2'; }
+
+  function extraStrategyCount() { return Math.max(0, selectedValues('strategy').length - baseCount()); }
+  function extraBrokerCounts() {
+    var vals = selectedValues('broker');
+    var extra = vals.slice(1); // 첫 1곳은 기본 포함
+    var c = { rest: 0, ocx: 0, newb: 0 };
+    extra.forEach(function (v) {
+      var b = A.BROKERS.filter(function (x) { return x.formValue === v; })[0];
+      if (!b) { c.newb++; return; }
+      c[b.addon] = (c[b.addon] || 0) + 1;
+    });
+    return c;
+  }
+
+  function menuSelected() {
+    var list = [];
+    ['twap', 'greeks', 'tickdb', 'audit', 'multiacct', 'nightvps', 'pdfreport'].forEach(function (id) {
+      var el = document.querySelector('[data-menu="' + id + '"]');
+      if (el && el.checked) list.push(id);
+    });
+    return list;
+  }
+  function menuAmount(id) {
+    var m = A.MENU_ADDONS.filter(function (x) { return x.id === id; })[0];
+    if (!m) return 0;
+    if (m.count) {
+      var n = parseInt(($('ad_multiacct_n') || {}).value, 10) || 1;
+      return m.price * Math.max(1, Math.min(20, n));
+    }
+    return m.price;
+  }
+
+  function estimate() {
+    var st = stage();
+    var lines = [];
+    var base = 0, baseLabel = '';
+    if (st === '2') { base = 11000000; baseLabel = 'TIER 02 전용 API 풀스택 기본 (VAT 포함)'; }
+    else if (st === '3') { base = 22000000; baseLabel = 'TIER 03 초고속 DMA 기본 (VAT 포함)'; }
+    else { base = 390000; baseLabel = 'TIER 01 트레이딩뷰 웹훅 시작가 (VAT 별도)'; }
+    var vatAdd = 0;
+    var es = extraStrategyCount();
+    if (es > 0) vatAdd += es * 1100000;
+    var bc = extraBrokerCounts();
+    vatAdd += bc.rest * 1100000 + bc.ocx * 1650000 + bc.newb * 2200000;
+    var menu = menuSelected();
+    menu.forEach(function (id) { vatAdd += menuAmount(id); });
+    if (st === '1') {
+      ['ad_ui', 'ad_kill', 'ad_wf', 'ad_tg'].forEach(function (id) { if (checked(id)) vatAdd += parseInt($(id).getAttribute('data-light'), 10) || 0; });
+    }
+    lines.push(baseLabel + ' ' + A.won(base));
+    var bits = [];
+    if (es > 0) bits.push('추가 전략 ' + es + '종 +' + A.won(es * 1100000) + '~');
+    if (bc.rest) bits.push('증권사 REST ' + bc.rest + '곳 +' + A.won(bc.rest * 1100000));
+    if (bc.ocx) bits.push('증권사 OCX ' + bc.ocx + '곳 +' + A.won(bc.ocx * 1650000));
+    if (bc.newb) bits.push('증권사 신규 ' + bc.newb + '곳 +' + A.won(bc.newb * 2200000) + '~');
+    menu.forEach(function (id) { bits.push((A.MENU_ADDONS.filter(function (x) { return x.id === id; })[0] || {}).name + ' +' + A.won(menuAmount(id))); });
+    if (st === '1') {
+      ['ad_ui', 'ad_kill', 'ad_wf', 'ad_tg'].forEach(function (id) { if (checked(id)) bits.push($(id).getAttribute('data-form').split(' (')[0] + ' +' + A.won(parseInt($(id).getAttribute('data-light'), 10))); });
+    }
+    var etc = [];
+    if (checked('ad_onsite')) etc.push('현장 세팅 +300,000원');
+    if (checked('ad_rush')) etc.push('긴급 납기 총액 ×1.3');
+    if (checked('ad_maint')) etc.push('월 정기 유지보수');
+    var total = base + vatAdd;
+    var out = lines[0] + (bits.length ? ' + ' + bits.join(' / ') : '');
+    out += ' = 예상 ' + A.won(total) + (st === '1' ? ' (VAT 별도)' : ' (VAT 포함)');
+    if (etc.length) out += ' · 별도(VAT 별도): ' + etc.join(', ');
+    if (!bits.length && !etc.length) out += ' · 추가 옵션 없음';
+    return { text: out, base: base, vatAdd: vatAdd, total: total, etc: etc, bits: bits };
+  }
+
+  function addonLabelsForForm() {
+    var out = [];
+    ['ad_ui', 'ad_kill', 'ad_wf', 'ad_tg', 'ad_onsite', 'ad_rush', 'ad_maint', 'ad_none'].forEach(function (id) {
+      if (checked(id)) out.push($(id).getAttribute('data-form'));
+    });
+    var es = extraStrategyCount();
+    if (es > 0) out.push('추가 전략 (1종당 +110만 원~ · VAT 포함)');
+    var bc = extraBrokerCounts();
+    if (bc.rest) out.push('추가 증권사 — REST (+110만 원 · VAT 포함)');
+    if (bc.ocx) out.push('추가 증권사 — OCX (+165만 원 · VAT 포함)');
+    if (bc.newb) out.push('추가 증권사 — 신규 (+220만 원~ · VAT 포함)');
+    return out;
+  }
+
+  function menuLinesText() {
+    var arr = [];
+    menuSelected().forEach(function (id) {
+      var m = A.MENU_ADDONS.filter(function (x) { return x.id === id; })[0];
+      if (m.count) {
+        var n = parseInt(($('ad_multiacct_n') || {}).value, 10) || 1;
+        arr.push(m.name + ' ' + n + '계좌 × ' + A.fmt(m.price) + '원 = ' + A.won(menuAmount(id)));
+      } else {
+        arr.push(m.name + (m.from ? ' (협의)' : '') + ' +' + A.won(m.price) + (m.note ? ' (' + m.note + ')' : ''));
+      }
+    });
+    return arr;
+  }
+
+  function countOption(n) {
+    var o = F.opt.count;
+    if (n <= 0) return '';
+    if (n === 1) return o[0];
+    if (n === 2) return o[1];
+    if (n === 3) return o[2];
+    if (n <= 5) return o[3];
+    if (n <= 9) return o[4];
+    return o[5];
+  }
+
+  function payOption() {
+    var el = document.querySelector('input[name="pay"]:checked');
+    var v = el ? el.value : 'a';
+    var o = F.opt.pay;
+    if (v === 'a') return o[0];
+    if (v === 'b1') return o[1];
+    if (v === 'b2') return o[2];
+    if (v === 'escrow') return o[3];
+    return o[4];
+  }
+  function payLabel() { return payOption(); }
+
+  /* ---------- summary ---------- */
+  function buildSummary() {
+    var codes = selectedValues('strategy');
+    var stratNames = codes.map(function (c) {
+      var s = A.STRATEGIES.filter(function (x) { return x.code === c; })[0];
+      return s ? c + ' ' + s.name : c;
+    });
+    var est = estimate();
+    var L = [];
+    L.push('[아포피스 트레이딩 랩 · 온라인 전략기술서]');
+    L.push('');
+    L.push('1. 의뢰인: ' + ($('f_name').value.trim() || '(미입력)'));
+    L.push('2. 연락처: ' + ($('f_contact').value.trim() || '(미입력)'));
+    if ($('f_invoice').value.trim()) L.push('3. 세금계산서 정보: ' + $('f_invoice').value.trim());
+    L.push('4. 희망 단계: ' + F.opt.stage[stage()]);
+    L.push('5. 사용 증권사·거래소: ' + (selectedValues('broker').join(', ') || '(미선택)'));
+    L.push('6. 대상 상품군: ' + (selectedValues('product').join(', ') || '(미선택)'));
+    L.push('7. 구축 전략 (' + codes.length + '개): ' + (stratNames.join(' / ') || '(미선택)') +
+      (stage() === '2' ? ' — TIER 02 기본 2전략 포함' + (extraStrategyCount() > 0 ? ', 초과 ' + extraStrategyCount() + '종 가산' : '') : ''));
+    if (codes.length) {
+      codes.forEach(function (code) {
+        var s = A.STRATEGIES.filter(function (x) { return x.code === code; })[0];
+        L.push('   [' + code + '] ' + (s ? s.name : ''));
+        DETAIL_FIELDS.forEach(function (f) {
+          var el = document.querySelector('[data-dkey="' + code + ':' + f.key + '"]');
+          var v = el ? el.value.trim() : '';
+          L.push('   ' + f.no + ' ' + f.label + ': ' + (v || '(미입력)'));
+        });
+        var d7 = document.querySelector('[data-dkey="' + code + ':d7"]');
+        L.push('   ⑦ 보유 자료: ' + ((d7 && d7.value.trim()) || '없음'));
+      });
+    } else {
+      L.push('   8-1~8-7. 전략 상세: (레퍼런스 전략 미선택 — 상담에서 확정)');
+    }
+    var addForm = addonLabelsForForm();
+    var menuTxt = menuLinesText();
+    var addAll = addForm.concat(menuTxt);
+    L.push('9. 추가 기능·인프라·유지보수: ' + (addAll.length ? addAll.join(' / ') : '기본 구성'));
+    L.push('   예상 금액: ' + est.text);
+    L.push('10. 희망 납기: ' + ($('f_due').value.trim() || '(미입력)'));
+    L.push('11. 선호 결제 방식: ' + payLabel());
+    L.push('12. 사전 NDA: ' + (checked('f_nda') ? '필요' : '불필요(기본 계약서 NDA 포함)') + ($('f_etc').value.trim() ? ' · 기타: ' + $('f_etc').value.trim() : ''));
+    L.push('');
+    L.push('※ 계좌번호·비밀번호·API 키는 포함하지 않았습니다.');
+    return L.join('\n');
+  }
+
+  function etcFieldText() {
+    var arr = [];
+    if (checked('f_nda')) arr.push('사전 비밀유지계약(NDA) 필요');
+    var mt = menuLinesText();
+    if (mt.length) arr.push('추가기능 선택 (VAT 포함): ' + mt.join(' ; '));
+    var t = $('f_etc').value.trim();
+    if (t) arr.push('기타: ' + t);
+    return arr.join('\n');
+  }
+
+  function buildFormUrl() {
+    var codes = selectedValues('strategy');
+    var pairs = [];
+    pairs.push([F.e.name, $('f_name').value.trim()]);
+    pairs.push([F.e.contact, $('f_contact').value.trim()]);
+    pairs.push([F.e.invoice, $('f_invoice').value.trim()]);
+    pairs.push([F.e.stage, F.opt.stage[stage()]]);
+    pairs.push([F.e.brokers, selectedValues('broker')]);
+    pairs.push([F.e.products, selectedValues('product')]);
+    pairs.push([F.e.count, countOption(codes.length) || countOption(Math.max(codes.length, 1))]);
+    DETAIL_FIELDS.forEach(function (f) {
+      var v = detailValue(f.key) || (codes.length ? '' : '레퍼런스 전략 미선택 — 상담에서 확정');
+      pairs.push([F.e[f.key], v]);
+    });
+    pairs.push([F.e.d7, detailValue('d7') || '없음']);
+    pairs.push([F.e.addons, addonLabelsForForm()]);
+    pairs.push([F.e.due, $('f_due').value.trim()]);
+    pairs.push([F.e.pay, payOption()]);
+    pairs.push([F.e.etc, etcFieldText()]);
+    return A.prefill(F.view, pairs);
+  }
+
+  function validate() {
+    var errs = [];
+    if (!$('f_name').value.trim()) errs.push('의뢰인 성명(법인명)을 입력해 주세요.');
+    if (!$('f_contact').value.trim()) errs.push('연락처를 입력해 주세요.');
+    if (!selectedValues('broker').length) errs.push('사용 증권사 또는 거래소를 1개 이상 선택해 주세요.');
+    if (!selectedValues('product').length) errs.push('대상 상품군을 1개 이상 선택해 주세요.');
+    if (selectedValues('strategy').length) {
+      DETAIL_FIELDS.forEach(function (f) {
+        if (!detailValue(f.key)) errs.push('⑥ 전략 상세 ' + f.no + ' 항목을 입력해 주세요.');
+      });
+    }
+    if (!$('f_due').value.trim()) errs.push('희망 납기일(또는 희망 기간)을 입력해 주세요.');
+    return errs;
+  }
+
+  function update() {
+    syncBrokerHint();
+    var codes = selectedValues('strategy');
+    var bc = baseCount();
+    var sc = $('stratCount');
+    if (codes.length === 0) sc.textContent = '선택 0전략 — TIER 02 기준 기본 ' + bc + '전략이 포함되어 있습니다.';
+    else if (codes.length <= bc) sc.textContent = '선택 ' + codes.length + '전략 — 기본 ' + bc + '전략에 포함됩니다 (추가 가산 없음).';
+    else sc.textContent = '선택 ' + codes.length + '전략 — 기본 ' + bc + '전략 초과 ' + (codes.length - bc) + '종 × +110만 원~ = 약 +' + A.fmt((codes.length - bc) * 1100000) + '원~ (VAT 포함) 가산.';
+    var est = estimate();
+    $('estLine').textContent = '예상 금액: ' + est.text;
+    $('summaryText').value = buildSummary();
+    var lnk = $('lnkConsult');
+    if (lnk) lnk.href = A.prefill(A.FORMS.consult.view, [
+      [A.FORMS.consult.e.name, $('f_name').value.trim()],
+      [A.FORMS.consult.e.contact, $('f_contact').value.trim()],
+      [A.FORMS.consult.e.stage, A.FORMS.consult.opt.stage[stage()] || '']
+    ]);
+  }
+
+  /* ---------- events ---------- */
+  $('specForm').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.name === 'addon' && t.id === 'ad_none' && t.checked) {
+      Array.prototype.slice.call(document.querySelectorAll('input[name="addon"]')).forEach(function (x) { if (x !== t) x.checked = false; });
+    } else if (t && t.name === 'addon' && t.id !== 'ad_none' && t.checked) {
+      var none = $('ad_none'); if (none) none.checked = false;
+    }
+    if (t && t.name === 'strategy') { onStrategyChange(e); return; }
+    update();
+  });
+  $('specForm').addEventListener('input', function (e) {
+    if (e.target && (e.target.name === 'addon' || e.target.name === 'strategy')) return;
+    update();
+  });
+
+  $('btnCopy').addEventListener('click', function () {
+    var ta = $('summaryText'); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var done = function () { toast('요약을 복사했습니다.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) {} });
+    } else { try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+
+  $('btnOpenForm').addEventListener('click', function () {
+    var errs = validate();
+    var errEl = $('specErr');
+    if (errs.length) {
+      errEl.textContent = '※ ' + errs.slice(0, 4).join(' / ') + (errs.length > 4 ? ' 외 ' + (errs.length - 4) + '건' : '');
+      errEl.classList.add('on');
+      errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    errEl.classList.remove('on');
+    window.open(buildFormUrl(), '_blank', 'noopener');
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
