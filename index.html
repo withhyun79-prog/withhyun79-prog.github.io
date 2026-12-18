@@ -827,7 +827,7 @@
   }
 </style>
 <!-- EN strings for the KR | EN toggle (keys are referenced by data-i18n attributes below). -->
-<script src="i18n-en.js?v=51441547"></script>
+<script src="i18n-en.js?v=43624791"></script>
 <script>
 /* Language bootstrap — decides KR/EN before first paint so English visitors never see a Korean flash,
    and switches the document title / meta description immediately (the meta tags above are already parsed). */
@@ -1504,9 +1504,9 @@
         <span class="ln">STEP 01 · ACCOUNT</span>
         <h3 data-i18n="links.b1h">교보증권 Open API</h3>
         <span class="dom">www.iprovest.com</span>
-        <p data-i18n="links.b1p">계좌 개설과 OpenAPI·파생 DMA 신청 창구. 국내주식·국내파생을 지원하며 해외 시장은 미지원입니다. 자동주문에 쓸 계좌와 인증 수단을 여기서 준비합니다.</p>
-        <div class="tags"><span data-i18n="links.b1tag1">국내주식</span><span data-i18n="links.b1tag2">국내파생</span></div>
-        <span class="off" data-i18n="links.b1off">해외주식·해외파생 미지원</span>
+        <p data-i18n="links.b1p">계좌 개설과 OpenAPI·파생 DMA 신청 창구. 국내주식·국내파생(OpenAPI)을 지원하고, 해외파생은 국제선물부에 별도 신청·협의로 연결합니다. 해외주식은 미지원입니다. 자동주문에 쓸 계좌와 인증 수단을 여기서 준비합니다.</p>
+        <div class="tags"><span data-i18n="links.b1tag1">국내주식</span><span data-i18n="links.b1tag2">국내파생</span><span data-i18n="links.b1tag3">해외파생(별도 신청)</span></div>
+        <span class="off" data-i18n="links.b1off">해외주식 미지원</span>
         <span class="mods" data-i18n="links.b1mods">OpenAPI · 윈도우 C/C++ 모듈 · 파생 DMA 별도</span>
         <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
@@ -1585,12 +1585,12 @@
           <tbody>
             <tr><th data-i18n="links.t1r4h">한국투자증권<small>4대 시장 REST</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r4d3">REST / WebSocket</td></tr>
             <tr><th data-i18n="links.t1r5h">키움증권<small>주식 REST · 파생 OCX</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r5d3">REST / WebSocket · OCX<small>주식 REST · 파생 OpenAPI+/W(OCX)</small></td></tr>
-            <tr><th data-i18n="links.t1r1h">교보증권<small>국내 전용 · 파생 DMA</small></th><td class="yes"><span class="o">O</span></td><td class="no"><span class="x">X</span></td><td class="yes"><span class="o">O</span></td><td class="no"><span class="x">X</span></td><td style="font-size:11.5px" data-i18n="links.t1r1d3">OpenAPI · Windows C/C++ 모듈</td></tr>
+            <tr><th data-i18n="links.t1r1h">교보증권<small>국내주식·파생 + 해외파생 별도</small></th><td class="yes"><span class="o">O</span></td><td class="no"><span class="x">X</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r1d3">OpenAPI · Windows C/C++ 모듈<small>해외파생은 국제선물부 별도 신청</small></td></tr>
             <tr><th data-i18n="links.t1r2h">DB증권<small>4대 시장 REST</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r2d3">REST / WebSocket</td></tr>
             <tr><th data-i18n="links.t1r3h">유안타증권<small>국내·해외주식 + 파생 COM</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r3d3">Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
           </tbody>
         </table>
-        <p class="ptable-f" data-i18n="links.t1f"><b>한국투자증권·DB증권</b>은 국내주식·해외주식·국내파생·해외파생 4대 시장을 REST·WebSocket으로, <b>키움증권</b>은 주식(국내·해외) REST와 파생(국내·해외) OCX(OpenAPI+/W)로 지원합니다. <b>교보증권</b>은 국내주식·국내파생 전용(해외 미지원), <b>유안타증권</b>은 국내주식·해외주식(미국·대만)·국내파생·해외파생 4대 시장을 지원합니다. 해외주식은 한국투자증권·키움증권·DB증권·유안타증권으로 구성합니다.</p>
+        <p class="ptable-f" data-i18n="links.t1f"><b>한국투자증권·DB증권</b>은 국내주식·해외주식·국내파생·해외파생 4대 시장을 REST·WebSocket으로, <b>키움증권</b>은 주식(국내·해외) REST와 파생(국내·해외) OCX(OpenAPI+/W)로 지원합니다. <b>교보증권</b>은 국내주식·국내파생(OpenAPI)과 해외파생(국제선물부 별도 신청)을 지원하고 해외주식은 미지원이며, <b>유안타증권</b>은 국내주식·해외주식(미국·대만)·국내파생·해외파생 4대 시장을 지원합니다. 해외주식은 한국투자증권·키움증권·DB증권·유안타증권으로, 해외파생은 한국투자증권·키움증권·DB증권·유안타증권·교보증권으로 구성합니다.</p>
       </div>
     </div>
 
@@ -2009,7 +2009,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q2">제 증권사에서도 자동주문이 되나요?</summary>
-          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식 · 국내파생 · 해외파생 · 암호화폐(코인거래소)</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>한국투자증권·DB증권은 4대 시장 전부</b>를 REST·WebSocket으로, <b>키움증권은 주식(국내·해외) REST + 파생(국내·해외) OCX(OpenAPI+/W)</b>로 지원합니다. <b>교보증권은 국내주식·국내파생 전용(해외 미지원)</b>, <b>유안타증권은 국내주식·해외주식(미국·대만)·국내파생·해외파생</b>을 지원합니다. 그래서 해외주식은 한국투자증권·키움증권·DB증권·유안타증권으로 구성하고, 장내채권은 증권사별 지원 여부를 따로 확인합니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / COM·OCX / 증권사 협의)를 정리해 드립니다.</div>
+          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식 · 국내파생 · 해외파생 · 암호화폐(코인거래소)</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>한국투자증권·DB증권은 4대 시장 전부</b>를 REST·WebSocket으로, <b>키움증권은 주식(국내·해외) REST + 파생(국내·해외) OCX(OpenAPI+/W)</b>로 지원합니다. <b>교보증권은 국내주식·국내파생(OpenAPI)과 해외파생(국제선물부 별도 신청)을 지원하고 해외주식은 미지원</b>, <b>유안타증권은 국내주식·해외주식(미국·대만)·국내파생·해외파생</b>을 지원합니다. 그래서 해외주식은 한국투자증권·키움증권·DB증권·유안타증권으로 구성하고, 장내채권은 증권사별 지원 여부를 따로 확인합니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / COM·OCX / 증권사 협의)를 정리해 드립니다.</div>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q3">코딩을 몰라도 쓸 수 있나요?</summary>
@@ -2031,7 +2031,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q7">해외선물·옵션도 가능한가요?</summary>
-          <div class="ans" data-i18n="faq.a7">증권사 API의 지원 범위에 따릅니다. 예를 들어 해외주식은 <b>한국투자증권·키움증권·DB증권·유안타증권(미국·대만)</b>이 지원하고 교보증권은 미지원이며, 해외파생은 <b>한국투자증권·키움증권·DB증권·유안타증권</b>이 지원합니다(교보증권 미지원). 시세는 유료 신청이 필요한 경우가 있습니다. 야간 세션 자동화는 <b>장 운영 시간·휴장일·증거금 규칙</b>까지 함께 설계해야 안전하므로, 이 부분은 상담에서 구체적으로 확인합니다. 증권사 계좌가 아니어도 <b>암호화폐(코인거래소) API</b>(국내 코인원·업비트·빗썸 / 해외 바이낸스·OKX·바이비트)로 같은 방식의 자동주문을 구성할 수 있습니다.</div>
+          <div class="ans" data-i18n="faq.a7">증권사 API의 지원 범위에 따릅니다. 예를 들어 해외주식은 <b>한국투자증권·키움증권·DB증권·유안타증권(미국·대만)</b>이 지원하고 교보증권은 미지원이며, 해외파생은 <b>한국투자증권·키움증권·DB증권·유안타증권·교보증권(국제선물부 별도 신청)</b>이 지원합니다. 시세는 유료 신청이 필요한 경우가 있습니다. 야간 세션 자동화는 <b>장 운영 시간·휴장일·증거금 규칙</b>까지 함께 설계해야 안전하므로, 이 부분은 상담에서 구체적으로 확인합니다. 증권사 계좌가 아니어도 <b>암호화폐(코인거래소) API</b>(국내 코인원·업비트·빗썸 / 해외 바이낸스·OKX·바이비트)로 같은 방식의 자동주문을 구성할 수 있습니다.</div>
         </details>
       </div>
     </div>
