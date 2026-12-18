@@ -548,6 +548,46 @@
   .contact-open .co-stage{margin:0 0 12px;font-family:var(--mono);font-size:11.8px;color:var(--gold-bright);letter-spacing:.02em}
   .contact-open .co-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.6px;color:var(--ink-mute)}
 
+  /* ---------- 온라인 상담 접수서 · 계약 서류 3종 바로가기 (2026-12-18) ---------- */
+  .docs-jump{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:14px;
+    border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.09);color:var(--gold-bright);font-weight:800;font-size:14.6px;transition:.22s}
+  .docs-jump:hover{background:rgba(212,175,55,.16);transform:translateY(-2px)}
+  .docs-jump small{display:block;font-size:11.6px;font-weight:600;color:var(--ink-soft);letter-spacing:0;margin-top:2px}
+  .consult-form{position:relative;z-index:2;margin-top:34px;padding-top:30px;border-top:1px solid rgba(212,175,55,.22)}
+  .consult-form h3{font-size:clamp(19px,2.2vw,25px);margin-top:10px}
+  .consult-form .cf-p{margin-top:8px;font-size:13.6px;color:var(--ink-soft);line-height:1.7;max-width:760px}
+  .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .cf-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .cf-block{margin-top:18px}
+  .cf-field label,.cf-block>label{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .cf-field label .req,.cf-block>label .req{color:var(--gold-bright)}
+  .cf-field label .opt,.cf-block>label .opt{color:var(--ink-mute);font-weight:500}
+  .cf-field input[type="text"],.cf-field textarea{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line-soft);
+    background:rgba(4,8,14,.62);color:var(--ink);font:inherit;font-size:14px;line-height:1.55}
+  .cf-field textarea{min-height:92px;resize:vertical}
+  .cf-field input[type="text"]:focus,.cf-field textarea:focus{outline:none;border-color:rgba(212,175,55,.6);background:rgba(4,8,14,.82)}
+  .cf-radios,.cf-chks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .cf-opt{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.03);font-size:12.8px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:.16s}
+  .cf-opt:hover{border-color:rgba(212,175,55,.4);color:var(--ink)}
+  .cf-opt input{accent-color:var(--gold);margin:0}
+  .cf-opt:has(input:checked){border-color:rgba(212,175,55,.62);background:rgba(212,175,55,.12);color:var(--gold-bright)}
+  .cf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .cf-actions .cta-btn{flex:1 1 240px}
+  .cf-err{display:none;color:#ff9d9d;font-size:12.8px;line-height:1.6;margin-top:9px}
+  .cf-err.on{display:block}
+  .cf-receipt{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:15px 17px;border-radius:14px;
+    border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+  .cf-receipt[hidden]{display:none}
+  .cf-receipt .rc-ic{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(61,220,151,.18);color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;font-weight:800}
+  .cf-receipt b{display:block;color:var(--green);font-size:14.4px;font-weight:800}
+  .cf-receipt p{margin-top:4px;font-size:12.8px;color:var(--ink-soft);line-height:1.65;max-width:none}
+  .cf-receipt .rc-meta{font-family:var(--mono);font-size:11.2px;color:var(--ink-mute)}
+  .cf-note{margin-top:10px;font-size:12px;color:var(--ink-mute);line-height:1.65}
+  .cf-actions .cta-btn[disabled]{opacity:.65;cursor:default;transform:none}
+  @media (max-width:640px){.cf-grid{grid-template-columns:1fr}}
+
   /* footer */
   footer{border-top:1px solid var(--line-soft);padding:44px 0 40px;background:rgba(4,7,12,.7)}
   .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px;align-items:flex-start}
@@ -912,7 +952,7 @@
       <span class="sep" aria-hidden="true"></span>
       <button type="button" class="ls" data-lang="en" aria-pressed="false" title="English">EN</button>
     </div>
-    <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener" data-i18n="nav.cta">상담 문의</a>
+    <a class="nav-cta" href="#consultForm" data-i18n="nav.cta">상담 문의</a>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" data-i18n-aria="meta.ariaMenu">☰</button>
   </div>
 </header>
@@ -972,7 +1012,7 @@
       </div>
       <p class="mock-cap" data-i18n="hero.cap">* 내 PC에서 구동 시. 예시 화면(모의)이며 실제 체결·수익을 의미하지 않습니다.</p>
       <div class="hero-actions hero-actions-side">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener" data-i18n="hero.btn1">무료 상담 문의하기 →</a>
+        <a class="btn btn-primary" href="#consultForm" data-i18n="hero.btn1">무료 상담 문의하기 →</a>
         <a class="btn btn-ghost" href="#arch-diagrams" data-i18n="hero.btn2">API 작동 구조 보기</a>
       </div>
     </div>
@@ -1632,7 +1672,7 @@
     <div class="linknote rv">
       <span data-i18n="links.note2">※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
       <span data-i18n="links.note3">※ 위 7곳은 각 사가 운영하는 <b>공식 사이트</b>로, 당사는 트레이딩뷰 및 각 증권사·거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 링크는 본인 명의 계좌·키를 준비하는 경로 안내일 뿐, 해당 기관의 보증이나 공식 지원을 뜻하지 않습니다.</span>
-      <span data-i18n="links.note4">상담은 <b>상담 신청서(구글폼)로 24시간 접수</b>합니다. 아래 상담 문의 버튼에서 바로 작성할 수 있습니다.</span>
+      <span data-i18n="links.note4">상담은 <b>홈페이지 상담 접수서로 24시간 접수</b>합니다. 아래 상담 문의 버튼에서 바로 작성할 수 있습니다.</span>
     </div>
   </div>
 </section>
@@ -1787,7 +1827,7 @@
 위 조건으로 1단계 구성과 일정·비용을 안내받고 싶습니다.</textarea>
         </div>
         <div class="ss-side">
-          <a class="ss-cta" id="ssCta" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99" target="_blank" rel="noopener" data-i18n="svc.cta">이 단계로 상담 문의 →</a>
+          <a class="ss-cta" id="ssCta" href="#consultForm" data-i18n="svc.cta">이 단계로 상담 문의 →</a>
           <p class="ss-note" data-i18n="svc.sideNote">문의 문구를 상담 창구에 붙여 넣으면 그 단계 기준으로 범위·일정·비용을 정리해 회신드립니다. 계좌번호·비밀번호·API 키는 요청하지 않습니다.</p>
         </div>
       </div>
@@ -1831,7 +1871,7 @@
           <div class="pplan-row"><b data-i18n="price.t1pc">Premium · 통합·멀티</b><span class="v" data-i18n="price.t1pcv">250만 원 · 납기 20일</span><small data-i18n="price.t1pcs">웹훅+API 혼합 또는 3증권사 · 4탭 UI·백테스트 검증 · 무상 AS 2개월</small></div>
           <div class="pplan-row"><b data-i18n="price.t1pm">선택 · 월 유지보수</b><span class="v" data-i18n="price.t1pmv">월 15~30만 원</span><small data-i18n="price.t1pms">증권사 API 패치 대응 · 장애 점검 · 기존 조건 미세조정</small></div>
         </div>
-        <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2001%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%9B%B9%ED%9B%85%20%C2%B7%20%EA%B2%BD%EB%9F%89%20API%20%EC%97%B0%EB%8F%99" target="_blank" rel="noopener" data-i18n="price.t1c">이 범위로 상담 문의 →</a></div>
+        <div class="p-cta"><a href="#consultForm" data-consult-stage="1" data-i18n="price.t1c">이 범위로 상담 문의 →</a></div>
       </article>
 
       <article class="pcard is-feat is-reco">
@@ -1860,7 +1900,7 @@
           <div class="pplan-row"><b data-i18n="price.t2incB">기본 포함 7개 모듈 — 공급가 1,000만 원 / VAT 포함 1,100만 원</b><small data-i18n="price.t2inc">코어 엔진·리스크 418만 · 기본 전략 2종 242만 · 증권사 1곳 연동 99만 · 4탭 통합 UI 110만 · 워크포워드·몬테카를로 검증 77만 · 킬스위치·분할청산 66만 · 알림·실전전환·1개월 케어 88만 (모두 VAT 포함)</small></div>
           <div class="pplan-row"><b data-i18n="price.t2addB">추가 단가 (VAT 포함)</b><small data-i18n="price.t2add">3번째 전략부터 +110만 원~ / 전략 · 추가 증권사 REST +110만 원 · OCX +165만 원 · 신규 +220만 원~</small></div>
         </div>
-        <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2002%20%C2%B7%20%EC%A0%84%EC%9A%A9%20API%20%ED%92%80%EC%8A%A4%ED%83%9D" target="_blank" rel="noopener" data-i18n="price.t2c">이 범위로 상담 문의 →</a></div>
+        <div class="p-cta"><a href="#consultForm" data-consult-stage="2" data-i18n="price.t2c">이 범위로 상담 문의 →</a></div>
       </article>
 
       <article class="pcard">
@@ -1886,7 +1926,7 @@
           <div class="pplan-row"><b data-i18n="price.t3pb2">B-2안 · 12개월 구독형</b><span class="v" data-i18n="price.t3pb2v">초기 600만 원 + 월 160만 원</span><small data-i18n="price.t3pb2s">총 2,520만 원</small></div>
           <div class="pplan-row"><b data-i18n="price.t3pm">선택 · 전담 유지보수</b><span class="v" data-i18n="price.t3pmv">월 100~150만 원</span><small data-i18n="price.t3pms">전용선·FEP 패치 대응 · 장중 장애 점검 · 지연 구간 튜닝 (신규 엔진·타사 추가는 별도 유상)</small></div>
         </div>
-        <div class="p-cta"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=TIER%2003%20%C2%B7%20%EC%B4%88%EA%B3%A0%EC%86%8D%20DMA%20%EC%9D%B8%ED%94%84%EB%9D%BC" target="_blank" rel="noopener" data-i18n="price.t3c">이 범위로 상담 문의 →</a></div>
+        <div class="p-cta"><a href="#consultForm" data-consult-stage="3" data-i18n="price.t3c">이 범위로 상담 문의 →</a></div>
       </article>
     </div>
 
@@ -1908,14 +1948,14 @@
       <div class="cdocs-head">
         <span class="eyebrow" data-i18n="cdocs.eyebrow">ONLINE CONTRACT DOCUMENTS · 3종</span>
         <h3 data-i18n="cdocs.h">온라인 계약 서류 3종 — 표로 먼저 확인하고, 온라인으로 접수하세요</h3>
-        <p data-i18n="cdocs.p">구글폼 대신 읽기 쉬운 <b>표 + 체크·동의 폼</b>으로 정리한 서브페이지입니다. <b>전략기술서 → 표준 견적서 → 용역계약서(NDA 포함)</b> 순으로 이어지며, 작성한 내용은 요약 복사 또는 구글폼(내용 미리 채움)으로 제출할 수 있습니다.</p>
+        <p data-i18n="cdocs.p">홈페이지 안에서 <b>표 + 체크·입력 양식</b>으로 정리한 서브페이지입니다. <b>전략기술서 → 표준 견적서 → 용역계약서(NDA 포함)</b> 순으로 이어지며, 각 페이지에서 작성하고 <b>[접수하기]</b>를 누르면 그 화면에서 바로 접수 완료됩니다.</p>
       </div>
       <div class="cdocs-grid">
         <a class="linkcard" href="contract/spec.html">
           <span class="ln" data-i18n="cdocs.c1k">01 · STRATEGY SPECIFICATION</span>
           <h3 data-i18n="cdocs.c1t">온라인 전략기술서</h3>
           <span class="cd-big" data-i18n="cdocs.c1b">5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장</span>
-          <p data-i18n="cdocs.c1d">기본 포함 2전략 + 1증권사, 추가 옵션 단가표(VAT 포함), 전략 상세 ①~⑦ 입력 후 요약 복사·전략기술서 폼 연결.</p>
+          <p data-i18n="cdocs.c1d">기본 포함 2전략 + 1증권사, 추가 옵션 단가표(VAT 포함), 전략 상세 ①~⑦ 입력 후 [접수하기]로 홈페이지에서 바로 접수.</p>
           <span class="go" data-i18n="cdocs.c1g">표로 보고 작성하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="linkcard" href="contract/quote.html">
@@ -2102,13 +2142,16 @@
           </p>
         </div>
         <div class="cta-actions">
-          <a class="cta-btn" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">
-            <span data-i18n="cta.btn1">상담 신청서 작성하기</span><span>→</span>
+          <a class="docs-jump" href="#contract-docs">
+            <span><span data-i18n="cta.docs">계약 서류 3종 바로가기</span><small data-i18n="cta.docsSub">전략기술서 · 표준 견적서 · 용역계약서(NDA 포함)</small></span><span aria-hidden="true">→</span>
+          </a>
+          <a class="cta-btn" id="ctaForm" href="#consultForm">
+            <span data-i18n="cta.btn1">온라인 상담 신청서 작성하기</span><span>→</span>
           </a>
           <button type="button" class="cta-btn alt" id="ctaCopy">
             <span data-i18n="cta.btn2">문의 문구 복사하기</span><span>⧉</span>
           </button>
-          <p class="cta-small" data-i18n="cta.small2"><b>24시간 상담 접수 가능</b> — 구글폼 5문항(1분)을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 아래 문구를 복사해 신청서에 붙여 넣으면 범위·일정·비용 정리가 빨라집니다.</p>
+          <p class="cta-small" data-i18n="cta.small2"><b>24시간 상담 접수 가능</b> — 아래 상담 신청서 5개 항목(1분)을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 아래 문구를 복사해 신청서에 붙여 넣으면 범위·일정·비용 정리가 빨라집니다.</p>
           <div class="contact-open on" id="contactOpen">
             <p class="co-stage" id="coStage">선택한 단계 · 1단계: 트레이딩뷰 연동</p>
             <b data-i18n="cta.coB">먼저 정리해 두시면 상담이 빨라집니다</b>
@@ -2121,6 +2164,62 @@
           </div>
         </div>
       </div>
+
+      <!-- 온라인 상담 접수서 — 홈페이지에서 바로 접수 (구글폼 formResponse 백그라운드 전송) -->
+      <form class="consult-form" id="consultForm" autocomplete="off" novalidate>
+        <span class="eyebrow">ONLINE CONSULTATION</span>
+        <h3 data-i18n="cf.h">온라인 상담 신청서</h3>
+        <p class="cf-p" data-i18n="cf.p">아래 5개 항목을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 이 화면에서 바로 접수됩니다.</p>
+        <div class="cf-grid">
+          <div class="cf-field">
+            <label for="cf_name"><span data-i18n="cf.name">성함 또는 닉네임</span> <span class="req">*</span></label>
+            <input type="text" id="cf_name" placeholder="예: 홍길동" data-i18n-ph="cf.namePh">
+          </div>
+          <div class="cf-field">
+            <label for="cf_contact"><span data-i18n="cf.contact">회신받을 연락처 (이메일 또는 휴대폰·카톡ID)</span> <span class="req">*</span></label>
+            <input type="text" id="cf_contact" placeholder="name@example.com / 010-0000-0000">
+          </div>
+        </div>
+        <div class="cf-block">
+          <label><span data-i18n="cf.stage">관심 단계</span> <span class="req">*</span></label>
+          <div class="cf-radios" role="radiogroup" aria-label="관심 단계">
+            <label class="cf-opt"><input type="radio" name="cf_stage" value="1단계 · 트레이딩뷰 연동"><span data-i18n="cf.st1">1단계 · 트레이딩뷰 연동</span></label>
+            <label class="cf-opt"><input type="radio" name="cf_stage" value="2단계 · 증권사 API 단독 구축" checked><span data-i18n="cf.st2">2단계 · 증권사 API 단독 구축</span></label>
+            <label class="cf-opt"><input type="radio" name="cf_stage" value="3단계 · 증권사 DMA 직결"><span data-i18n="cf.st3">3단계 · 증권사 DMA 직결</span></label>
+            <label class="cf-opt"><input type="radio" name="cf_stage" value="아직 미정 · 상담 후 결정"><span data-i18n="cf.st4">아직 미정 · 상담 후 결정</span></label>
+          </div>
+        </div>
+        <div class="cf-block">
+          <label><span data-i18n="cf.brokers">사용 희망 증권사 또는 거래소</span> <span class="opt" data-i18n="cf.opt">(복수 선택 · 선택)</span></label>
+          <div class="cf-chks">
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="한국투자증권"><span data-i18n="cf.b1">한국투자증권</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="키움증권"><span data-i18n="cf.b2">키움증권</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="교보증권"><span data-i18n="cf.b3">교보증권</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="DB증권"><span data-i18n="cf.b4">DB증권</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="유안타증권"><span data-i18n="cf.b5">유안타증권</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="기타 국내 증권사"><span data-i18n="cf.b6">기타 국내 증권사</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="암호화폐(코인거래소)"><span data-i18n="cf.b7">암호화폐(코인거래소)</span></label>
+            <label class="cf-opt"><input type="checkbox" name="cf_broker" value="아직 미정"><span data-i18n="cf.b8">아직 미정</span></label>
+          </div>
+        </div>
+        <div class="cf-block cf-field">
+          <label for="cf_text"><span data-i18n="cf.text">자동화하고 싶은 전략·문의 내용</span> <span class="opt" data-i18n="cf.opt">(선택)</span></label>
+          <textarea id="cf_text" placeholder="예: 사용하는 지표·주기, 진입/청산 조건, 현재 쓰는 툴(트레이딩뷰·예스트레이더 등), 원하는 주문 방식" data-i18n-ph="cf.textPh"></textarea>
+        </div>
+        <div class="cf-actions">
+          <button type="submit" class="cta-btn" id="cfSubmit"><span data-i18n="cf.submit">상담 접수하기</span><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="cf-err" id="cfErr" role="alert"></p>
+        <div class="cf-receipt" id="cfDone" role="status" aria-live="polite" hidden>
+          <span class="rc-ic" aria-hidden="true">✓</span>
+          <div>
+            <b data-i18n="cf.doneTitle">접수 완료 — 상담 신청이 정상 접수되었습니다.</b>
+            <p data-i18n="cf.doneBody">남겨 주신 연락처로 24시간 안에 회신드립니다.</p>
+            <p class="rc-meta" id="cfDoneMeta"></p>
+          </div>
+        </div>
+        <p class="cf-note" data-i18n="cf.note">계좌번호·비밀번호·API 키는 적지 마세요. 접수 내용은 상담 회신 목적으로만 사용합니다.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -2158,7 +2257,7 @@
       </div>
       <div class="foot-meta">
         <span data-i18n="foot.meta"><b>운영</b> 랩쳐아포피스 (개인사업자)<br>
-        <b>문의</b> 상담 신청서(구글폼) — 24시간 접수<br>
+        <b>문의</b> 홈페이지 상담 접수서 — 24시간 접수<br>
         <b>응답</b> 남겨 주신 연락처로 24시간 안에 회신<br>
         <b>성격</b> <span class="affil-line">독립 SW 개발사 · 각 증권사 및 거래소와 제휴·위탁 관계 없음</span></span>
       </div>
@@ -2218,7 +2317,7 @@
     }
   });
 
-  // 상담: 모든 문의 버튼은 구글폼 접수서로 연결합니다 (새 창). 아래 복사 버튼은 선택 단계 문구를 복사합니다.
+  // 상담: 모든 문의 버튼은 홈페이지 안(#consultForm)의 상담 접수서로 연결합니다. 아래 복사 버튼은 선택 단계 문구를 복사합니다.
   var ctaCopy = document.getElementById('ctaCopy');
   if (ctaCopy) ctaCopy.addEventListener('click', function(){
     if (!copyBtn || !ssText) return;
@@ -2233,7 +2332,6 @@
   // ── 서비스 3단계 선택 ──────────────────────────────
   var STAGES = {
     '1': {
-      form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=1%EB%8B%A8%EA%B3%84%20%C2%B7%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%EB%B7%B0%20%EC%97%B0%EB%8F%99',
       ko: {
         name: '1단계: 트레이딩뷰 연동',
         meta: '입문·세미프로 · 기본 5~8 영업일(모의 검증 포함)',
@@ -2248,7 +2346,6 @@
       }
     },
     '2': {
-      form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=2%EB%8B%A8%EA%B3%84%20%C2%B7%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20API%20%EB%8B%A8%EB%8F%85%20%EA%B5%AC%EC%B6%95',
       ko: {
         name: '2단계: 증권사 API 단독',
         meta: '전업·자체로직 · 범위에 따라 2~6주',
@@ -2263,7 +2360,6 @@
       }
     },
     '3': {
-      form: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform?usp=pp_url&entry.454816183=3%EB%8B%A8%EA%B3%84%20%C2%B7%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20DMA%20%EC%A7%81%EA%B2%B0',
       ko: {
         name: '3단계: 증권사 DMA 직결',
         meta: '초고속·전문가/법인 · 프로젝트별 협의',
@@ -2307,10 +2403,77 @@
       ssText.scrollTop = 0;
     }
     if (coStage) coStage.textContent = UI('stagePrefix') + t.name;
-    if (ssCta && d.form) ssCta.setAttribute('href', d.form);
-    if (ctaForm && d.form) ctaForm.setAttribute('href', d.form);
+    setConsultStage(key);
     if (copyBtn) { copyBtn.textContent = UI('copy'); copyBtn.classList.remove('done'); }
   }
+
+  // ── 온라인 상담 접수서 (2026-12-18) — 홈페이지에서 바로 접수, 구글폼 formResponse로 백그라운드 전송 ──
+  var CONSULT = {
+    post: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/formResponse',
+    e: { name: 'entry.752993406', contact: 'entry.415713254', stage: 'entry.454816183', brokers: 'entry.774566840', text: 'entry.813843962' }
+  };
+  var CF_STAGE_VAL = { '1': '1단계 · 트레이딩뷰 연동', '2': '2단계 · 증권사 API 단독 구축', '3': '3단계 · 증권사 DMA 직결' };
+  var CF_KO = {
+    errName: '성함 또는 닉네임을 입력해 주세요.',
+    errContact: '회신받을 연락처를 입력해 주세요.',
+    errStage: '관심 단계를 선택해 주세요.',
+    errSend: '접수 전송에 실패했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.',
+    sending: '접수 중…',
+    meta: '접수 시각'
+  };
+  function cfT(key){ return (LANG === 'en' && EN['cf.' + key]) ? EN['cf.' + key] : (CF_KO[key] || ''); }
+  function setConsultStage(key){
+    var v = CF_STAGE_VAL[String(key)];
+    if (!v) return;
+    var els = document.querySelectorAll('input[name="cf_stage"]');
+    for (var i = 0; i < els.length; i++) els[i].checked = (els[i].value === v);
+  }
+  var consultForm = document.getElementById('consultForm');
+  var consultBusy = false;
+  if (consultForm) {
+    consultForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (consultBusy) return;
+      var errEl = document.getElementById('cfErr'), doneEl = document.getElementById('cfDone');
+      var name = document.getElementById('cf_name').value.trim();
+      var contact = document.getElementById('cf_contact').value.trim();
+      var stEl = consultForm.querySelector('input[name="cf_stage"]:checked');
+      var errs = [];
+      if (!name) errs.push(cfT('errName'));
+      if (!contact) errs.push(cfT('errContact'));
+      if (!stEl) errs.push(cfT('errStage'));
+      if (errs.length) {
+        errEl.textContent = '※ ' + errs.join(' / '); errEl.classList.add('on'); doneEl.hidden = true;
+        errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return;
+      }
+      errEl.classList.remove('on'); doneEl.hidden = true;
+      var params = new URLSearchParams();
+      params.append(CONSULT.e.name, name);
+      params.append(CONSULT.e.contact, contact);
+      params.append(CONSULT.e.stage, stEl.value);
+      var brs = consultForm.querySelectorAll('input[name="cf_broker"]:checked');
+      for (var i = 0; i < brs.length; i++) params.append(CONSULT.e.brokers, brs[i].value);
+      var txt = document.getElementById('cf_text').value.trim();
+      if (txt) params.append(CONSULT.e.text, txt);
+      var btn = document.getElementById('cfSubmit'), lab = btn.innerHTML;
+      consultBusy = true; btn.disabled = true; btn.textContent = cfT('sending');
+      fetch(CONSULT.post, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: params.toString() })
+        .then(function(){
+          var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+          var stamp = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+          document.getElementById('cfDoneMeta').textContent = cfT('meta') + ' ' + stamp + ' · ' + name + ' · ' + contact;
+          doneEl.hidden = false;
+          doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }, function(){
+          errEl.textContent = '※ ' + cfT('errSend'); errEl.classList.add('on');
+          errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        })
+        .then(function(){ consultBusy = false; btn.disabled = false; btn.innerHTML = lab; });
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-consult-stage]')).forEach(function(a){
+    a.addEventListener('click', function(){ pickStage(a.getAttribute('data-consult-stage')); });
+  });
 
   stageBtns.forEach(function(b){
     b.addEventListener('click', function(){ pickStage(b.getAttribute('data-stage')); });
@@ -2410,6 +2573,12 @@
       var r = arias[m], rk = r.getAttribute('data-i18n-aria');
       if (!r.hasAttribute('data-ko-aria')) r.setAttribute('data-ko-aria', r.getAttribute('aria-label') || '');
       r.setAttribute('aria-label', (LANG === 'en' && EN[rk]) ? EN[rk] : r.getAttribute('data-ko-aria'));
+    }
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for (var q = 0; q < phs.length; q++){
+      var pe = phs[q], pk = pe.getAttribute('data-i18n-ph');
+      if (!pe.hasAttribute('data-ko-ph')) pe.setAttribute('data-ko-ph', pe.getAttribute('placeholder') || '');
+      pe.setAttribute('placeholder', (LANG === 'en' && EN[pk]) ? EN[pk] : pe.getAttribute('data-ko-ph'));
     }
     applyMeta(LANG);
     pickStage(currentStage);

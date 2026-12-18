@@ -31,7 +31,7 @@
       <a href="quote.html">표준 견적서</a>
       <a class="on" href="agreement.html" aria-current="page">용역계약서 (NDA)</a>
     </nav>
-    <a class="c-home" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
+    <a class="c-home" href="../#consultForm">상담 문의</a>
   </div>
 </header>
 
@@ -208,7 +208,7 @@
     <div class="sec-head">
       <span class="eyebrow">PRE-NDA · ELECTRONIC CONSENT</span>
       <h2>사전 NDA · 전자동의 체크 후 온라인 서명</h2>
-      <p>아래 정보를 입력하고 <b>사전 NDA·전자동의 체크</b>를 마치면 <b>용역계약서 폼(내용 미리 채움)</b>으로 이어집니다. 폼에서 최종 제출·전자서명하면 계약이 체결됩니다.</p>
+      <p>아래 정보를 입력하고 <b>사전 NDA·전자동의 체크</b>를 마친 뒤 <b>[접수하기]</b>를 누르면 이 화면에서 바로 전자서명·계약 접수가 완료됩니다.</p>
     </div>
 
     <form class="formcard" id="agreeForm" autocomplete="off" novalidate>
@@ -257,16 +257,24 @@
           </div>
         </div>
         <div class="note">
-          <b>안전 안내</b> — 계좌번호·비밀번호·공동인증서·API 시크릿 키는 계약서·폼 어디에도 입력하지 마세요. 앱키는 설치 후 고객님 PC 설정 화면에서 직접 입력하며, 개발자는 수령·보관하지 않습니다. 계약서의 사업자등록번호·주소·연락처 기재란은 체결 시 확정합니다.
+          <b>안전 안내</b> — 계좌번호·비밀번호·공동인증서·API 시크릿 키는 계약서·양식 어디에도 입력하지 마세요. 앱키는 설치 후 고객님 PC 설정 화면에서 직접 입력하며, 개발자는 수령·보관하지 않습니다. 계약서의 사업자등록번호·주소·연락처 기재란은 체결 시 확정합니다.
         </div>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="btnOpenAgree">용역계약서 폼 열기 (내용 미리 채움) →</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitAgree">용역계약서 접수하기 (전자서명) →</button>
         <button type="button" class="btn btn-ghost" id="btnCopyAgree">동의 요약 복사하기</button>
         <a class="btn btn-ghost" href="quote.html">표준 견적서 보기 →</a>
       </div>
       <p class="err" id="agreeErr"></p>
+      <div class="receipt" id="agreeDone" role="status" aria-live="polite" hidden>
+        <span class="rc-ic" aria-hidden="true">✓</span>
+        <div>
+          <b>접수 완료 — 온라인 용역계약서(NDA 포함)가 정상 접수되었습니다.</b>
+          <p>전자서명자 성명 입력이 본인 날인을 갈음합니다. 확인 후 24시간 안에 남겨 주신 연락처로 회신드립니다.</p>
+          <p class="rc-meta" id="agreeDoneMeta"></p>
+        </div>
+      </div>
 
       <div class="summary">
         <label for="agreeSummary" class="hint" style="display:block;margin-bottom:6px">계약 동의 요약 (자동 생성)</label>
@@ -327,11 +335,11 @@
     return out;
   }
 
-  function buildUrl() {
+  function buildPairs() {
     var special = [];
     if (chk('ag_pre_nda')) special.push('사전 비밀유지계약(NDA) 요청 — 전략기술서·상담 제출 시점부터 제6조 적용');
     if ($('ag_special').value.trim()) special.push($('ag_special').value.trim());
-    var pairs = [
+    return [
       [F.e.name, $('ag_name').value.trim()],
       [F.e.reg, $('ag_reg').value.trim()],
       [F.e.addr, $('ag_addr').value.trim()],
@@ -341,7 +349,6 @@
       [F.e.signer, $('ag_signer').value.trim()],
       [F.e.special, special.join(' / ')]
     ];
-    return A.prefill(F.view, pairs);
   }
 
   function validate() {
@@ -368,11 +375,29 @@
     } else { try { document.execCommand('copy'); done(); } catch (e) {} }
   });
 
-  $('btnOpenAgree').addEventListener('click', function () {
-    var errs = validate(), errEl = $('agreeErr');
-    if (errs.length) { errEl.textContent = '※ ' + errs.join(' / '); errEl.classList.add('on'); errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    errEl.classList.remove('on');
-    window.open(buildUrl(), '_blank', 'noopener');
+  var agreeBusy = false;
+  $('btnSubmitAgree').addEventListener('click', function () {
+    if (agreeBusy) return;
+    var errs = validate(), errEl = $('agreeErr'), doneEl = $('agreeDone');
+    if (errs.length) {
+      errEl.textContent = '※ ' + errs.join(' / '); errEl.classList.add('on'); doneEl.hidden = true;
+      errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return;
+    }
+    errEl.classList.remove('on'); doneEl.hidden = true;
+    var btn = this, label = btn.textContent;
+    agreeBusy = true; btn.disabled = true; btn.textContent = '접수 중…';
+    A.submit('agree', buildPairs()).then(function () {
+      $('agreeDoneMeta').textContent = '접수 시각 ' + A.stamp() + ' · 의뢰인 ' + ($('ag_name').value.trim() || '-') + ' · 전자서명자 ' + ($('ag_signer').value.trim() || '-');
+      doneEl.hidden = false;
+      doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      toast('용역계약서가 접수되었습니다.');
+    }, function () {
+      errEl.textContent = '※ 접수 전송에 실패했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+      errEl.classList.add('on');
+      errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }).then(function () {
+      agreeBusy = false; btn.disabled = false; btn.textContent = label;
+    });
   });
 
   render();

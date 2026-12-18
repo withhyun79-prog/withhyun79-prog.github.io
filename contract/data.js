@@ -1,7 +1,7 @@
 /* ATL 온라인 계약 3종 — 공통 데이터 (2026-12-18 기준 · 홈페이지 라이브와 동일)
    · 5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장 매트릭스
    · TIER 02 기본 7모듈(공급가 1,000만 / VAT 포함 1,100만) · 추가 단가 · API 유상 추가기능 메뉴판
-   · 구글폼 응답 링크와 prefill entry ID (2026-12-18 viewform 실측) */
+   · 구글폼 formResponse 백그라운드 전송 URL·entry ID (2026-12-18 viewform 실측) */
 (function () {
   'use strict';
 
@@ -9,6 +9,7 @@
     spec: {
       title: '온라인 전략기술서',
       view: 'https://docs.google.com/forms/d/e/1FAIpQLSeLH7PD_NAzpltvyVLykFXldZ28rIQpH2r4mdv16HJNp6skBg/viewform',
+      post: 'https://docs.google.com/forms/d/e/1FAIpQLSeLH7PD_NAzpltvyVLykFXldZ28rIQpH2r4mdv16HJNp6skBg/formResponse',
       e: {
         name: 'entry.1766903098', contact: 'entry.1779877248', invoice: 'entry.174608422',
         stage: 'entry.1482416340', brokers: 'entry.2118226391', products: 'entry.1060801379',
@@ -38,6 +39,7 @@
     quote: {
       title: '온라인 표준 견적서',
       view: 'https://docs.google.com/forms/d/e/1FAIpQLSctNVECIxdwFdi2rW563WHHuGn_lHU2M2RnX62ghhhlT4mpmw/viewform',
+      post: 'https://docs.google.com/forms/d/e/1FAIpQLSctNVECIxdwFdi2rW563WHHuGn_lHU2M2RnX62ghhhlT4mpmw/formResponse',
       e: {
         name: 'entry.1791496511', contact: 'entry.937424114', pay: 'entry.1017989345',
         addons: 'entry.194725645', approve: 'entry.1675610800', etc: 'entry.1318561618'
@@ -68,6 +70,7 @@
     agree: {
       title: '온라인 용역계약서 (NDA 포함)',
       view: 'https://docs.google.com/forms/d/e/1FAIpQLSey55SxjHElVS2Gr-SmPoXnAaj2BvbPFExLxuwsgF7Zl8pwgQ/viewform',
+      post: 'https://docs.google.com/forms/d/e/1FAIpQLSey55SxjHElVS2Gr-SmPoXnAaj2BvbPFExLxuwsgF7Zl8pwgQ/formResponse',
       e: {
         name: 'entry.1235219343', reg: 'entry.930629839', addr: 'entry.367434773',
         link: 'entry.1130445930', checks: 'entry.1800684231', final: 'entry.651787754',
@@ -82,6 +85,7 @@
     consult: {
       title: '상담 신청',
       view: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform',
+      post: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/formResponse',
       e: { name: 'entry.752993406', contact: 'entry.415713254', stage: 'entry.454816183', brokers: 'entry.774566840', text: 'entry.813843962' },
       opt: {
         stage: { '1': '1단계 · 트레이딩뷰 연동', '2': '2단계 · 증권사 API 단독 구축', '3': '3단계 · 증권사 DMA 직결', 'undecided': '아직 미정 · 상담 후 결정' }
@@ -103,7 +107,7 @@
       odNote: '국제선물부 별도 신청', how: 'OpenAPI · Windows C/C++ 모듈', howNote: '해외파생은 국제선물부 별도 신청', formValue: '교보증권', addon: 'ocx' }
   ];
 
-  /* 5대 자산군 — 고객 많은 순: 국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소 */
+  /* 5대 자산군 — 국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소 */
   var ASSETS = [
     { key: 'krEq', name: '국내주식', codes: ['A1', 'A2'] },
     { key: 'usEq', name: '해외주식', codes: ['A3', 'A4'] },
@@ -165,15 +169,23 @@
     { id: 'newb', name: '추가 증권사 — 신규 어댑터', unit: '1곳당', sub: 'API 문서 분석 · 인증 · 주문/체결/잔고 전수 테스트', supply: 2000000, price: 2200000, from: true }
   ];
 
-  /* API 유상 추가기능 메뉴판 — 2026-12-18 상현님 확정 · VAT 포함 */
+  /* API 유상 추가기능 메뉴판 — 2026-12-18 상현님 확정 · VAT 포함
+     formValue = 구글폼 체크박스 선택지 원문(전략기술서 Q9 · 견적서 Q4)과 1:1 일치 */
   var MENU_ADDONS = [
-    { id: 'twap', name: '고급 분할주문', sub: 'TWAP / VWAP / 아이스버그', supply: 1000000, price: 1100000, from: false },
-    { id: 'greeks', name: '그릭스 자동헤지 · 포트폴리오 리밸런싱', sub: '상태머신 · 예외처리 · 시뮬레이션 검증', supply: 1500000, price: 1650000, from: true },
-    { id: 'tickdb', name: '틱 단위 시세 DB 저장 & 리플레이 검증', sub: '틱 시세 저장 · 구간 리플레이 · 검증 리포트', supply: 1000000, price: 1100000, from: false },
-    { id: 'audit', name: '법인 감사 로그', sub: '주문·변경·접근 이력 감사 로그', supply: 500000, price: 550000, from: false },
-    { id: 'multiacct', name: '다계좌 분리 라우팅', sub: '계좌별 잔고·킬스위치 분리 · 계좌당 가산', supply: 300000, price: 330000, from: false, count: true, unit: '계좌당' },
-    { id: 'nightvps', name: '24시간 해외·야간 세션 + VPS 자동복구 세팅', sub: '재부팅 자동복구 · 로그 로테이션 · 장애 알림 (서버 실비 별도)', supply: 400000, price: 440000, from: false, note: '서버 실비 별도' },
-    { id: 'pdfreport', name: '일간·월간 PDF 결산 리포트 자동 발송', sub: '일간·월간 성과·손익 결산 PDF 자동 발송', supply: 300000, price: 330000, from: false }
+    { id: 'twap', name: '고급 분할주문', sub: 'TWAP / VWAP / 아이스버그', supply: 1000000, price: 1100000, from: false,
+      formValue: '고급 분할주문 — TWAP / VWAP / 아이스버그 (+110만 원 · VAT 포함)' },
+    { id: 'greeks', name: '그릭스 자동헤지 · 포트폴리오 리밸런싱', sub: '상태머신 · 예외처리 · 시뮬레이션 검증', supply: 1500000, price: 1650000, from: true,
+      formValue: '그릭스 자동헤지 · 포트폴리오 리밸런싱 (+165만 원~ · VAT 포함)' },
+    { id: 'tickdb', name: '틱 단위 시세 DB 저장 & 리플레이 검증', sub: '틱 시세 저장 · 구간 리플레이 · 검증 리포트', supply: 1000000, price: 1100000, from: false,
+      formValue: '틱 단위 시세 DB 저장 & 리플레이 검증 (+110만 원 · VAT 포함)' },
+    { id: 'audit', name: '법인 감사 로그', sub: '주문·변경·접근 이력 감사 로그', supply: 500000, price: 550000, from: false,
+      formValue: '법인 감사 로그 (+55만 원 · VAT 포함)' },
+    { id: 'multiacct', name: '다계좌 분리 라우팅', sub: '계좌별 잔고·킬스위치 분리 · 계좌당 가산', supply: 300000, price: 330000, from: false, count: true, unit: '계좌당',
+      formValue: '다계좌 분리 라우팅 (계좌당 +33만 원 · VAT 포함)' },
+    { id: 'nightvps', name: '24시간 해외·야간 세션 + VPS 자동복구 세팅', sub: '재부팅 자동복구 · 로그 로테이션 · 장애 알림 (서버 실비 별도)', supply: 400000, price: 440000, from: false, note: '서버 실비 별도',
+      formValue: '24시간 해외·야간 세션 + VPS 자동복구 세팅 (+44만 원 · VAT 포함 · 서버 실비 별도)' },
+    { id: 'pdfreport', name: '일간·월간 PDF 결산 리포트 자동 발송', sub: '일간·월간 성과·손익 결산 PDF 자동 발송', supply: 300000, price: 330000, from: false,
+      formValue: '일간·월간 PDF 결산 리포트 자동 발송 (+33만 원 · VAT 포함)' }
   ];
 
   /* 기타 옵션 — VAT 별도 */
@@ -192,6 +204,11 @@
 
   function fmt(n) { return (n || 0).toLocaleString('ko-KR'); }
   function won(n) { return fmt(n) + '원'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
 
   /* viewform prefill URL: list of [entryId, value] pairs */
   function prefill(base, pairs) {
@@ -207,10 +224,47 @@
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'usp=pp_url' + (q.length ? '&' + q.join('&') : '');
   }
 
+  /* formResponse 백그라운드 전송 (구글폼 응답 시트·지메일 알림 그대로 작동)
+     pairs = [[entryId, value|values], ...] — 체크박스 배열은 같은 entry를 여러 번 append */
+  function toParams(pairs) {
+    var params = new URLSearchParams();
+    pairs.forEach(function (p) {
+      if (!p) return;
+      var val = p[1];
+      if (val === undefined || val === null || val === '') return;
+      if (Array.isArray(val)) {
+        val.forEach(function (v) {
+          if (v !== undefined && v !== null && v !== '') params.append(p[0], String(v));
+        });
+      } else {
+        params.append(p[0], String(val));
+      }
+    });
+    return params;
+  }
+
+  function responseUrl(f) {
+    if (f.post) return f.post;
+    return f.view.replace(/\/viewform(\?.*)?$/, '/formResponse');
+  }
+
+  function submit(key, pairs) {
+    var f = FORMS[key];
+    if (!f) return Promise.reject(new Error('unknown form: ' + key));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
+    var body = toParams(pairs).toString();
+    return fetch(responseUrl(f), {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body
+    });
+  }
+
   window.ATL = {
     FORMS: FORMS, BROKERS: BROKERS, ASSETS: ASSETS, STRATEGIES: STRATEGIES,
     BASE_MODULES: BASE_MODULES, BASE_ADDONS: BASE_ADDONS, MENU_ADDONS: MENU_ADDONS,
     ETC_OPTIONS: ETC_OPTIONS, PLANS: PLANS,
-    fmt: fmt, won: won, prefill: prefill
+    fmt: fmt, won: won, stamp: stamp, prefill: prefill, toParams: toParams, responseUrl: responseUrl, submit: submit
   };
 })();

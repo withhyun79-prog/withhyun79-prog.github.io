@@ -31,7 +31,7 @@
       <a class="on" href="quote.html" aria-current="page">표준 견적서</a>
       <a href="agreement.html">용역계약서 (NDA)</a>
     </nav>
-    <a class="c-home" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
+    <a class="c-home" href="../#consultForm">상담 문의</a>
   </div>
 </header>
 
@@ -43,7 +43,7 @@
     <p class="lead">
       어디로 문의가 들어와도 같은 범위에는 같은 가격이 나오도록 정리한 <strong>표준 견적 산정 기준</strong>입니다.
       대표 주력은 <strong>TIER 02 전용 API 풀스택 — 기본 2전략 + 1증권사 · 공급가 1,000만 원 + 부가세 100만 원 = VAT 포함 1,100만 원~</strong>입니다.
-      아래 표를 확인하고, 계산기에서 추가 항목을 고르면 <strong>견적 요약</strong>이 자동으로 만들어집니다.
+      아래 표를 확인하고, 계산기에서 추가 항목을 고른 뒤 <strong>[접수하기]</strong>를 누르면 이 화면에서 바로 접수 완료됩니다.
     </p>
     <div class="pills">
       <span class="pill">TIER 02 · 기본 2전략 + 1증권사</span>
@@ -218,7 +218,7 @@
     <div class="sec-head">
       <span class="eyebrow">04 · QUOTE CALCULATOR</span>
       <h2>온라인 견적 계산기 — 추가 항목을 고르면 합계가 나옵니다</h2>
-      <p>기본 <b>TIER 02 전용 API 풀스택(2전략 + 1증권사 · VAT 포함 11,000,000원)</b> 위에 추가 전략·증권사·유상 추가기능을 골라 보세요. 합계·요약이 자동으로 만들어지고, <b>표준 견적서 구글폼(내용 미리 채움)</b>으로 바로 이어집니다.</p>
+      <p>기본 <b>TIER 02 전용 API 풀스택(2전략 + 1증권사 · VAT 포함 11,000,000원)</b> 위에 추가 전략·증권사·유상 추가기능을 골라 보세요. 합계·요약이 자동으로 만들어지고, <b>[접수하기]</b>를 누르면 이 화면에서 바로 접수됩니다.</p>
     </div>
 
     <form class="formcard" id="quoteForm" autocomplete="off" novalidate>
@@ -314,15 +314,23 @@
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="btnOpenQuote">표준 견적서 폼 열기 (내용 미리 채움) →</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitQuote">표준 견적서 접수하기 →</button>
         <button type="button" class="btn btn-ghost" id="btnCopyQuote">견적 요약 복사하기</button>
         <a class="btn btn-ghost" href="spec.html">전략기술서 작성 →</a>
         <a class="btn btn-ghost" href="agreement.html">용역계약서 (NDA) 보기 →</a>
       </div>
       <p class="err" id="quoteErr"></p>
+      <div class="receipt" id="quoteDone" role="status" aria-live="polite" hidden>
+        <span class="rc-ic" aria-hidden="true">✓</span>
+        <div>
+          <b>접수 완료 — 온라인 표준 견적서가 정상 접수되었습니다.</b>
+          <p>남겨 주신 연락처로 24시간 안에 회신드립니다. 접수 내용은 아래 견적 요약에서 다시 확인하실 수 있습니다.</p>
+          <p class="rc-meta" id="quoteDoneMeta"></p>
+        </div>
+      </div>
 
       <div class="summary">
-        <label for="quoteSummary" class="hint" style="display:block;margin-bottom:6px">견적 요약 (자동 생성 · 복사해서 폼·이메일·메신저로 보낼 수 있습니다)</label>
+        <label for="quoteSummary" class="hint" style="display:block;margin-bottom:6px">견적 요약 (자동 생성 · 복사해서 이메일·메신저로 보낼 수 있습니다)</label>
         <textarea id="quoteSummary" readonly></textarea>
       </div>
     </form>
@@ -352,13 +360,20 @@
   function chk(id) { var el = $(id); return !!(el && el.checked); }
 
   var MENU = [
-    { id: 'twap', label: '고급 분할주문 (TWAP / VWAP / 아이스버그)', supply: 1000000, from: false },
-    { id: 'greeks', label: '그릭스 자동헤지 · 포트폴리오 리밸런싱', supply: 1500000, from: true },
-    { id: 'tickdb', label: '틱 단위 시세 DB 저장 & 리플레이 검증', supply: 1000000, from: false },
-    { id: 'audit', label: '법인 감사 로그', supply: 500000, from: false },
-    { id: 'multiacct', label: '다계좌 분리 라우팅', supply: 300000, from: false, count: true },
-    { id: 'nightvps', label: '24시간 해외·야간 세션 + VPS 자동복구 세팅 (서버 실비 별도)', supply: 400000, from: false },
-    { id: 'pdf', label: '일간·월간 PDF 결산 리포트 자동 발송', supply: 300000, from: false }
+    { id: 'twap', label: '고급 분할주문 (TWAP / VWAP / 아이스버그)', supply: 1000000, from: false,
+      formValue: '고급 분할주문 — TWAP / VWAP / 아이스버그 (+110만 원 · VAT 포함)' },
+    { id: 'greeks', label: '그릭스 자동헤지 · 포트폴리오 리밸런싱', supply: 1500000, from: true,
+      formValue: '그릭스 자동헤지 · 포트폴리오 리밸런싱 (+165만 원~ · VAT 포함)' },
+    { id: 'tickdb', label: '틱 단위 시세 DB 저장 & 리플레이 검증', supply: 1000000, from: false,
+      formValue: '틱 단위 시세 DB 저장 & 리플레이 검증 (+110만 원 · VAT 포함)' },
+    { id: 'audit', label: '법인 감사 로그', supply: 500000, from: false,
+      formValue: '법인 감사 로그 (+55만 원 · VAT 포함)' },
+    { id: 'multiacct', label: '다계좌 분리 라우팅', supply: 300000, from: false, count: true,
+      formValue: '다계좌 분리 라우팅 (계좌당 +33만 원 · VAT 포함)' },
+    { id: 'nightvps', label: '24시간 해외·야간 세션 + VPS 자동복구 세팅 (서버 실비 별도)', supply: 400000, from: false,
+      formValue: '24시간 해외·야간 세션 + VPS 자동복구 세팅 (+44만 원 · VAT 포함 · 서버 실비 별도)' },
+    { id: 'pdf', label: '일간·월간 PDF 결산 리포트 자동 발송', supply: 300000, from: false,
+      formValue: '일간·월간 PDF 결산 리포트 자동 발송 (+33만 원 · VAT 포함)' }
   ];
 
   function rows() {
@@ -459,11 +474,12 @@
     if (chk('q_onsite')) out.push(F.opt.addons.onsite);
     if (chk('q_rush')) out.push(F.opt.addons.rush);
     if (chk('q_maint')) out.push(F.opt.addons.maint);
+    MENU.forEach(function (m) { if (chk('q_' + m.id)) out.push(m.formValue); });
     if (!out.length) out.push(F.opt.addons.none);
     return out;
   }
 
-  function buildUrl() {
+  function buildPairs() {
     var t = totals(), p = payOpt();
     var etcLines = [];
     var menuSel = [];
@@ -478,7 +494,7 @@
     if (chk('q_maint')) etcLines.push('월간 정기 유지보수 (T2 월 50~80만 원 · VAT 별도)');
     etcLines.push('합계: 공급가 ' + A.fmt(t.supply) + '원 + 부가세 ' + A.fmt(t.vat) + '원 = ' + A.fmt(t.total) + '원 (VAT 포함)');
     if ($('q_etc').value.trim()) etcLines.push('기타: ' + $('q_etc').value.trim());
-    var pairs = [
+    return [
       [F.e.name, $('q_name').value.trim()],
       [F.e.contact, $('q_contact').value.trim()],
       [F.e.pay, p.label],
@@ -486,13 +502,13 @@
       [F.e.approve, chk('q_agree') ? F.opt.approve[0] : ''],
       [F.e.etc, etcLines.join('\n')]
     ];
-    return A.prefill(F.view, pairs);
   }
 
   function validate() {
     var errs = [];
     if (!$('q_name').value.trim()) errs.push('의뢰인 성명(법인명)을 입력해 주세요.');
     if (!$('q_contact').value.trim()) errs.push('연락처를 입력해 주세요.');
+    if (!chk('q_agree')) errs.push('견적 내용 확인 및 승인(전자 동의)을 체크해 주세요.');
     return errs;
   }
 
@@ -505,11 +521,29 @@
       navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) {} });
     } else { try { document.execCommand('copy'); done(); } catch (e) {} }
   });
-  $('btnOpenQuote').addEventListener('click', function () {
-    var errs = validate(), errEl = $('quoteErr');
-    if (errs.length) { errEl.textContent = '※ ' + errs.join(' / '); errEl.classList.add('on'); errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    errEl.classList.remove('on');
-    window.open(buildUrl(), '_blank', 'noopener');
+  var quoteBusy = false;
+  $('btnSubmitQuote').addEventListener('click', function () {
+    if (quoteBusy) return;
+    var errs = validate(), errEl = $('quoteErr'), doneEl = $('quoteDone');
+    if (errs.length) {
+      errEl.textContent = '※ ' + errs.join(' / '); errEl.classList.add('on'); doneEl.hidden = true;
+      errEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return;
+    }
+    errEl.classList.remove('on'); doneEl.hidden = true;
+    var btn = this, label = btn.textContent;
+    quoteBusy = true; btn.disabled = true; btn.textContent = '접수 중…';
+    A.submit('quote', buildPairs()).then(function () {
+      $('quoteDoneMeta').textContent = '접수 시각 ' + A.stamp() + ' · 의뢰인 ' + ($('q_name').value.trim() || '-') + ' · 연락처 ' + ($('q_contact').value.trim() || '-');
+      doneEl.hidden = false;
+      doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      toast('표준 견적서가 접수되었습니다.');
+    }, function () {
+      errEl.textContent = '※ 접수 전송에 실패했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+      errEl.classList.add('on');
+      errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }).then(function () {
+      quoteBusy = false; btn.disabled = false; btn.textContent = label;
+    });
   });
 
   render();

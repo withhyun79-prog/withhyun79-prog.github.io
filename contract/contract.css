@@ -230,6 +230,15 @@ header.c-top{
 .live{font-family:var(--mono);font-size:12.6px;font-weight:700;color:var(--gold-bright)}
 .err{color:#ff9d9d;font-size:12.2px;line-height:1.6;margin-top:6px;display:none}
 .err.on{display:block}
+.receipt{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:15px 17px;border-radius:14px;
+  border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+.receipt[hidden]{display:none}
+.receipt .rc-ic{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(61,220,151,.18);
+  color:var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;font-weight:800}
+.receipt b{display:block;color:var(--green);font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.5}
+.receipt p{margin-top:4px;font-size:12.6px;color:var(--ink-soft);line-height:1.65}
+.receipt .rc-meta{font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:.01em}
+.btn[disabled]{opacity:.65;cursor:default;transform:none}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;
   background:#0c2030;border:1px solid #2d6288;color:#cfe9ff;padding:10px 18px;border-radius:999px;

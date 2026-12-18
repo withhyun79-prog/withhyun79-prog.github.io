@@ -31,7 +31,7 @@
       <a href="quote.html">표준 견적서</a>
       <a href="agreement.html">용역계약서 (NDA)</a>
     </nav>
-    <a class="c-home" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 문의</a>
+    <a class="c-home" href="../#consultForm">상담 문의</a>
   </div>
 </header>
 
@@ -43,7 +43,7 @@
     <h1>온라인 전략기술서<span class="line2">표로 먼저 확인하고, 그대로 접수합니다.</span></h1>
     <p class="lead">
       자동매매 개발 견적과 용역계약서 작성을 위한 사전 요구사항입니다. <strong>5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장 지원 매트릭스 · 기본 포함 범위와 추가 옵션 단가</strong>를
-      한 화면에서 확인하고, 아래 작성란을 채워 <strong>요약 복사 또는 온라인 전략기술서 폼(내용 미리 채움)</strong>으로 제출하세요.
+      한 화면에서 확인하고, 아래 작성란을 채워 <strong>[접수하기] 버튼으로 이 화면에서 바로 제출</strong>하세요. 제출하신 내용은 그대로 접수되며 남겨 주신 연락처로 24시간 안에 회신드립니다.
     </p>
     <div class="pills">
       <span class="pill">TIER 02 · 기본 2전략 + 1증권사</span>
@@ -66,7 +66,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">01 · ASSETS &amp; STRATEGIES</span>
-      <h2>5대 자산군 · 10전략 (A1~A10) — 고객 많은 순</h2>
+      <h2>5대 자산군 · 10전략 (A1~A10)</h2>
       <p>실전에서 검증해 둔 <b>대표 레퍼런스 모델</b>입니다. 아래 전략은 출발점이며, 고객 고유의 매매 로직·지표·다계좌 구조도 1:1 맞춤 설계·구현합니다.
         자산군 순서는 <b>국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소</b>입니다.</p>
     </div>
@@ -78,7 +78,7 @@
           <tr><th class="c">코드</th><th>전략명 · 대상 · 주기</th><th>지원 증권사 · 거래소</th></tr>
         </thead>
         <tbody>
-          <tr class="grp"><td colspan="3">① 국내주식 <small>고객 비중 1순위 · A1–A2 · 한투 · 키움 · 교보 · DB · 유안타</small></td></tr>
+          <tr class="grp"><td colspan="3">① 국내주식 <small>A1–A2 · 한투 · 키움 · 교보 · DB · 유안타</small></td></tr>
           <tr><td class="code">A1</td><td><b>국내주식 일목 + 거래량 변동성 돌파</b><small>코스피·코스닥 · 일봉 지표 + 장중 신호 · 최대 5종목 · 하락 레짐 현금 대기</small></td><td>한투 · 키움 · 교보 · DB · 유안타</td></tr>
           <tr><td class="code">A2</td><td><b>국내주식 20/55일 신고가 스윙 추세추종</b><small>코스피·코스닥 · 일봉 · 수일~수주 보유 · ATR 역가중 분산</small></td><td>한투 · 키움 · 교보 · DB · 유안타</td></tr>
 
@@ -274,7 +274,7 @@
     <div class="sec-head">
       <span class="eyebrow">04 · WRITE ONLINE</span>
       <h2>온라인 전략기술서 작성</h2>
-      <p>아래 항목을 채우면 <b>요약이 자동으로 만들어집니다.</b> 요약을 복사해 전략기술서 폼·이메일·메신저로 보내거나, <b>전략기술서 구글폼(내용 미리 채워진 상태)</b>을 열어 제출하세요.</p>
+      <p>아래 항목을 채우면 <b>요약이 자동으로 만들어집니다.</b> 작성을 마치고 <b>[접수하기]</b>를 누르면 이 화면에서 바로 접수 완료됩니다. 요약을 복사해 이메일·메신저로 보내실 수도 있습니다.</p>
     </div>
 
     <form class="formcard" id="specForm" autocomplete="off" novalidate>
@@ -411,19 +411,27 @@
       </div>
 
       <div class="note">
-        <b>안전 안내</b> — 계좌번호·비밀번호·공동인증서·API 시크릿 키는 이 양식과 구글폼 어디에도 입력하지 마세요. 앱키는 설치 후 고객님 PC 설정 화면에서 직접 입력하며, 개발자는 수령·보관하지 않습니다.
+        <b>안전 안내</b> — 계좌번호·비밀번호·공동인증서·API 시크릿 키는 이 양식 어디에도 입력하지 마세요. 앱키는 설치 후 고객님 PC 설정 화면에서 직접 입력하며, 개발자는 수령·보관하지 않습니다.
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="btnOpenForm">전략기술서 구글폼 열기 (내용 미리 채움) →</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitSpec">전략기술서 접수하기 →</button>
         <button type="button" class="btn btn-ghost" id="btnCopy">요약 복사하기</button>
         <a class="btn btn-ghost" href="quote.html">표준 견적서 보기 →</a>
-        <a class="btn btn-ghost" id="lnkConsult" href="https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/viewform" target="_blank" rel="noopener">상담 신청 폼으로 문의</a>
+        <a class="btn btn-ghost" id="lnkConsult" href="../#consultForm">상담 신청으로 문의</a>
       </div>
       <p class="err" id="specErr"></p>
+      <div class="receipt" id="specDone" role="status" aria-live="polite" hidden>
+        <span class="rc-ic" aria-hidden="true">✓</span>
+        <div>
+          <b>접수 완료 — 온라인 전략기술서가 정상 접수되었습니다.</b>
+          <p>남겨 주신 연락처로 24시간 안에 회신드립니다. 접수 내용은 아래 요약에서 다시 확인하실 수 있습니다.</p>
+          <p class="rc-meta" id="specDoneMeta"></p>
+        </div>
+      </div>
 
       <div class="summary">
-        <label for="summaryText" class="hint" style="display:block;margin-bottom:6px">전략기술서 요약 (자동 생성 · 복사해서 폼·이메일·메신저로 보낼 수 있습니다)</label>
+        <label for="summaryText" class="hint" style="display:block;margin-bottom:6px">전략기술서 요약 (자동 생성 · 복사해서 이메일·메신저로 보낼 수 있습니다)</label>
         <textarea id="summaryText" readonly></textarea>
       </div>
     </form>
@@ -632,6 +640,10 @@
     if (bc.rest) out.push('추가 증권사 — REST (+110만 원 · VAT 포함)');
     if (bc.ocx) out.push('추가 증권사 — OCX (+165만 원 · VAT 포함)');
     if (bc.newb) out.push('추가 증권사 — 신규 (+220만 원~ · VAT 포함)');
+    menuSelected().forEach(function (id) {
+      var m = A.MENU_ADDONS.filter(function (x) { return x.id === id; })[0];
+      if (m && m.formValue) out.push(m.formValue);
+    });
     return out;
   }
 
@@ -729,7 +741,7 @@
     return arr.join('\n');
   }
 
-  function buildFormUrl() {
+  function buildPairs() {
     var codes = selectedValues('strategy');
     var pairs = [];
     pairs.push([F.e.name, $('f_name').value.trim()]);
@@ -748,7 +760,7 @@
     pairs.push([F.e.due, $('f_due').value.trim()]);
     pairs.push([F.e.pay, payOption()]);
     pairs.push([F.e.etc, etcFieldText()]);
-    return A.prefill(F.view, pairs);
+    return pairs;
   }
 
   function validate() {
@@ -777,12 +789,6 @@
     var est = estimate();
     $('estLine').textContent = '예상 금액: ' + est.text;
     $('summaryText').value = buildSummary();
-    var lnk = $('lnkConsult');
-    if (lnk) lnk.href = A.prefill(A.FORMS.consult.view, [
-      [A.FORMS.consult.e.name, $('f_name').value.trim()],
-      [A.FORMS.consult.e.contact, $('f_contact').value.trim()],
-      [A.FORMS.consult.e.stage, A.FORMS.consult.opt.stage[stage()] || '']
-    ]);
   }
 
   /* ---------- events ---------- */
@@ -809,17 +815,34 @@
     } else { try { document.execCommand('copy'); done(); } catch (e) {} }
   });
 
-  $('btnOpenForm').addEventListener('click', function () {
+  var specBusy = false;
+  $('btnSubmitSpec').addEventListener('click', function () {
+    if (specBusy) return;
     var errs = validate();
-    var errEl = $('specErr');
+    var errEl = $('specErr'), doneEl = $('specDone');
     if (errs.length) {
       errEl.textContent = '※ ' + errs.slice(0, 4).join(' / ') + (errs.length > 4 ? ' 외 ' + (errs.length - 4) + '건' : '');
       errEl.classList.add('on');
+      doneEl.hidden = true;
       errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
     errEl.classList.remove('on');
-    window.open(buildFormUrl(), '_blank', 'noopener');
+    doneEl.hidden = true;
+    var btn = this, label = btn.textContent;
+    specBusy = true; btn.disabled = true; btn.textContent = '접수 중…';
+    A.submit('spec', buildPairs()).then(function () {
+      $('specDoneMeta').textContent = '접수 시각 ' + A.stamp() + ' · 의뢰인 ' + ($('f_name').value.trim() || '-') + ' · 연락처 ' + ($('f_contact').value.trim() || '-');
+      doneEl.hidden = false;
+      doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      toast('전략기술서가 접수되었습니다.');
+    }, function () {
+      errEl.textContent = '※ 접수 전송에 실패했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+      errEl.classList.add('on');
+      errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }).then(function () {
+      specBusy = false; btn.disabled = false; btn.textContent = label;
+    });
   });
 
   update();
