@@ -353,16 +353,16 @@
       </div>
 
       <div class="fsec">
-        <h3><span class="n">5</span> 구축 전략 선택 (A1~A10)</h3>
-        <div class="fsec-hint">레퍼런스 전략을 고르면 아래 <b>⑥ 전략 상세</b> 입력란이 전략별로 열립니다. 기본 포함은 <b>2전략</b>(TIER 02)이고, 3전략부터 1종당 <b>+110만 원~(VAT 포함)</b>이 가산됩니다.</div>
+        <h3><span class="n">5</span> 구축 전략 선택 <small>신규 맞춤 전략 우선 · A1~A10은 기존 레퍼런스(선택사항)</small></h3>
+        <div class="fsec-hint">신규 맞춤 전략을 추가하거나, 기존 검증된 레퍼런스(A1~A10) 중 참고할 전략을 고르세요. <b>✨ 신규 맞춤 전략 직접 의뢰</b>를 누르면 신규 전략이 1개씩 추가됩니다. 기본 포함은 <b>2전략</b>(TIER 02)이고, 총 전략(신규 맞춤 + 기존 레퍼런스) 기준 3전략부터 1종당 <b>+110만 원~(VAT 포함)</b>이 가산됩니다.</div>
         <div class="checks strat-grid" id="stratChecks"></div>
         <div class="hint" id="stratCount" style="margin-top:8px"></div>
       </div>
 
       <div class="fsec">
-        <h3><span class="n">6</span> 전략 상세 — ①~⑦ 항목</h3>
-        <div class="fsec-hint">전략 하나를 아래 7개 항목으로 나누어 적습니다. 빈 칸이 있으면 개발 착수 전에 확인 질문으로 돌아옵니다. * 표시는 필수입니다.</div>
-        <div id="detailWrap" class="detail-wrap"><div class="empty-note">⑤번에서 전략을 선택하면 이곳에 전략별 ①~⑦ 상세 입력란이 열립니다.</div></div>
+        <h3><span class="n">6</span> 전략 상세 — 신규 맞춤 전략 · 레퍼런스 커스터마이징 <small>신규 맞춤 전략 #1 기본 열림 · 미확정은 체크로 건너뛰기</small></h3>
+        <div class="fsec-hint">신규 맞춤 전략은 <b>전략 이름·대상 시장·로직 형태/자료 출처</b>와 <b>①~⑦ 핵심 항목</b>을 적습니다. 아직 정해지지 않은 항목은 <b>[아직 미확정 · 상담 시 함께 설계]</b>를 체크하면 빈 칸 부담 없이 바로 넘어갈 수 있습니다. ⑤번에서 기존 레퍼런스(A1~A10)를 고른 경우에도 아래에 커스터마이징 상세 입력란이 함께 열립니다. * 표시는 필수입니다.</div>
+        <div id="detailWrap" class="detail-wrap"><div class="empty-note">신규 맞춤 전략을 추가하거나 ⑤번에서 기존 레퍼런스를 선택하면 이곳에 전략별 상세 입력란이 열립니다.</div></div>
       </div>
 
       <div class="fsec">
@@ -485,7 +485,7 @@
   }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
 
-  /* ---------- strategies ---------- */
+  /* ---------- strategies (신규 맞춤 전략 중심 + 기존 레퍼런스 A1~A10) ---------- */
   var stratWrap = $('stratChecks');
   A.STRATEGIES.forEach(function (s) {
     var lab = document.createElement('label');
@@ -493,6 +493,40 @@
     lab.innerHTML = '<input type="checkbox" name="strategy" value="' + s.code + '"><span><b>' + s.code + ' · ' + s.name + '</b><small>' + s.assetName + ' · ' + s.sub + '</small></span>';
     stratWrap.appendChild(lab);
   });
+  var addStratBtn = document.createElement('button');
+  addStratBtn.type = 'button';
+  addStratBtn.className = 'new-strat-add';
+  addStratBtn.id = 'btnAddNewStrat';
+  addStratBtn.innerHTML = '<span class="ns-ic" aria-hidden="true">✨</span><span class="ns-txt"><b>신규 맞춤 전략 직접 의뢰 <span class="plus">+ 추가</span></b><small>고객만의 전략을 1:1 설계 · 현재 추가된 신규 전략 <b id="newStratCount">0</b>개 · 클릭하면 1개 추가</small></span>';
+  stratWrap.appendChild(addStratBtn);
+
+  var NEW_MARKETS = ['국내주식', '해외주식', '국내파생', '해외파생', '코인거래소', '기타'];
+  var NEW_SOURCES = ['말로 설명(직접 작성)', '트레이딩뷰(Pine)', '예스트레이더', '키움 조건식', '기존 코드·엑셀 있음'];
+  var NEW_FIELDS = [
+    { key: 'n1', no: '①', label: '진입 조건 (지표·수치·신호 확정 기준)', ph: '예: 5분봉 완성 기준, 일목 전환선 > 기준선, 거래량 20봉 평균 2배 돌파 시 매수' },
+    { key: 'n2', no: '②', label: '청산 / 손익절 (익절·분할청산·손절·트레일링·시간청산)', ph: '예: +1.5% 도달 시 50% 지정가 익절, -0.8% 손절, ATR 2.5배 트레일링, 14:50 일괄청산' },
+    { key: 'n3', no: '③', label: '자금 / 수량 (1회 주문 수량·투입 비중·손실한도)', ph: '예: 종목당 총자산 20% 이내, 1회 1계약, 일일 손실 -2% 도달 시 당일 중단' },
+    { key: 'n4', no: '④', label: '시간 / 필터 (운용 시간대·봉주기·진입 마감 시각)', ph: '예: 08:45~09:00 레인지 측정, 14:50 신규 진입 마감, 5분봉' },
+    { key: 'n5', no: '⑤', label: '종목 / 유니버스 (대상 종목·선정 기준)', ph: '예: 코스피200 구성종목 중 거래대금 상위 50종목 / SPY·QQQ·XLK 등' },
+    { key: 'n6', no: '⑥', label: '예외처리 (중복주문 차단·급락·장애 등 리스크 필터)', ph: '예: 동일 방향 중복 진입 금지, 하락 레짐 시 현금 대기, 체결 지연 시 재주문 금지' },
+    { key: 'n7', no: '⑦', label: '참고 링크 / 파일 (보유 코드·수식 문서·참고 자료)', ph: '예: 트레이딩뷰 스크립트 이름, 엑셀 파일 종류, 참고 링크 (※ API 키·계좌 비밀번호 금지)', span2: true, text: true }
+  ];
+
+  var newStrats = [], newSeq = 0;
+  function addNewStrat() {
+    newSeq++;
+    newStrats.push({ id: newSeq, name: '', market: '', source: '', n1: '', n2: '', n3: '', n4: '', n5: '', n6: '', n7: '', undecided: false });
+  }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function selectOpts(list, cur, placeholder) {
+    var h = '<option value="">' + placeholder + '</option>';
+    list.forEach(function (v) { h += '<option value="' + esc(v) + '"' + (cur === v ? ' selected' : '') + '>' + esc(v) + '</option>'; });
+    return h;
+  }
 
   var DETAIL_FIELDS = [
     { key: 'd1', no: '①', label: '대상 종목 및 1회 주문 수량 · 투자금 한도', ph: '예: [코스피200 미니선물] 최근월물 1계약(최대 2매), 총 투입자금 20% 이내' },
@@ -503,44 +537,119 @@
     { key: 'd6', no: '⑥', label: '예외·리스크 필터 (하락장 대기 · 일일 손실한도 · 중복차단)', ph: '예: 하락 레짐 시 전량 청산·현금 대기, 일일 -2% 중단, 동일 방향 중복 진입 금지' }
   ];
 
-  function renderDetails() {
-    var codes = selectedValues('strategy');
+  function syncNewFromDom() {
     var wrap = $('detailWrap');
-    if (!codes.length) {
-      wrap.innerHTML = '<div class="empty-note">⑤번에서 전략을 선택하면 이곳에 전략별 ①~⑦ 상세 입력란이 열립니다.</div>';
-      return;
-    }
-    var prev = {};
-    wrap.querySelectorAll('[data-dkey]').forEach(function (el) { prev[el.getAttribute('data-dkey')] = el.value; });
-    wrap.innerHTML = '';
-    codes.forEach(function (code, idx) {
-      var s = A.STRATEGIES.filter(function (x) { return x.code === code; })[0];
-      var box = document.createElement('div');
-      box.className = 'strat-detail';
-      box.setAttribute('data-code', code);
-      var html = '<h4><span class="code">' + code + '</span>' + s.name + ' <small>· ' + s.assetName + '</small></h4><div class="fgrid">';
-      DETAIL_FIELDS.forEach(function (f) {
-        var k = code + ':' + f.key;
-        html += '<div class="field' + (f.key === 'd1' || f.key === 'd3' || f.key === 'd6' ? '' : '') + '"><label for="in_' + code + '_' + f.key + '">' + f.no + ' ' + f.label + ' <span class="req">*</span></label>' +
-          '<textarea id="in_' + code + '_' + f.key + '" data-dkey="' + k + '" data-field="' + f.key + '" placeholder="' + f.ph + '"></textarea></div>';
-      });
-      html += '<div class="field"><label for="in_' + code + '_d7">⑦ 기존 보유 자료 여부 (파인스크립트·엑셀·수식 문서 등) <span class="opt">(선택)</span></label>' +
-        '<input type="text" id="in_' + code + '_d7" data-dkey="' + code + ':d7" data-field="d7" placeholder="보유 중인 코드·문서 종류만 적어 주세요 (※ API 키·계좌 비밀번호 금지)"></div>';
-      html += '</div>';
-      box.innerHTML = html;
-      wrap.appendChild(box);
-      box.querySelectorAll('[data-dkey]').forEach(function (el) { if (prev[el.getAttribute('data-dkey')] != null) el.value = prev[el.getAttribute('data-dkey')]; });
+    if (!wrap) return;
+    wrap.querySelectorAll('[data-nkey]').forEach(function (el) {
+      var parts = el.getAttribute('data-nkey').split(':');
+      var s = null;
+      for (var i = 0; i < newStrats.length; i++) if (String(newStrats[i].id) === parts[0]) { s = newStrats[i]; break; }
+      if (!s) return;
+      s[parts[1]] = el.type === 'checkbox' ? el.checked : el.value;
     });
   }
 
-  function detailValue(fieldKey) {
+  function buildNewCard(s) {
+    var n = newStrats.indexOf(s) + 1, id = s.id;
+    var html = '';
+    html += '<div class="ns-head"><h4><span class="code new">신규 #' + n + '</span><span>신규 맞춤 전략 #' + n + '</span> <small>· 고객만의 전략을 1:1 설계</small></h4>' +
+      '<button type="button" class="ns-del" data-del="' + id + '" aria-label="신규 맞춤 전략 #' + n + ' 삭제" title="이 전략 삭제">✕ 삭제</button></div>';
+    html += '<div class="fgrid three">';
+    html += '<div class="field"><label for="ns_name_' + id + '">전략 이름 / 별칭 <span class="req">*</span></label><input type="text" id="ns_name_' + id + '" data-nkey="' + id + ':name" value="' + esc(s.name) + '" placeholder="예: 내 코스피 수급 돌파 / 모닝 갭 전략"></div>';
+    html += '<div class="field"><label for="ns_market_' + id + '">대상 시장 <span class="req">*</span></label><select id="ns_market_' + id + '" data-nkey="' + id + ':market">' + selectOpts(NEW_MARKETS, s.market, '시장을 선택하세요') + '</select></div>';
+    html += '<div class="field"><label for="ns_source_' + id + '">로직 형태 / 자료 출처 <span class="req">*</span></label><select id="ns_source_' + id + '" data-nkey="' + id + ':source">' + selectOpts(NEW_SOURCES, s.source, '자료 형태를 선택하세요') + '</select></div>';
+    html += '</div>';
+    html += '<label class="ns-undecided"><input type="checkbox" id="ns_undecided_' + id + '" data-nkey="' + id + ':undecided"' + (s.undecided ? ' checked' : '') + '><span><b>아직 미확정 · 상담 시 함께 설계</b><small>체크하면 위 이름·시장·자료와 아래 ①~⑦을 비워 둔 채로 바로 넘어갈 수 있습니다. 상담에서 함께 구체화합니다.</small></span></label>';
+    html += '<div class="fgrid ns-fields">';
+    NEW_FIELDS.forEach(function (f) {
+      var mark = f.key === 'n7' ? ' <span class="opt">(선택)</span>' : ' <span class="req">*</span>';
+      var fid = 'ns_' + f.key + '_' + id;
+      var val = esc(s[f.key]);
+      html += '<div class="field' + (f.span2 ? ' span2' : '') + '"><label for="' + fid + '">' + f.no + ' ' + f.label + mark + '</label>';
+      if (f.text) html += '<input type="text" id="' + fid + '" data-nkey="' + id + ':' + f.key + '" value="' + val + '" placeholder="' + f.ph + '">';
+      else html += '<textarea id="' + fid + '" data-nkey="' + id + ':' + f.key + '" placeholder="' + f.ph + '">' + val + '</textarea>';
+      html += '</div>';
+    });
+    html += '</div>';
+    var box = document.createElement('div');
+    box.className = 'strat-detail new-strat' + (s.undecided ? ' undecided' : '');
+    box.setAttribute('data-nid', id);
+    box.innerHTML = html;
+    return box;
+  }
+
+  function buildRefCard(code, prev) {
+    var s = A.STRATEGIES.filter(function (x) { return x.code === code; })[0];
+    if (!s) return null;
+    var box = document.createElement('div');
+    box.className = 'strat-detail';
+    box.setAttribute('data-code', code);
+    var html = '<h4><span class="code">' + code + '</span>' + s.name + ' <small>· ' + s.assetName + ' · 기존 레퍼런스 커스터마이징</small></h4><div class="fgrid">';
+    DETAIL_FIELDS.forEach(function (f) {
+      var k = code + ':' + f.key;
+      html += '<div class="field"><label for="in_' + code + '_' + f.key + '">' + f.no + ' ' + f.label + ' <span class="req">*</span></label>' +
+        '<textarea id="in_' + code + '_' + f.key + '" data-dkey="' + k + '" data-field="' + f.key + '" placeholder="' + f.ph + '"></textarea></div>';
+    });
+    html += '<div class="field"><label for="in_' + code + '_d7">⑦ 기존 보유 자료 여부 (파인스크립트·엑셀·수식 문서 등) <span class="opt">(선택)</span></label>' +
+      '<input type="text" id="in_' + code + '_d7" data-dkey="' + code + ':d7" data-field="d7" placeholder="보유 중인 코드·문서 종류만 적어 주세요 (※ API 키·계좌 비밀번호 금지)"></div>';
+    html += '</div>';
+    box.innerHTML = html;
+    box.querySelectorAll('[data-dkey]').forEach(function (el) {
+      var k2 = el.getAttribute('data-dkey');
+      if (prev[k2] != null) el.value = prev[k2];
+    });
+    return box;
+  }
+
+  function renderDetails() {
+    syncNewFromDom();
+    var wrap = $('detailWrap');
+    var prevA = {};
+    wrap.querySelectorAll('[data-dkey]').forEach(function (el) { prevA[el.getAttribute('data-dkey')] = el.value; });
     var codes = selectedValues('strategy');
+    wrap.innerHTML = '';
+    if (!newStrats.length && !codes.length) {
+      wrap.innerHTML = '<div class="empty-note">신규 맞춤 전략을 추가하거나 ⑤번에서 기존 레퍼런스(A1~A10)를 선택하면 이곳에 전략별 상세 입력란이 열립니다.</div>';
+      return;
+    }
+    newStrats.forEach(function (s) { wrap.appendChild(buildNewCard(s)); });
+    codes.forEach(function (code) { var b = buildRefCard(code, prevA); if (b) wrap.appendChild(b); });
+  }
+
+  function newFieldOf(fieldKey) { return NEW_FIELDS[parseInt(fieldKey.slice(1), 10) - 1]; }
+  function newMetaLine(s) {
+    return '이름: ' + ((s.name || '').trim() || '(미정)') + ' · 대상 시장: ' + (s.market || '(미선택)') + ' · 로직 형태/자료 출처: ' + (s.source || '(미선택)') + (s.undecided ? ' · ★ 아직 미확정(상담 시 함께 설계)' : '');
+  }
+  function newDetailValue(fieldKey) {
     var parts = [];
-    codes.forEach(function (code) {
+    var f = newFieldOf(fieldKey);
+    if (!f) return '';
+    newStrats.forEach(function (s, i) {
+      var tag = '[신규 맞춤 전략 #' + (i + 1) + '] ';
+      var v = (s[f.key] || '').trim();
+      if (fieldKey === 'd7') {
+        parts.push(tag + newMetaLine(s) + ' · ⑦ 참고 링크/파일: ' + (v || (s.undecided ? '아직 미확정 · 상담 시 함께 설계' : '(없음)')));
+      } else if (s.undecided && !v) {
+        parts.push(tag + f.no + ' ' + f.label + ': 아직 미확정 · 상담 시 함께 설계');
+      } else {
+        parts.push(tag + f.no + ' ' + f.label + ': ' + (v || '(미입력)'));
+      }
+    });
+    return parts.join('\n');
+  }
+  function refDetailValue(fieldKey) {
+    var parts = [];
+    selectedValues('strategy').forEach(function (code) {
       var el = document.querySelector('[data-dkey="' + code + ':' + fieldKey + '"]');
       var v = el ? el.value.trim() : '';
       if (v) parts.push('[' + code + '] ' + v);
     });
+    return parts.join('\n');
+  }
+  function detailValue(fieldKey) {
+    var parts = [], nv = newDetailValue(fieldKey), rv = refDetailValue(fieldKey);
+    if (nv) parts.push(nv);
+    if (rv) parts.push(rv);
     return parts.join('\n');
   }
 
@@ -578,7 +687,9 @@
   function baseCount() { var st = document.querySelector('input[name="stage"]:checked'); return st && st.value === '2' ? 2 : 1; }
   function stage() { var st = document.querySelector('input[name="stage"]:checked'); return st ? st.value : '2'; }
 
-  function extraStrategyCount() { return Math.max(0, selectedValues('strategy').length - baseCount()); }
+  function newCount() { return newStrats.length; }
+  function totalStrategyCount() { return newStrats.length + selectedValues('strategy').length; }
+  function extraStrategyCount() { return Math.max(0, totalStrategyCount() - baseCount()); }
   function extraBrokerCounts() {
     var vals = selectedValues('broker');
     var extra = vals.slice(1); // 첫 1곳은 기본 포함
@@ -706,9 +817,14 @@
   /* ---------- summary ---------- */
   function buildSummary() {
     var codes = selectedValues('strategy');
-    var stratNames = codes.map(function (c) {
+    var nc = newStrats.length, rc = codes.length, tc = nc + rc;
+    var stratNames = [];
+    newStrats.forEach(function (s, i) {
+      stratNames.push('신규 맞춤 전략 #' + (i + 1) + ' ' + ((s.name || '').trim() || '(이름 미정)') + (s.market ? ' [' + s.market + ']' : '') + (s.undecided ? ' (미확정)' : ''));
+    });
+    codes.forEach(function (c) {
       var s = A.STRATEGIES.filter(function (x) { return x.code === c; })[0];
-      return s ? c + ' ' + s.name : c;
+      stratNames.push(s ? c + ' ' + s.name : c);
     });
     var est = estimate();
     var L = [];
@@ -720,9 +836,16 @@
     L.push('4. 희망 단계: ' + F.opt.stage[stage()]);
     L.push('5. 사용 증권사·거래소: ' + (selectedValues('broker').join(', ') || '(미선택)'));
     L.push('6. 대상 상품군: ' + (selectedValues('product').join(', ') || '(미선택)'));
-    L.push('7. 구축 전략 (' + codes.length + '개): ' + (stratNames.join(' / ') || '(미선택)') +
+    L.push('7. 구축 전략 (총 ' + tc + '개' + (tc ? ' = 신규 맞춤 ' + nc + ' + 기존 레퍼런스 ' + rc : '') + '): ' + (stratNames.join(' / ') || '(미선택)') +
       (stage() === '2' ? ' — TIER 02 기본 2전략 포함' + (extraStrategyCount() > 0 ? ', 초과 ' + extraStrategyCount() + '종 가산' : '') : ''));
-    if (codes.length) {
+    if (tc) {
+      newStrats.forEach(function (s, i) {
+        L.push('   [신규 맞춤 전략 #' + (i + 1) + '] ' + newMetaLine(s));
+        NEW_FIELDS.forEach(function (f) {
+          var v = (s[f.key] || '').trim();
+          L.push('      ' + f.no + ' ' + f.label + ': ' + (v || (s.undecided ? '아직 미확정 · 상담 시 함께 설계' : '(미입력)')));
+        });
+      });
       codes.forEach(function (code) {
         var s = A.STRATEGIES.filter(function (x) { return x.code === code; })[0];
         L.push('   [' + code + '] ' + (s ? s.name : ''));
@@ -735,7 +858,7 @@
         L.push('   ⑦ 보유 자료: ' + ((d7 && d7.value.trim()) || '없음'));
       });
     } else {
-      L.push('   8-1~8-7. 전략 상세: (레퍼런스 전략 미선택 — 상담에서 확정)');
+      L.push('   8-1~8-7. 전략 상세: (전략 미선택 — 상담에서 확정)');
     }
     var addForm = addonLabelsForForm();
     var menuTxt = menuLinesText();
@@ -761,7 +884,7 @@
   }
 
   function buildPairs() {
-    var codes = selectedValues('strategy');
+    var total = totalStrategyCount();
     var pairs = [];
     pairs.push([F.e.name, $('f_name').value.trim()]);
     pairs.push([F.e.contact, $('f_contact').value.trim()]);
@@ -769,9 +892,9 @@
     pairs.push([F.e.stage, F.opt.stage[stage()]]);
     pairs.push([F.e.brokers, selectedValues('broker')]);
     pairs.push([F.e.products, selectedValues('product')]);
-    pairs.push([F.e.count, countOption(codes.length) || countOption(Math.max(codes.length, 1))]);
+    pairs.push([F.e.count, countOption(total) || countOption(Math.max(total, 1))]);
     DETAIL_FIELDS.forEach(function (f) {
-      var v = detailValue(f.key) || (codes.length ? '' : '레퍼런스 전략 미선택 — 상담에서 확정');
+      var v = detailValue(f.key) || (total ? '' : '전략 미선택 — 상담에서 확정');
       pairs.push([F.e[f.key], v]);
     });
     pairs.push([F.e.d7, detailValue('d7') || '없음']);
@@ -788,9 +911,20 @@
     if (!$('f_contact').value.trim()) errs.push('연락처를 입력해 주세요.');
     if (!selectedValues('broker').length) errs.push('사용 증권사 또는 거래소를 1개 이상 선택해 주세요.');
     if (!selectedValues('product').length) errs.push('대상 상품군을 1개 이상 선택해 주세요.');
+    newStrats.forEach(function (s, i) {
+      if (s.undecided) return;
+      var tag = '⑥ 신규 맞춤 전략 #' + (i + 1) + ' ';
+      if (!(s.name || '').trim()) errs.push(tag + '전략 이름(별칭)을 입력해 주세요.');
+      if (!s.market) errs.push(tag + '대상 시장을 선택해 주세요.');
+      if (!s.source) errs.push(tag + '로직 형태/자료 출처를 선택해 주세요.');
+      NEW_FIELDS.forEach(function (f) {
+        if (f.key === 'n7') return;
+        if (!(s[f.key] || '').trim()) errs.push(tag + f.no + ' ' + f.label.split(' (')[0] + ' 항목을 입력해 주세요.');
+      });
+    });
     if (selectedValues('strategy').length) {
       DETAIL_FIELDS.forEach(function (f) {
-        if (!detailValue(f.key)) errs.push('⑥ 전략 상세 ' + f.no + ' 항목을 입력해 주세요.');
+        if (!refDetailValue(f.key)) errs.push('⑥ 기존 레퍼런스 ' + f.no + ' 항목을 입력해 주세요.');
       });
     }
     if (!$('f_due').value.trim()) errs.push('희망 납기일(또는 희망 기간)을 입력해 주세요.');
@@ -800,11 +934,15 @@
   function update() {
     syncBrokerHint();
     var codes = selectedValues('strategy');
+    var nc = newStrats.length, rc = codes.length, tc = nc + rc;
     var bc = baseCount();
+    var badge = $('newStratCount');
+    if (badge) badge.textContent = String(nc);
     var sc = $('stratCount');
-    if (codes.length === 0) sc.textContent = '선택 0전략 — TIER 02 기준 기본 ' + bc + '전략이 포함되어 있습니다.';
-    else if (codes.length <= bc) sc.textContent = '선택 ' + codes.length + '전략 — 기본 ' + bc + '전략에 포함됩니다 (추가 가산 없음).';
-    else sc.textContent = '선택 ' + codes.length + '전략 — 기본 ' + bc + '전략 초과 ' + (codes.length - bc) + '종 × +110만 원~ = 약 +' + A.fmt((codes.length - bc) * 1100000) + '원~ (VAT 포함) 가산.';
+    var breakdown = '신규 맞춤 전략 ' + nc + '개 + 기존 레퍼런스 ' + rc + '개 = 총 ' + tc + '전략';
+    if (tc === 0) sc.textContent = '선택 0전략 — TIER 02 기준 기본 ' + bc + '전략이 포함되어 있습니다.';
+    else if (tc <= bc) sc.textContent = breakdown + ' — 기본 ' + bc + '전략에 포함됩니다 (추가 가산 없음).';
+    else sc.textContent = breakdown + ' — 기본 ' + bc + '전략 초과 ' + (tc - bc) + '종 × +110만 원~ = 약 +' + A.fmt((tc - bc) * 1100000) + '원~ (VAT 포함) 가산.';
     var est = estimate();
     $('estLine').textContent = '예상 금액: ' + est.text;
     $('summaryText').value = buildSummary();
@@ -819,11 +957,52 @@
       var none = $('ad_none'); if (none) none.checked = false;
     }
     if (t && t.name === 'strategy') { onStrategyChange(e); return; }
+    if (t && t.hasAttribute && t.hasAttribute('data-nkey')) {
+      syncNewFromDom();
+      var nk = t.getAttribute('data-nkey');
+      if (/:undecided$/.test(nk)) {
+        var card = t.closest ? t.closest('.new-strat') : null;
+        if (card) card.classList.toggle('undecided', t.checked);
+      }
+      if (/:market$/.test(nk) && t.value) {
+        var map = { '국내주식': '국내주식', '해외주식': '해외주식', '국내파생': '국내파생', '해외파생': '해외파생', '코인거래소': '암호화폐(코인거래소)', '기타': '기타' };
+        var pv = map[t.value];
+        var p = pv && document.querySelector('input[name="product"][value="' + pv + '"]');
+        if (p && !p.checked) p.checked = true;
+      }
+    }
     update();
   });
   $('specForm').addEventListener('input', function (e) {
-    if (e.target && (e.target.name === 'addon' || e.target.name === 'strategy')) return;
+    var t = e.target;
+    if (t && (t.name === 'addon' || t.name === 'strategy')) return;
+    if (t && t.hasAttribute && t.hasAttribute('data-nkey')) syncNewFromDom();
     update();
+  });
+
+  addStratBtn.addEventListener('click', function () {
+    syncNewFromDom();
+    addNewStrat();
+    renderDetails();
+    update();
+    var lastId = newStrats[newStrats.length - 1].id;
+    var box = $('detailWrap').querySelector('.new-strat[data-nid="' + lastId + '"]');
+    if (box) {
+      box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var inp = box.querySelector('input[type="text"]');
+      if (inp) inp.focus({ preventScroll: true });
+    }
+  });
+  $('detailWrap').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-del]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    syncNewFromDom();
+    var id = btn.getAttribute('data-del');
+    newStrats = newStrats.filter(function (s) { return String(s.id) !== String(id); });
+    renderDetails();
+    update();
+    toast('신규 맞춤 전략을 삭제했습니다. (현재 ' + newStrats.length + '개)');
   });
 
   $('btnCopy').addEventListener('click', function () {
@@ -864,6 +1043,8 @@
     });
   });
 
+  addNewStrat();   // 기본: 신규 맞춤 전략 #1 미리 열기
+  renderDetails();
   update();
 })();
 </script>

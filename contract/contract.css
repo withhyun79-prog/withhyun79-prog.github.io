@@ -216,6 +216,59 @@ header.c-top{
 .strat-detail .field textarea{min-height:52px;font-size:12.8px}
 .empty-note{padding:14px 15px;border-radius:12px;border:1px dashed var(--line-soft);font-size:12.4px;color:var(--ink-mute);line-height:1.7}
 
+/* ---------- 신규 맞춤 전략 중심 (2026-12-18 개편) ---------- */
+.strat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.strat-grid .chk{min-width:0}
+.strat-grid .new-strat-add{
+  grid-column:span 2;display:flex;align-items:center;gap:11px;width:100%;height:100%;min-height:76px;
+  padding:11px 14px;border-radius:12px;border:1.5px solid rgba(242,210,122,.78);
+  background:linear-gradient(135deg,rgba(242,210,122,.2),rgba(212,175,55,.07) 55%,rgba(255,255,255,.02));
+  box-shadow:0 0 0 1px rgba(212,175,55,.18) inset,0 10px 26px rgba(212,175,55,.14);
+  color:var(--ink);font:inherit;font-size:12.5px;line-height:1.5;text-align:left;cursor:pointer;transition:.18s;
+}
+.strat-grid .new-strat-add:hover{
+  border-color:var(--gold-bright);transform:translateY(-1px);
+  background:linear-gradient(135deg,rgba(242,210,122,.3),rgba(212,175,55,.11) 55%,rgba(255,255,255,.03));
+}
+.strat-grid .new-strat-add:focus-visible{outline:2px solid rgba(242,210,122,.7);outline-offset:2px}
+.new-strat-add .ns-ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:16px;
+  background:rgba(242,210,122,.18);border:1px solid rgba(242,210,122,.55)}
+.new-strat-add .ns-txt{min-width:0}
+.new-strat-add b{display:block;font-size:13.6px;font-weight:800;color:var(--gold-bright);letter-spacing:-.01em}
+.new-strat-add b .plus{display:inline-block;margin-left:5px;padding:1px 8px;border-radius:999px;font-family:var(--mono);
+  font-size:10.5px;font-weight:800;background:var(--gold-bright);color:#1a1206;vertical-align:1px}
+.new-strat-add small{display:block;margin-top:3px;font-size:11px;color:var(--ink-soft);line-height:1.5}
+.new-strat-add small b{display:inline;font-family:var(--mono);font-size:11.2px;color:var(--gold-bright);font-weight:800}
+@media (max-width:1080px){ .strat-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px){
+  .strat-grid{grid-template-columns:1fr}
+  .strat-grid .new-strat-add{grid-column:auto;min-height:0}
+}
+
+.strat-detail.new-strat{border-color:rgba(212,175,55,.48);background:linear-gradient(180deg,rgba(212,175,55,.08),rgba(4,8,14,.45) 34%)}
+.ns-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ns-head h4{margin-bottom:0;flex:1;min-width:0}
+.strat-detail h4 .code.new{color:#1a1206;background:linear-gradient(135deg,var(--gold-bright),var(--gold));border-color:transparent;font-weight:800;white-space:nowrap;flex:none}
+.ns-del{flex:none;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,107,107,.35);background:rgba(255,107,107,.08);
+  color:#ffa3a3;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.ns-del:hover{border-color:rgba(255,107,107,.75);background:rgba(255,107,107,.18);color:#ffd2d2}
+.ns-undecided{display:flex;align-items:flex-start;gap:9px;margin:11px 0 4px;padding:10px 12px;border-radius:10px;
+  border:1px dashed rgba(212,175,55,.42);background:rgba(212,175,55,.06);cursor:pointer;
+  font-size:12.3px;color:var(--ink-soft);line-height:1.5;transition:.18s}
+.ns-undecided:hover{border-color:rgba(212,175,55,.7)}
+.ns-undecided input{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:var(--gold)}
+.ns-undecided b{color:var(--gold-bright);font-weight:700}
+.ns-undecided small{display:block;font-size:11px;color:var(--ink-mute);margin-top:1px;line-height:1.5}
+.ns-undecided:has(input:checked){border-color:rgba(61,220,151,.55);border-style:solid;background:rgba(61,220,151,.08)}
+.ns-undecided:has(input:checked) b{color:var(--green)}
+.strat-detail.undecided .fgrid .req{display:none}
+.strat-detail.undecided .fgrid{opacity:.55;transition:opacity .18s}
+.strat-detail.undecided .fgrid:focus-within{opacity:1}
+@media (max-width:640px){
+  .ns-head{flex-wrap:wrap}
+  .strat-detail.new-strat{padding:12px 12px 14px}
+}
+
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;
   font:inherit;font-size:13.8px;font-weight:800;cursor:pointer;border:1px solid transparent;transition:.2s;white-space:nowrap}
