@@ -67,9 +67,12 @@
     <div class="sec-head">
       <span class="eyebrow">01 · ASSETS &amp; STRATEGIES</span>
       <h2>5대 자산군 · 10전략 (A1~A10)</h2>
-      <p>실전에서 검증해 둔 <b>대표 레퍼런스 모델</b>입니다. 아래 전략은 출발점이며, 고객 고유의 매매 로직·지표·다계좌 구조도 1:1 맞춤 설계·구현합니다.
-        자산군 순서는 <b>국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소</b>입니다.</p>
+      <p>실전에서 검증해 둔 <b>대표 레퍼런스 모델</b>입니다. 자산군 순서는 <b>국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소</b>이며, 고객 고유의 매매 로직·지표·다계좌 구조도 1:1 맞춤 설계·구현합니다.</p>
     </div>
+
+    <details class="acc" id="ref-strategies">
+      <summary><span class="em" aria-hidden="true">📋</span><span class="lbl">10전략 · 5개 증권사 지원표 참고하기<small>표 1 · A1~A10 대상 시장 · 주기 · 지원 증권사</small></span><span class="arw" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
 
     <div class="tblwrap">
       <div class="tblh"><b>표 1</b><span>5대 자산군 · 10전략 — 대상 시장 · 주기 · 지원 증권사</span></div>
@@ -101,6 +104,9 @@
       </table>
       <p class="tblfoot">※ 위 10종은 대표 레퍼런스 모델이며, 각 증권사·거래소가 공식 API/DMA로 제공하는 서비스 범위·정책 안에서 구현합니다. 전략별 고유 파라미터는 상담·전략기술서에서 확정합니다.</p>
     </div>
+
+      </div>
+    </details>
   </div>
 </section>
 
@@ -110,8 +116,12 @@
     <div class="sec-head">
       <span class="eyebrow">02 · BROKER × MARKET MATRIX</span>
       <h2>5개 증권사 × 4대 시장 지원 매트릭스 (O/X)</h2>
-      <p>증권사·계좌·상품별 지원 범위가 다릅니다. 아래 표는 <b>홈페이지 라이브 가격표·지원표와 동일한 최신 확정 내용</b>이며, 최종 구성은 사용 중인 계좌 기준으로 상담에서 확인합니다.</p>
+      <p>증권사·계좌·상품별 지원 범위가 다릅니다. 아래에서 <b>홈페이지 라이브 가격표·지원표와 동일한 최신 확정 내용</b>을 펼쳐 확인하세요. 최종 구성은 사용 중인 계좌 기준으로 상담에서 확인합니다.</p>
     </div>
+
+    <details class="acc" id="ref-matrix">
+      <summary><span class="em" aria-hidden="true">📋</span><span class="lbl">5개 증권사 × 4대 시장 · 코인거래소 지원표 보기<small>표 2~3 · 연결 방식 · API 지원 상품</small></span><span class="arw" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
 
     <div class="tblwrap">
       <div class="tblh"><b>표 2</b><span>5개 증권사 × 4대 시장 지원 매트릭스 (O/X)</span></div>
@@ -130,7 +140,7 @@
       <p class="tblfoot"><b>한국투자증권·DB증권</b>은 국내주식·해외주식·국내파생·해외파생 4대 시장을 REST·WebSocket으로, <b>키움증권</b>은 주식(국내·해외) REST와 파생(국내·해외) OCX(OpenAPI+/W)로 지원합니다. <b>교보증권</b>은 국내주식·국내파생(OpenAPI)과 해외파생(국제선물부 별도 신청)을 지원하고 해외주식은 미지원이며, <b>유안타증권</b>은 국내주식·해외주식(미국·대만)·국내파생·해외파생 4대 시장을 지원합니다.</p>
     </div>
 
-    <div class="tblwrap" style="margin-top:14px">
+    <div class="tblwrap">
       <div class="tblh"><b>표 3</b><span>암호화폐(코인거래소) API 지원 상품</span></div>
       <table class="tbl">
         <thead><tr><th>거래소</th><th>현물</th><th>선물</th></tr></thead>
@@ -142,6 +152,9 @@
       <p class="tblfoot">트레이딩뷰 시그널(웹훅) 연동 가능 · 증권사 OpenAPI와 별도 트랙입니다. 거래소 API 키는 본인 계정에서 주문 권한만 발급(출금 권한 제외)합니다.</p>
     </div>
     <p class="tbl-note">※ 당사는 각 증권사·거래소와 제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사입니다. 표기된 회사명은 고객 본인 계좌의 공식 OpenAPI 호환 범위를 안내하기 위한 것입니다.</p>
+
+      </div>
+    </details>
   </div>
 </section>
 
@@ -151,8 +164,7 @@
     <div class="sec-head">
       <span class="eyebrow">03 · BASE &amp; ADD-ONS</span>
       <h2>기본 포함(2전략 + 1증권사) vs 추가 옵션 단가표 (VAT 포함 기준)</h2>
-      <p>대표 주력은 <b>TIER 02 전용 API 풀스택</b>입니다. 기본 포함은 <b>2전략 + 1증권사</b>이며 공급가 1,000만 원 · <b>VAT 포함 1,100만 원~</b>입니다.
-        추가 단가와 API 유상 추가기능은 아래 표기 기준을 따릅니다.</p>
+      <p>대표 주력은 <b>TIER 02 전용 API 풀스택</b>입니다. 기본 포함은 <b>2전략 + 1증권사</b>이며 공급가 1,000만 원 · <b>VAT 포함 1,100만 원~</b>입니다. 세부 산정표는 아래 토글에서 펼쳐 봅니다.</p>
     </div>
 
     <div class="grid3">
@@ -189,10 +201,10 @@
       </div>
     </div>
 
-    <div class="sub-h">
-      <h3>기본 포함 7개 모듈 — 공급가 1,000만 원 / VAT 포함 1,100만 원</h3>
-      <span class="r">2전략 + 1증권사</span>
-    </div>
+    <div class="acc-stack">
+      <details class="acc" id="ref-modules">
+        <summary><span class="em" aria-hidden="true">📋</span><span class="lbl">기본 7모듈 산정 근거 보기<small>표 4 · 공급가 1,000만 원 / VAT 포함 1,100만 원 · 2전략 + 1증권사</small></span><span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="acc-b">
     <div class="tblwrap">
       <div class="tblh"><b>표 4</b><span>TIER 02 기본 포함 7개 모듈 합산</span></div>
       <table class="tbl">
@@ -209,11 +221,12 @@
         </tbody>
       </table>
     </div>
+        </div>
+      </details>
 
-    <div class="sub-h">
-      <h3>추가 단가 — 전략·증권사 (VAT 포함)</h3>
-      <span class="r">3번째 전략부터 · 2번째 증권사부터</span>
-    </div>
+      <details class="acc" id="ref-extras">
+        <summary><span class="em" aria-hidden="true">📋</span><span class="lbl">추가 전략 · 증권사 단가표 보기<small>표 5 · 3번째 전략부터 · 2번째 증권사부터 · VAT 포함</small></span><span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="acc-b">
     <div class="tblwrap">
       <div class="tblh"><b>표 5</b><span>추가 전략 · 추가 증권사 단가</span></div>
       <table class="tbl">
@@ -226,11 +239,12 @@
         </tbody>
       </table>
     </div>
+        </div>
+      </details>
 
-    <div class="sub-h">
-      <h3>API 유상 추가기능 메뉴판 (VAT 포함)</h3>
-      <span class="r">2026-12-18 확정 · TIER 02 기준</span>
-    </div>
+      <details class="acc" id="ref-menu">
+        <summary><span class="em" aria-hidden="true">📋</span><span class="lbl">API 유상 추가기능 단가표 보기<small>표 6 · 6종 단가 확정(2026-12-18) · VAT 포함 · TIER 02 기준</small></span><span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="acc-b">
     <div class="tblwrap">
       <div class="tblh"><b>표 6</b><span>API 유상 추가기능 6종 — 단가 확정</span></div>
       <table class="tbl">
@@ -246,10 +260,12 @@
       </table>
       <p class="tblfoot">표기 규칙 — 위 API 유상 추가기능과 추가 전략·증권사 단가는 <b>VAT 포함</b>입니다. 아래 기타 옵션(현장 세팅·긴급 납기·월 유지보수)과 구독형 B-1·B-2는 <b>VAT 별도</b>입니다.</p>
     </div>
+        </div>
+      </details>
 
-    <div class="sub-h">
-      <h3>기타 옵션 (VAT 별도)</h3>
-    </div>
+      <details class="acc" id="ref-etc">
+        <summary><span class="em" aria-hidden="true">📋</span><span class="lbl">기타 옵션 단가표 보기<small>표 7 · 현장 세팅 · 긴급 납기 · 월 유지보수 · VAT 별도</small></span><span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="acc-b">
     <div class="tblwrap">
       <div class="tblh"><b>표 7</b><span>인프라 · 현장 · 유지보수 옵션</span></div>
       <table class="tbl">
@@ -260,6 +276,9 @@
           <tr><td><b>월간 정기 유지보수</b></td><td>API 패치 대응 · 장애 점검 · 파라미터 미세조정 (신규 개발 별도)</td><td class="num">T1 월 15~30만<br>T2 월 50~80만<br>T3 월 100~150만</td></tr>
         </tbody>
       </table>
+    </div>
+        </div>
+      </details>
     </div>
 
     <div class="note">
