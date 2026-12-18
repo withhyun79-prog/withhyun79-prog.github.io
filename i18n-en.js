@@ -439,7 +439,7 @@ window.ATL_EN = {
   "svc.sideNote": "Paste the copied text into the strategy/question field of the Free Online Consultation form below and we reply with the scope, timeline and cost for that stage. We never ask for account numbers, passwords or API keys.",
   "svc.tail": "For every stage, scope, timeline and cost are fixed in writing during the pre-contract consultation. Broker API applications and account opening are done in the client's own name.",
   "price.h2": "Our scope, published up front — a three-tier transparent price list",
-  "price.p": "So you can size a budget before the first call, the scope and price bands are written out here. <b class=\"gold\">TIER 02, the dedicated API full stack, is our flagship</b>; TIER 01 (TradingView webhook) is the optional link and TIER 03 is direct ultra-low-latency DMA. The amounts below are <b class=\"gold\">development fees for trading software and infrastructure</b>, and all three tiers run on the same execution engine, so moving up a tier means less to build new.",
+  "price.p": "So you can size a budget before the first consultation, the scope and price bands are written out here. <b class=\"gold\">TIER 02, the dedicated API full stack, is our flagship</b>; TIER 01 (TradingView webhook) is the optional link and TIER 03 is direct ultra-low-latency DMA. The amounts below are <b class=\"gold\">development fees for trading software and infrastructure</b>, and all three tiers run on the same execution engine, so moving up a tier means less to build new.",
   "price.t1h": "TradingView webhook /<br>lightweight API bridge",
   "price.t1w": "The smallest working build: the alert from one indicator or strategy taken through to an order. One path, built end to end — from where the webhook lands to where the order leaves.",
   "price.t1v": "KRW 390,000 – 2,500,000",
@@ -514,9 +514,9 @@ window.ATL_EN = {
   "price.note4": "Subscription plans (B-1 / B-2) carry a <b>6- or 12-month minimum commitment</b>. Until full payment, software is delivered under an account/term license; upon completion it converts to a perpetual license (or source handover), and early termination settles against the lump-sum build fee and ends license use.",
 
   /* ---------- process ---------- */
-  "proc.h2": "From first call to live handover, in this order",
+  "proc.h2": "From first consultation to live handover, in this order",
   "proc.p": "Nothing moves to a live account until it has passed paper validation. This order is not shortened.",
-  "proc.s1h": "Diagnostic call",
+  "proc.s1h": "Diagnostic consultation",
   "proc.s1p": "We check your broker and products, the shape of the strategy (manual or automated) and the level of automation you want, and set out the configurations that are possible.",
   "proc.s2h": "Design and quote",
   "proc.s2p": "Order schema, safety rails, alerting, timeline and cost are fixed in writing. Requests outside scope are agreed separately.",
