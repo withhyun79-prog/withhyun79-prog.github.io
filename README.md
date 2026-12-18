@@ -5,7 +5,8 @@
 방문자가 카드를 눌러 단계를 고르면 그 단계의 상담 문의 문구와 **그 단계가 미리 선택된 상담 신청서 링크**가 자동으로 채워집니다.
 
 - 라이브: https://withhyun79-prog.github.io/
-- 구성: `index.html` (외부 의존성 없는 단일 파일), `assets/tv-chart.png` (트레이딩뷰 차트 화면 예시, 1600×788), `og-image.png` (링크 공유 미리보기, 1200×630), `promo-shorts.mp4` (43초 홍보영상, 1080×1920, 나레이션 포함), `assets/dma-p1-dashboard.jpg`·`assets/dma-tune-verify.jpg` (교보 파생 DMA 통합 관제 실화면), `assets/sim-report-sample.png` (전략검증 시뮬레이션 리포트 예시)
+- 구성: `index.html` (외부 의존성 없는 단일 파일), `i18n-en.js` (KR|EN 토글 영문 문자열), `assets/` 화면 캡처(1단계 2장 · 2단계 3장 · 3단계 2장 — `api-4tab-console.png`, `api-2tab-strategy-kyobo.png`, `api-4tab-simulator-kiwoom.png`, `dma-p1-dashboard.jpg`, `dma-tune-verify.jpg` 등, 모두 데모·샘플), `og-image.png` (링크 공유 미리보기, 1200×630), `promo-shorts.mp4` (43초 홍보영상, 1080×1920, 나레이션 포함)
+- 관계사 블록: `#partner` — 주식회사 암브로토스 (Ambrotos) · 인프라 파트너 (링크 `https://ambrotos.co.kr/`) — 상호·한 줄 설명·공식 링크만 표기
 - 페이지 안 주요 섹션: 작동 구조 · 준비 링크(트레이딩뷰·교보증권·DB증권 OpenAPI·유안타증권) · 43초 홍보영상 · 서비스 3단계 선택 · 진행 절차 · 설계 원칙 · FAQ
 - 운영: 랩쳐아포피스 (개인사업자)
 
