@@ -409,7 +409,7 @@ window.ATL_EN = {
   "svc.f5alt": "Reconciliation screen run on sample derivatives quotes and an order log — accept latency (µs), queue rank and gap to first place for 25 orders, with counts of clean first place, rejects and misses",
   "svc.f5b": "Stage 3 verification — the time each order took to reach the book, compared in µs",
   "svc.f5t": "Run on sample derivatives quotes (.dat) and a sample order log. For each of 25 orders it records accept latency (µs), queue rank and the lag to first place, and summarises 4 clean first places, 1 reject or resend, 1 abnormal delay and 2 misses. This reconciliation is what lets us say <em>“queue rank N at N µs”</em> instead of “it's fast”.",
-  "svc.foot": "All six are captures of real interface builds (not AI-generated images). Sensitive identifiers such as account numbers and webhook URLs are masked; the Stage 2 and Stage 3 screens use paper accounts and sample data and do not represent live fills or returns.",
+  "svc.foot": "All seven are captures of real interface builds (not AI-generated images). Sensitive identifiers such as account numbers and webhook URLs are masked; the Stage 2 and Stage 3 screens use paper accounts and sample data and do not represent live fills or returns.",
   "svc.st1k": "Entry · semi-pro",
   "svc.st1t": "TradingView → broker and crypto APIs<br>webhook connection",
   "svc.st1d": "Pine Script strategy and alert signals arrive as JSON webhooks and are connected through to automated orders on the Korea Investment, Kiwoom, Kyobo, DB and Yuanta broker OpenAPI and on domestic and overseas crypto exchange APIs. The Stage 1 chart and webhook screens show this same structure in actual operation.",
