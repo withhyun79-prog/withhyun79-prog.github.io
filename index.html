@@ -139,6 +139,25 @@
   .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line-soft);color:var(--ink)}
   .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(212,175,55,.35)}
   .hero-note{margin-top:18px;font-size:12.8px;color:var(--ink-mute);line-height:1.7}
+  /* hero trust message — structure first */
+  .hero-trust{
+    margin-top:22px;max-width:560px;padding:15px 20px 16px;border-radius:14px;
+    border-left:2px solid var(--gold);
+    background:linear-gradient(90deg,rgba(212,175,55,.1),rgba(255,255,255,.012) 78%);
+    box-shadow:0 18px 40px -30px rgba(212,175,55,.55);
+  }
+  .hero-trust .ht-k{
+    display:block;font-family:var(--mono);font-size:10.6px;font-weight:700;
+    letter-spacing:.16em;color:var(--gold);text-transform:uppercase;
+  }
+  .hero-trust .ht-h{
+    margin-top:6px;font-size:clamp(19px,2.05vw,23.5px);font-weight:800;
+    letter-spacing:-.03em;line-height:1.42;color:var(--ink);text-wrap:balance;
+  }
+  .hero-trust .ht-h .gold{color:var(--gold-bright)}
+  .hero-trust .ht-p{margin-top:6px;font-size:14.4px;line-height:1.68;color:var(--ink-soft);font-weight:600}
+  .hero-trust .ht-p b{color:var(--gold-bright);font-weight:800}
+  .hero-trust + .hero-sub{margin-top:16px}
 
   /* terminal mock */
   .terminal{
@@ -758,6 +777,9 @@
     .hero-actions .btn{width:100%;justify-content:center}
     .nav{height:66px}
     .hero-badge{font-size:12px;line-height:1.5;padding:7px 13px}
+    .hero-trust{margin-top:18px;padding:13px 15px 14px}
+    .hero-trust .ht-h{font-size:18.5px}
+    .hero-trust .ht-p{font-size:13.4px}
     .badges{grid-template-columns:1fr}
     .linkgrid{grid-template-columns:1fr}
     .promo video{max-width:292px}
@@ -786,7 +808,7 @@
   }
 </style>
 <!-- EN strings for the KR | EN toggle (keys are referenced by data-i18n attributes below). -->
-<script src="i18n-en.js?v=834e62f8"></script>
+<script src="i18n-en.js?v=5c8b1e9a"></script>
 <script>
 /* Language bootstrap — decides KR/EN before first paint so English visitors never see a Korean flash,
    and switches the document title / meta description immediately (the meta tags above are already parsed). */
@@ -873,6 +895,11 @@
         API 자동매매,<br>TradingView,
         <span class="line2">초고속 DMA까지.</span>
       </h1>
+      <div class="hero-trust">
+        <span class="ht-k" data-i18n="hero.trustK">STRUCTURE FIRST</span>
+        <p class="ht-h" data-i18n="hero.trustH">구조를 아는 설계가 <span class="gold">사고를 줄입니다</span></p>
+        <p class="ht-p" data-i18n="hero.trustP">화려한 수익률 대신, <b class="gold">꺼지지 않고 사고 안 나는 실행 구조</b>를 먼저 봅니다.</p>
+      </div>
       <p class="hero-sub" data-i18n="hero.sub">
         내 계좌에서 24/7 돌아가는 <strong>전용 API 자동매매 엔진</strong>부터
         <strong>TradingView 웹훅 연동</strong>, 호가 도달 지연을 <strong>μs · PTP ns</strong>로 줄이는 <strong>초고속 DMA</strong>까지.
@@ -1837,15 +1864,14 @@
 <section id="trust" class="trust">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">STRUCTURE FIRST</span>
-      <h2 data-i18n="trust.h2">구조를 아는 설계가 사고를 줄입니다</h2>
+      <span class="eyebrow">DESIGN PRINCIPLES</span>
+      <h2 data-i18n="trust.h2">네 가지 원칙으로 구간을 나눠 만듭니다</h2>
       <p data-i18n="trust.p">자동매매는 코드만의 문제가 아닙니다. 주문이 거래소까지 가는 경로, 증권사 시스템의 제약, 장 시작·마감의 규칙까지 확인한 설계여야 사고가 줄어듭니다.</p>
     </div>
 
     <div class="trust-grid">
       <div class="rv">
         <div class="quotebox">
-          <p data-i18n="trust.q1">“차트에서 신호가 나왔을 때, 그 신호를 <b class="gold">내 계좌의 주문</b>으로 옮기는 마지막 구간을 직접 만듭니다. 화려한 수익률 대신, <b class="gold">꺼지지 않고 사고 안 나는 실행 구조</b>를 먼저 봅니다.”</p>
           <p data-i18n="trust.q2">웹훅 수신, 주문 규격 변환, 증권사 API 호출, 체결 확인과 재시도까지 — 각 구간을 나눠 만들고
              구간마다 로그와 안전장치를 붙입니다. 지금은 개인사업자로 프로그램 개발·기술 컨설팅을 하고 있습니다.</p>
           <div class="who" data-i18n="trust.who">— 아포피스 트레이딩 랩 · 대표 컨설턴트</div>
