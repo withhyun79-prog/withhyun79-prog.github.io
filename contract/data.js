@@ -20,7 +20,6 @@
       },
       opt: {
         stage: {
-          '1': '1단계 · 트레이딩뷰 웹훅 연동',
           '2': '2단계 · 전용 API 자동매매',
           '3': '3단계 · 초고속 DMA 직결'
         },
@@ -88,7 +87,7 @@
       post: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/formResponse',
       e: { name: 'entry.752993406', contact: 'entry.415713254', stage: 'entry.454816183', brokers: 'entry.774566840', text: 'entry.813843962' },
       opt: {
-        stage: { '1': '1단계 · 트레이딩뷰 연동', '2': '2단계 · 증권사 API 단독 구축', '3': '3단계 · 증권사 DMA 직결', 'undecided': '아직 미정 · 상담 후 결정' }
+        stage: { '2': '2단계 · 증권사 API 단독 구축', '3': '3단계 · 증권사 DMA 직결', 'undecided': '아직 미정 · 상담 후 결정' }
       }
     }
   };
