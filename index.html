@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="05cc1778b87b02140f7618f40b725a9fc9df772" />
 <title>전용 API 자동매매 구축 | 증권사·거래소 API 단독 엔진 · 초고속 DMA 직결</title>
-<meta name="description" content="전용 API 자동매매 구축이 대표 상품입니다. 2단계 전용 API 자동매매(주력, VAT 포함 1,100만 원~) — 증권사·거래소 API에 직접 붙는 자체 실행 엔진으로 국내주식·해외주식·국내파생·해외파생·코인거래소를 24/7 무인 실행하고, 3단계 초고속 DMA 직결(VAT 포함 2,200만 원~)로 호가에 닿는 시간까지 줄입니다. 킬스위치·중복주문 방지·연결 끊김 대응까지 붙이고, 대표 검증 전략 10종(국내주식 2·해외주식 2·국내파생 2·해외파생 2·코인거래소 2)과 실행·전략·리스크·검증 4탭 통합 UI, 스마트 분할 청산·2단 킬스위치·워크포워드/몬테카를로 시뮬레이터를 포함합니다. 구축 범위를 공개한 투명 가격표(전용 API 풀스택 VAT 포함 1,100만 원~ · 초고속 DMA 인프라 VAT 포함 2,200만 원~).">
+<meta name="description" content="전용 API 자동매매 구축이 대표 상품입니다. 1단계 전용 API 자동매매(주력, VAT 포함 1,100만 원~) — 증권사·거래소 API에 직접 붙는 자체 실행 엔진으로 국내주식·해외주식·국내파생·해외파생·코인거래소를 24/7 무인 실행하고, 2단계 초고속 DMA 직결(VAT 포함 2,200만 원~)로 호가에 닿는 시간까지 줄입니다. 킬스위치·중복주문 방지·연결 끊김 대응까지 붙이고, 대표 검증 전략 10종(국내주식 2·해외주식 2·국내파생 2·해외파생 2·코인거래소 2)과 실행·전략·리스크·검증 4탭 통합 UI, 스마트 분할 청산·2단 킬스위치·워크포워드/몬테카를로 시뮬레이터를 포함합니다. 구축 범위를 공개한 투명 가격표(전용 API 풀스택 VAT 포함 1,100만 원~ · 초고속 DMA 인프라 VAT 포함 2,200만 원~).">
 <meta name="keywords" content="전용 API 자동매매, 증권사 API 자동매매 구축, 코인선물 자동매매, 증권사 API, OpenAPI 자동매매, 교보증권 API, DB증권 API, 유안타증권 티레이더 Open API, 자동매매 프로그램 제작, DMA 컨설팅, 지수선물 ORB, 변동성 돌파, 코스피200 옵션 양매수, 일목균형표 추세추종, 코인 선물 API, 바이낸스 선물 API, 바이비트 API, 펀딩비 캐리, 델타 뉴트럴, 킬스위치, 워크포워드 백테스트, 몬테카를로 시뮬레이션, 한국투자증권 KIS OpenAPI, 키움증권 OpenAPI, 국내주식 자동매매, 미국주식 자동매매, 일목균형표 변동성 돌파, 신고가 스윙, 개장 30분 ORB, 듀얼 모멘텀 ETF 로테이션, 자동매매 구축 비용, 가격표">
 <meta property="og:title" content="전용 API 자동매매 구축 — 증권사·거래소 API 단독 엔진 · 초고속 DMA 직결">
 <meta property="og:description" content="내 전략을 내 계좌의 전용 API 엔진으로 24/7 무인 실행 — 전용 API 자동매매 구축이 대표 상품입니다. 초고속 DMA 직결(µs·PTP)까지. 킬스위치·중복주문 방지·4탭 통합 UI·워크포워드/몬테카를로 검증 포함.">
@@ -329,7 +329,7 @@
   }
   .promo-cap{margin-top:16px;text-align:center;font-size:12.6px;color:var(--ink-mute)}
 
-  /* services : 3단계 선택 */
+  /* services : 1·2단계 선택 */
   .tvfig{margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
     background:linear-gradient(180deg,#08101d,#060b14);
     box-shadow:0 30px 70px -34px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset}
@@ -521,7 +521,13 @@
     mask-image:linear-gradient(90deg,transparent,#000 60%);
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);
   }
-  .cta-in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .cta-in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:stretch}
+  .cta-copy{display:flex;flex-direction:column;min-width:0}
+  .cta-main-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:26px;width:100%;max-width:600px}
+  .cta-main-actions .docs-jump,.cta-main-actions .cta-btn{height:100%;min-width:0}
+  .cta-main-actions .docs-jump{padding-left:15px;padding-right:14px;gap:8px}
+  .cta-main-actions .docs-jump small{font-size:11.1px}
+  .cta-main-actions .cta-btn{padding-left:18px;padding-right:18px}
   .cta-in h2{font-size:clamp(25px,3vw,36px)}
   .cta-in p{margin-top:16px;color:var(--ink-soft);font-size:16px;line-height:1.8;max-width:560px}
   .cta-actions{display:grid;gap:12px}
@@ -840,6 +846,7 @@
     .step::after{display:none}
     .trust-grid{grid-template-columns:1fr;gap:32px}
     .cta-in{grid-template-columns:1fr;gap:30px}
+    .cta-main-actions{max-width:none}
     .faq-two{grid-template-columns:1fr}
     .nav-links{display:none}
     .menu-btn{display:block}
@@ -866,6 +873,7 @@
     .steps{grid-template-columns:1fr}
     .cta-box{padding:38px 24px;border-radius:20px}
     .cta-btn{font-size:14.4px;padding:16px 18px}
+    .cta-main-actions{grid-template-columns:1fr;padding-top:20px}
     .sec-head h2{font-size:26px}
     details.faq summary{font-size:15.4px;padding-right:40px}
     details.faq .ans{font-size:14px;padding-right:10px}
@@ -915,7 +923,7 @@
   }
 </style>
 <!-- EN strings for the KR | EN toggle (keys are referenced by data-i18n attributes below). -->
-<script src="i18n-en.js?v=20261220split"></script>
+<script src="i18n-en.js?v=20261220stages"></script>
 <script>
 /* Language bootstrap — decides KR/EN before first paint so English visitors never see a Korean flash,
    and switches the document title / meta description immediately (the meta tags above are already parsed). */
@@ -1027,20 +1035,20 @@
           <span class="live">ENGINE LIVE</span>
         </div>
         <div class="tbody">
-          <div class="trow"><span class="tm">09:00:01</span><span data-i18n="hero.log.engine"><span class="k">engine</span> strat=<span class="s">ORB_K200</span> API 단독 엔진 <span class="dim">2단계</span></span></div>
+          <div class="trow"><span class="tm">09:00:01</span><span data-i18n="hero.log.engine"><span class="k">engine</span> strat=<span class="s">ORB_K200</span> API 단독 엔진 <span class="dim">1단계</span></span></div>
           <div class="trow"><span class="tm">09:00:01</span><span data-i18n="hero.log.guard"><span class="k">guard</span> <span class="ok">✓</span> 세션·잔고·한도·중복주문 확인</span></div>
           <div class="trow"><span class="tm">09:00:01</span><span data-i18n="hero.log.api"><span class="k">api</span> <span class="s">POST</span> /order  <span class="dim">→ 증권사 게이트웨이</span></span></div>
           <div class="trow"><span class="tm">09:00:01</span><span data-i18n="hero.log.res"><span class="k">res</span> <span class="ok">ACCEPTED</span> ord_no=<span class="num">0x4b1f…</span> rtt=<span class="ok">38ms</span> <span class="dim">API 계층</span></span></div>
           <div class="trow"><span class="tm">09:00:02</span><span data-i18n="hero.log.fill"><span class="k">fill</span> 체결 2계약 @382.15 <span class="dim">(모의계좌 로그 예시)</span></span></div>
           <div class="tdiv"></div>
-          <div class="trow"><span class="tm">09:00:02</span><span data-i18n="hero.log.dma"><span class="k">dma</span> FEP 세션 직결 <span class="dim">3단계 구성 시</span> · PTP 타임스탬프 채집</span></div>
+          <div class="trow"><span class="tm">09:00:02</span><span data-i18n="hero.log.dma"><span class="k">dma</span> FEP 세션 직결 <span class="dim">2단계 구성 시</span> · PTP 타임스탬프 채집</span></div>
           <div class="tdiv"></div>
           <div class="trow"><span class="tm">09:00:03</span><span data-i18n="hero.log.notify"><span class="k">notify</span> 체결 리포트 기록·알림 <span class="ok">✓</span></span></div>
           <div class="trow"><span class="tm">09:00:03</span><span data-i18n="hero.log.kill"><span class="k">kill</span> 킬스위치 <span class="ok">ARMED</span> <span class="dim">/ 정지·청산 대기</span></span></div>
         </div>
         <div class="tkpi">
           <div><b>24/7</b><span data-i18n="hero.kpi1">API 단독 무인 실행</span></div>
-          <div><b>μs</b><span data-i18n="hero.kpi2">3단계 DMA 지연</span></div>
+          <div><b>μs</b><span data-i18n="hero.kpi2">2단계 DMA 지연</span></div>
           <div><b data-i18n="hero.kpi3b">0원</b><span data-i18n="hero.kpi3">추가 서버비*</span></div>
         </div>
       </div>
@@ -1057,12 +1065,12 @@
 <div class="stats">
   <div class="wrap stats-in two">
     <div class="stat">
-      <span class="st-tier" data-i18n="stats.t2">2단계 · API 단독 엔진 — 대표 주력</span>
+      <span class="st-tier" data-i18n="stats.t2">1단계 · API 단독 엔진 — 대표 주력</span>
       <b data-i18n="stats.s2b">ms 단위</b>
       <span data-i18n="stats.v2">증권사·코인 24/7 무인 실행</span>
     </div>
     <div class="stat">
-      <span class="st-tier" data-i18n="stats.t3">3단계 · 초고속 DMA 직결</span>
+      <span class="st-tier" data-i18n="stats.t3">2단계 · 초고속 DMA 직결</span>
       <b>μs · PTP ns</b>
       <span data-i18n="stats.v3">전용 프로세스 · 최우선 체결 설계</span>
     </div>
@@ -1079,7 +1087,7 @@
     </div>
 
     <div class="promo-frame rv">
-      <video controls playsinline preload="metadata" poster="og-image.png?v=20261220split" src="promo-shorts.mp4?v=20261218a10"
+      <video controls playsinline preload="metadata" poster="og-image.png?v=20261220split" src="promo-shorts.mp4?v=20261220stages"
              aria-label="아포피스 트레이딩 랩 43초 홍보영상" data-i18n-aria="promo.aria"></video>
     </div>
     <p class="promo-cap rv" data-i18n="promo.cap">세로형 9:16 · 43초 · 소리 포함</p>
@@ -1107,7 +1115,7 @@
       <div class="pain-card rv">
         <div class="no">PAIN 03</div>
         <h3 data-i18n="pain.c3h">어디서부터 손대야 할지 모르는 구조</h3>
-        <p data-i18n="pain.c3p">외부 툴? API? HTS 자동주문? 유튜브마다 말이 다르고, 업체마다 계약 구조도 다릅니다. 내 계좌·내 증권사에 맞는 조합을 정하는 일부터 어렵습니다.</p>
+        <p data-i18n="pain.c3p">외부 프로그램? API? HTS 자동주문? 유튜브마다 말이 다르고, 업체마다 계약 구조도 다릅니다. 내 계좌·내 증권사에 맞는 조합을 정하는 일부터 어렵습니다.</p>
       </div>
     </div>
   </div>
@@ -1119,7 +1127,7 @@
     <div class="sec-head rv">
       <span class="eyebrow">ARCHITECTURE</span>
       <h2 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1.4;padding:4px 12px;border-radius:999px;background:rgba(248,250,252,.14);color:#f8fafc;border:1px solid rgba(248,250,252,.35)" data-i18n="arch.badge">공통 구조</span><span data-i18n="arch.h2">시그널이 주문이 되는 흐름</span></h2>
-      <p data-i18n="arch.p">복잡한 서버 없이도 시작할 수 있게, 그리고 실계좌에서 사고가 나지 않도록 안전장치를 먼저 설계합니다. 아래 흐름은 전용 API 자동매매(2단계)와 초고속 DMA(3단계)가 함께 쓰는 구조입니다.</p>
+      <p data-i18n="arch.p">복잡한 서버 없이도 시작할 수 있게, 그리고 실계좌에서 사고가 나지 않도록 안전장치를 먼저 설계합니다. 아래 흐름은 전용 API 자동매매(1단계)와 초고속 DMA(2단계)가 함께 쓰는 구조입니다.</p>
     </div>
 
     <div class="flow rv">
@@ -1194,12 +1202,12 @@
 
     <div id="arch-diagrams" class="shots rv" style="margin-top:34px;scroll-margin-top:84px">
       <figure class="shot">
-        <div class="bar"><span class="n s2" data-i18n="arch.d1n">2단계</span><span class="t" data-i18n="arch.d1bart">전용 API 통합 시스템 아키텍처 (공용 코어 × 7대 브로커 × 5대 시장)</span><span class="r" data-i18n="arch.d1r">API 풀스택</span></div>
-        <div class="body"><img src="assets/arch-api-overview.png?v=20261220split" width="1920" height="1280" data-i18n-alt="arch.d1alt" alt="API 자동매매 통합 시스템 아키텍처 흐름도 — 4탭 통합 UI, 10대 전략 엔진(A1~A10), 4중 안전 게이트, 5대 시장 라우터, 7대 브로커 어댑터" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n s2" data-i18n="arch.d1n">1단계</span><span class="t" data-i18n="arch.d1bart">전용 API 통합 시스템 아키텍처 (공용 코어 × 7대 브로커 × 5대 시장)</span><span class="r" data-i18n="arch.d1r">API 풀스택</span></div>
+        <div class="body"><img src="assets/arch-api-overview.png?v=20261220stages" width="1920" height="1280" data-i18n-alt="arch.d1alt" alt="API 자동매매 통합 시스템 아키텍처 흐름도 — 4탭 통합 UI, 10대 전략 엔진(A1~A10), 4중 안전 게이트, 5대 시장 라우터, 7대 브로커 어댑터" loading="lazy" decoding="async"></div>
       </figure>
       <figure class="shot">
-        <div class="bar"><span class="n s3" data-i18n="arch.d2n">3단계</span><span class="t" data-i18n="arch.d2bart">초고속 DMA 직결 인프라 아키텍처 (FEP 직결 × 커널 바이패스 × PTP ns)</span><span class="r" data-i18n="arch.d2r">초고속 DMA</span></div>
-        <div class="body"><img src="assets/arch-dma-overview.png" width="1920" height="1200" data-i18n-alt="arch.d2alt" alt="초고속 DMA 직결 인프라 아키텍처 흐름도 — 운영 콘솔, C/C++ 전략·주문 엔진, 커널 바이패스·PTP 하드웨어 타임스탬프, 증권사 FEP·거래소 직결" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n s3" data-i18n="arch.d2n">2단계</span><span class="t" data-i18n="arch.d2bart">초고속 DMA 직결 인프라 아키텍처 (FEP 직결 × 커널 바이패스 × PTP ns)</span><span class="r" data-i18n="arch.d2r">초고속 DMA</span></div>
+        <div class="body"><img src="assets/arch-dma-overview.png?v=20261220stages" width="1920" height="1200" data-i18n-alt="arch.d2alt" alt="초고속 DMA 직결 인프라 아키텍처 흐름도 — 운영 콘솔, C/C++ 전략·주문 엔진, 커널 바이패스·PTP 하드웨어 타임스탬프, 증권사 FEP·거래소 직결" loading="lazy" decoding="async"></div>
       </figure>
     </div>
   </div>
@@ -1566,7 +1574,7 @@
     </div>
 
     <div class="hero-actions rv" style="margin-top:30px">
-      <a class="btn btn-ghost" href="#service" data-i18n="models.btn2">3단계 서비스 보기</a>
+      <a class="btn btn-ghost" href="#service" data-i18n="models.btn2">1·2단계 서비스 보기</a>
     </div>
   </div>
 </section>
@@ -1576,7 +1584,7 @@
     <div class="sec-head rv">
       <span class="eyebrow">GET READY</span>
       <h2 data-i18n="links.h2">시작 전에 준비할 공식 사이트 6곳</h2>
-      <p data-i18n="links.p">대표 상품인 <b class="gold">전용 API 자동매매(2단계)</b> 기준으로 준비 순서를 정리했습니다. 증권사 5곳과 코인 거래소가 먼저입니다. 도구는 모두 각 사 공식 사이트에서 본인 명의로 준비하며, 링크는 새 탭에서 열립니다.</p>
+      <p data-i18n="links.p">대표 상품인 <b class="gold">전용 API 자동매매(1단계)</b> 기준으로 준비 순서를 정리했습니다. 증권사 5곳과 코인 거래소가 먼저입니다. 도구는 모두 각 사 공식 사이트에서 본인 명의로 준비하며, 링크는 새 탭에서 열립니다.</p>
     </div>
 
     <div class="linkgrid rv">
@@ -1693,23 +1701,23 @@
     </div>
   </div>
 </section>
-<!-- ══════════ SERVICES : 3단계 ══════════ -->
+<!-- ══════════ SERVICES : 1·2단계 ══════════ -->
 <section id="service">
   <div class="wrap">
     <div class="sec-head rv wide">
-      <span class="eyebrow">SERVICE LINE-UP · STAGE 2 · 3</span>
-      <h2 data-i18n="svc.h2">2·3단계 — 전용 API 자동매매 · 초고속 DMA</h2>
-      <p data-i18n="svc.p">대표 주력은 <b class="gold">2단계 전용 API 자동매매</b>이고, <b class="gold">3단계 초고속 DMA</b>로 확장합니다. 같은 실행 엔진을 이어 씁니다. <b class="gold">아래 카드를 누르면</b> 그 단계의 온라인 무료상담 문구가 바로 아래에 채워집니다.</p>
+      <span class="eyebrow">SERVICE LINE-UP · STAGE 1 · 2</span>
+      <h2 data-i18n="svc.h2">1·2단계 — 전용 API 자동매매 · 초고속 DMA</h2>
+      <p data-i18n="svc.p">대표 주력은 <b class="gold">1단계 전용 API 자동매매</b>이고, <b class="gold">2단계 초고속 DMA</b>로 확장합니다. 같은 실행 엔진을 이어 씁니다. <b class="gold">아래 카드를 누르면</b> 그 단계의 온라인 무료상담 문구가 바로 아래에 채워집니다.</p>
     </div>
 
-    <p class="shot-lead rv"><span class="ld"></span><span data-i18n="svc.lead">비로그인 공개 차트 캡처가 아닙니다. <b>전용 API 4탭 콘솔(2단계) · 초고속 파생 DMA 통합 관제(3단계)의 데모·검증 화면</b>입니다. 계좌번호 등 식별정보는 가렸습니다.</span></p>
+    <p class="shot-lead rv"><span class="ld"></span><span data-i18n="svc.lead">비로그인 공개 차트 캡처가 아닙니다. <b>전용 API 4탭 콘솔(1단계) · 초고속 파생 DMA 통합 관제(2단계)의 데모·검증 화면</b>입니다. 계좌번호 등 식별정보는 가렸습니다.</span></p>
 
     <div class="shot-group rv">
       <figure class="shot">
-        <div class="bar"><span class="n s2" data-i18n="svc.f6n">2단계 · 주력</span><span class="t" data-i18n="svc.f6bart">교보 · 2 · 전략 / 옵션 — 교보 지원 6전략(A1·A2·A5·A6·A7·A8)을 2열 카드로</span><span class="r" data-i18n="svc.f6r">모의 설정</span></div>
-        <div class="body"><img src="assets/api-2tab-strategy-kyobo.png" width="1950" height="1984" data-i18n-alt="svc.f6alt" alt="2단계 전용 API 콘솔의 2번 '전략 / 옵션' 탭 — 교보 필터 선택 상태에서 교보가 지원하는 국내주식 A1·A2, 국내파생 A5·A6, 해외파생 A7·A8 여섯 전략 카드가 한 줄에 2개씩 2열로 놓이고, 카드마다 전략별 고유 파라미터가 잘림 없이 보이는 데모 화면" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n s2" data-i18n="svc.f6n">1단계 · 주력</span><span class="t" data-i18n="svc.f6bart">교보 · 2 · 전략 / 옵션 — 교보 지원 6전략(A1·A2·A5·A6·A7·A8)을 2열 카드로</span><span class="r" data-i18n="svc.f6r">모의 설정</span></div>
+        <div class="body"><img src="assets/api-2tab-strategy-kyobo.png" width="1950" height="1984" data-i18n-alt="svc.f6alt" alt="1단계 전용 API 콘솔의 2번 '전략 / 옵션' 탭 — 교보 필터 선택 상태에서 교보가 지원하는 국내주식 A1·A2, 국내파생 A5·A6, 해외파생 A7·A8 여섯 전략 카드가 한 줄에 2개씩 2열로 놓이고, 카드마다 전략별 고유 파라미터가 잘림 없이 보이는 데모 화면" loading="lazy" decoding="async"></div>
         <figcaption data-i18n="svc.f6fig">
-          <b>2단계 — 2번 전략 / 옵션: 교보 필터에서 실제 지원하는 6전략을 2열 카드로 펼칩니다</b>
+          <b>1단계 — 2번 전략 / 옵션: 교보 필터에서 실제 지원하는 6전략을 2열 카드로 펼칩니다</b>
           상단 필터를 <em>교보</em>로 두면 교보증권이 지원하는 국내주식 A전략1·A전략2, 국내파생 A전략5·A전략6, 해외파생 A전략7·A전략8, 여섯 장이 한 줄에 2개씩(2열 · 3줄) 나옵니다.
           공통 항목은 <em>종목·상품</em>과 <em>봉주기</em> 둘뿐이고, 그 아래에는 그 전략에만 있는 고유 파라미터가 4~5개씩 붙습니다(A1 돌파배수 k·거래대금 배수, A5 장초 측정·당일 청산 시각, A6 VKOSPI 하한·잔존만기 상한, A7 채널 돌파 봉·거래 세션, A8 돌파 k×ATR·만기 회피 D-N 등).
           전략과 무관한 공통 체크박스는 없앴고, 카드 폭을 넓혀 파라미터 이름·입력값·범위 안내까지 잘리지 않고 한눈에 읽힙니다. 카드 우측 배지는 그 전략을 실행할 증권사입니다.
@@ -1718,11 +1726,11 @@
       </figure>
 
       <figure class="shot">
-        <div class="bar"><span class="n s2" data-i18n="svc.f3n">2단계 · 주력</span><span class="t" data-i18n="svc.f3bart">키움 · 3 · 주문 / 체결 — 모의 체결 내역 · 일손익 · 2단 킬스위치</span><span class="r" data-i18n="svc.f3r">모의 체결</span></div>
-        <div class="body"><img src="assets/api-3tab-orders-kiwoom.png" width="1950" height="1731" data-i18n-alt="svc.f3alt" alt="2단계 전용 API 콘솔의 3번 '주문 / 체결' 탭 — 키움 필터 선택 상태에서 모의(paper) 체결로 실행한 주문 5건의 지정가 호가 추격 로그, 스마트 분할 청산 진행률, 미체결 자동정정·취소 이력, 주문 원장과 상단 일손익·2단 킬스위치" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n s2" data-i18n="svc.f3n">1단계 · 주력</span><span class="t" data-i18n="svc.f3bart">키움 · 3 · 주문 / 체결 — 모의 체결 내역 · 일손익 · 2단 킬스위치</span><span class="r" data-i18n="svc.f3r">모의 체결</span></div>
+        <div class="body"><img src="assets/api-3tab-orders-kiwoom.png" width="1950" height="1731" data-i18n-alt="svc.f3alt" alt="1단계 전용 API 콘솔의 3번 '주문 / 체결' 탭 — 키움 필터 선택 상태에서 모의(paper) 체결로 실행한 주문 5건의 지정가 호가 추격 로그, 스마트 분할 청산 진행률, 미체결 자동정정·취소 이력, 주문 원장과 상단 일손익·2단 킬스위치" loading="lazy" decoding="async"></div>
         <figcaption data-i18n="svc.f3fig">
-          <b>2단계 — 키움 선택 3번 주문 / 체결: 모의 체결 내역과 분할 청산을 한 화면에서 관제합니다</b>
-          키움증권 필터를 켠 2단계 콘솔의 3번 <em>주문 / 체결</em> 탭입니다. A전략2(국내주식 20/55일 신고가)·A전략6(K200 옵션 양매수)을 모의(paper) 체결로 돌린 주문 5건이
+          <b>1단계 — 키움 선택 3번 주문 / 체결: 모의 체결 내역과 분할 청산을 한 화면에서 관제합니다</b>
+          키움증권 필터를 켠 1단계 콘솔의 3번 <em>주문 / 체결</em> 탭입니다. A전략2(국내주식 20/55일 신고가)·A전략6(K200 옵션 양매수)을 모의(paper) 체결로 돌린 주문 5건이
           지정가 호가 추격 로그(호가추격 1틱 · 정정 2건)와 주문 원장에 실제 기록으로 남고, 스마트 분할 청산 진행률 100%·상단 일손익 +649,999원이 함께 표시됩니다.
           상단 <em>1단 신규진입 올스톱 · 2단 전량 스마트 분할 청산</em> 킬스위치로 즉시 멈추거나 청산합니다.
           계좌·종목은 샘플 자리표시이며 실주문은 나가지 않습니다.
@@ -1730,10 +1738,10 @@
       </figure>
 
       <figure class="shot">
-        <div class="bar"><span class="n s3" data-i18n="svc.f4n">3단계</span><span class="t" data-i18n="svc.f4bart">파생 DMA 통합 관제 — 샘플 전략 콘솔</span><span class="r" data-i18n="svc.f4r">샘플 계좌</span></div>
+        <div class="bar"><span class="n s3" data-i18n="svc.f4n">2단계</span><span class="t" data-i18n="svc.f4bart">파생 DMA 통합 관제 — 샘플 전략 콘솔</span><span class="r" data-i18n="svc.f4r">샘플 계좌</span></div>
         <div class="body"><img src="assets/dma-p1-dashboard.jpg" width="2240" height="1260" data-i18n-alt="svc.f4alt" alt="파생 DMA 통합 관제 콘솔 데모 화면 — 종목별 주문 가격·수량·컷오프 설정과 모의 실행 결과·진행 단계·패킷 빌드 로그(샘플 계좌)" decoding="async"></div>
         <figcaption data-i18n="svc.f4fig">
-          <b>3단계 — 실전형 파생 DMA 통합 관제 콘솔 예시 (모의 모드)</b>
+          <b>2단계 — 실전형 파생 DMA 통합 관제 콘솔 예시 (모의 모드)</b>
           왼쪽 설정 패널이 종목별 주문 규격(발사 가격·이상 호가·수량·간격·단계·컷오프)이고,
           오른쪽은 선정 종목과 모의 실행 결과·진행 단계·실행 출력입니다. 데모 엔진을
           <em>모의 경로</em>로 호출해 주문 패킷을 빌드하고 결과를 남깁니다. 계좌·종목은 샘플 자리표시이며 실주문은 나가지 않습니다.
@@ -1741,23 +1749,23 @@
       </figure>
 
       <figure class="shot">
-        <div class="bar"><span class="n s3" data-i18n="svc.f5n">3단계</span><span class="t" data-i18n="svc.f5bart">엔진 지연 튜닝 — 샘플 호가 대비 주문 지연 · 접수 등수 대조</span><span class="r" data-i18n="svc.f5r">검증</span></div>
+        <div class="bar"><span class="n s3" data-i18n="svc.f5n">2단계</span><span class="t" data-i18n="svc.f5bart">엔진 지연 튜닝 — 샘플 호가 대비 주문 지연 · 접수 등수 대조</span><span class="r" data-i18n="svc.f5r">검증</span></div>
         <div class="body"><img src="assets/dma-tune-verify.jpg" width="2240" height="1260" data-i18n-alt="svc.f5alt" alt="샘플 파생 호가와 주문 로그로 돌린 대조 화면 — 주문 25건의 내 접수 지연(µs)·등수·1등 대비 지연과 정상 1등·거부·미발견 집계" loading="lazy" decoding="async"></div>
         <figcaption data-i18n="svc.f5fig">
-          <b>3단계 검증 — 주문이 호가에 닿은 시간을 µs로 대조합니다</b>
+          <b>2단계 검증 — 주문이 호가에 닿은 시간을 µs로 대조합니다</b>
           샘플 파생 호가(.dat)와 샘플 주문 로그로 돌린 결과입니다. 주문 25건 각각의 내 접수 지연(µs)·등수·1등 대비 지연을
           종목별로 세우고, 정상 1등 4건 / 거부·재전송 1건 / 비정상 지연 1건 / 미발견 2건을 집계합니다.
           이 대조가 있어야 “빠르다”가 아니라 <em>“몇 µs에서 몇 등”</em>으로 말할 수 있습니다.
         </figcaption>
       </figure>
     </div>
-    <p class="shot-foot" data-i18n="svc.foot">※ 네 장 모두 실제 구현 인터페이스의 데모·샘플 캡처입니다(AI 생성 이미지 아님). 계좌번호 등 민감한 식별 정보는 가렸으며, 2·3단계 화면은 모의(paper) 계좌·샘플 데이터 기준이고 실거래·수익을 의미하지 않습니다.</p>
+    <p class="shot-foot" data-i18n="svc.foot">※ 네 장 모두 실제 구현 인터페이스의 데모·샘플 캡처입니다(AI 생성 이미지 아님). 계좌번호 등 민감한 식별 정보는 가렸으며, 1·2단계 화면은 모의(paper) 계좌·샘플 데이터 기준이고 실거래·수익을 의미하지 않습니다.</p>
 
     <div class="stage-grid two rv" role="radiogroup" aria-label="서비스 단계 선택" data-i18n-aria="svc.groupAria">
-      <button type="button" class="stage is-on" data-stage="2" role="radio" aria-checked="true">
-        <span class="st-top"><span class="st-no" data-i18n="svc.st2no">2단계</span><span class="st-kicker" data-i18n="svc.st2k">전업 · 자체로직</span><span class="st-reco" data-i18n="svc.st2reco">대표 · 주력</span></span>
+      <button type="button" class="stage is-on" data-stage="1" role="radio" aria-checked="true">
+        <span class="st-top"><span class="st-no" data-i18n="svc.st2no">1단계</span><span class="st-kicker" data-i18n="svc.st2k">전업 · 자체로직</span><span class="st-reco" data-i18n="svc.st2reco">대표 · 주력</span></span>
         <span class="st-title" data-i18n="svc.st2t">증권사 API 단독<br>자동매매 구축</span>
-        <span class="st-desc" data-i18n="svc.st2d">파이썬·C#·C++로 한투·키움·교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 2단계 4탭 통합 콘솔과 3단계 파생 DMA 관제·지연 대조 데모 화면으로 구조를 확인하실 수 있습니다.</span>
+        <span class="st-desc" data-i18n="svc.st2d">파이썬·C#·C++로 한투·키움·교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 1단계 4탭 통합 콘솔과 2단계 파생 DMA 관제·지연 대조 데모 화면으로 구조를 확인하실 수 있습니다.</span>
         <span class="st-list">
           <span data-i18n="svc.st2l1">Python · C# · C++ 자체 실행 엔진</span>
           <span data-i18n="svc.st2l2">한투 · 키움 · 교보 · DB · 유안타 OpenAPI 직결</span>
@@ -1766,8 +1774,8 @@
         <span class="st-pick"><span class="po" data-i18n="svc.pick">이 단계 선택하기</span><span class="pn" data-i18n="svc.picked">✓ 선택됨</span></span>
       </button>
 
-      <button type="button" class="stage" data-stage="3" role="radio" aria-checked="false">
-        <span class="st-top"><span class="st-no" data-i18n="svc.st3no">3단계</span><span class="st-kicker" data-i18n="svc.st3k">초고속 · 전문가/법인</span></span>
+      <button type="button" class="stage" data-stage="2" role="radio" aria-checked="false">
+        <span class="st-top"><span class="st-no" data-i18n="svc.st3no">2단계</span><span class="st-kicker" data-i18n="svc.st3k">초고속 · 전문가/법인</span></span>
         <span class="st-title" data-i18n="svc.st3t">증권사 DMA 직결<br>인프라·엔진 컨설팅</span>
         <span class="st-desc" data-i18n="svc.st3d">FEP·주문 세션 직결과 초저지연(C/C++) 주문·청산·킬스위치 아키텍처를 설계하고, 거래소 동시호가·장중 고속 매매를 함께 검증합니다.</span>
         <span class="st-list">
@@ -1782,14 +1790,14 @@
     <div class="stage-summary rv" id="stageSummary" aria-live="polite">
       <div class="ss-top">
         <span class="ss-eyebrow" data-i18n="svc.sumEyebrow">선택한 단계</span>
-        <b class="ss-name" id="ssName">2단계: 증권사 API 단독</b>
+        <b class="ss-name" id="ssName">1단계: 증권사 API 단독</b>
         <span class="ss-meta" id="ssMeta">전업·자체로직 · 범위에 따라 2~6주</span>
       </div>
-      <p class="ss-desc" id="ssDesc">파이썬·C#·C++ 기반으로 한투·키움·교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션의 2단계 4탭 통합 콘솔(A1~A10 전략·주문/체결·성과 시뮬레이터)과 3단계 파생 DMA 관제 데모 화면에서 실제 구조를 확인하실 수 있습니다.</p>
+      <p class="ss-desc" id="ssDesc">파이썬·C#·C++ 기반으로 한투·키움·교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션의 1단계 4탭 통합 콘솔(A1~A10 전략·주문/체결·성과 시뮬레이터)과 2단계 파생 DMA 관제 데모 화면에서 실제 구조를 확인하실 수 있습니다.</p>
       <div class="ss-grid">
         <div>
           <div class="ss-label"><span data-i18n="svc.copyLabel">온라인 무료상담 문구 — 그대로 복사해서 보내시면 됩니다</span><button type="button" class="ss-copy" id="copyBtn">복사</button></div>
-          <textarea class="ss-text" id="ssText" rows="9" readonly aria-label="선택한 단계 온라인 무료상담 문구" data-i18n-aria="svc.taAria">[2단계 · 증권사 API 단독 구축] 상담 신청합니다.
+          <textarea class="ss-text" id="ssText" rows="9" readonly aria-label="선택한 단계 온라인 무료상담 문구" data-i18n-aria="svc.taAria">[1단계 · 증권사 API 단독 구축] 상담 신청합니다.
 
 · 사용 증권사: (한투 / 키움 / 교보 / DB / 유안타)
 · 거래 상품: (국내주식 / 해외주식 / 국내파생 / 해외파생 / 암호화폐(코인거래소))
@@ -1798,7 +1806,7 @@
 · 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건
 · 운영 환경: 집 PC / 서버 / VPS
 
-위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.</textarea>
+위 조건으로 1단계 구축 범위와 일정·비용을 안내받고 싶습니다.</textarea>
         </div>
         <div class="ss-side">
           <a class="ss-cta" id="ssCta" href="#consultForm" data-i18n="svc.cta">이 단계로 온라인 무료상담 →</a>
@@ -1848,7 +1856,7 @@
           <div class="pplan-row"><b data-i18n="price.t2incB">기본 포함 7개 모듈 — 공급가 1,000만 원 / VAT 포함 1,100만 원</b><small data-i18n="price.t2inc">코어 엔진·리스크 418만 · 기본 전략 2종 242만 · 증권사 1곳 연동 99만 · 4탭 통합 UI 110만 · 워크포워드·몬테카를로 검증 77만 · 킬스위치·분할청산 66만 · 알림·실전전환·1개월 케어 88만 (모두 VAT 포함)</small></div>
           <div class="pplan-row"><b data-i18n="price.t2addB">추가 단가 (VAT 포함)</b><small data-i18n="price.t2add">3번째 전략부터 +110만 원~ / 전략 · 추가 증권사 REST +110만 원 · OCX +165만 원 · 신규 +220만 원~</small></div>
         </div>
-        <div class="p-cta"><a href="#consultForm" data-consult-stage="2" data-i18n="price.t2c">이 범위로 온라인 무료상담 →</a></div>
+        <div class="p-cta"><a href="#consultForm" data-consult-stage="1" data-i18n="price.t2c">이 범위로 온라인 무료상담 →</a></div>
       </article>
 
       <article class="pcard">
@@ -1874,7 +1882,7 @@
           <div class="pplan-row"><b data-i18n="price.t3pb2">B-2안 · 12개월 구독형</b><span class="v" data-i18n="price.t3pb2v">초기 600만 원 + 월 160만 원</span><small data-i18n="price.t3pb2s">총 2,520만 원</small></div>
           <div class="pplan-row"><b data-i18n="price.t3pm">선택 · 전담 유지보수</b><span class="v" data-i18n="price.t3pmv">월 100~150만 원</span><small data-i18n="price.t3pms">전용선·FEP 패치 대응 · 장중 장애 점검 · 지연 구간 튜닝 (신규 엔진·타사 추가는 별도 유상)</small></div>
         </div>
-        <div class="p-cta"><a href="#consultForm" data-consult-stage="3" data-i18n="price.t3c">이 범위로 온라인 무료상담 →</a></div>
+        <div class="p-cta"><a href="#consultForm" data-consult-stage="2" data-i18n="price.t3c">이 범위로 온라인 무료상담 →</a></div>
       </article>
     </div>
 
@@ -2059,7 +2067,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q6">비용과 기간은 어떻게 되나요?</summary>
-          <div class="ans" data-i18n="faq.a6"><b>2단계(전용 API 풀스택)는 VAT 포함 1,100만 원~(공급가 1,000만 원), 3단계(초고속 DMA 인프라)는 VAT 포함 2,200만 원~(공급가 2,000만 원)</b>입니다. 2단계는 <b>2전략 + 1증권사</b>가 기본 포함(7개 기본 모듈 합산 공급가 1,000만 원)이며, 3번째 전략부터 +110만 원~, 추가 증권사는 REST +110만 원 · OCX +165만 원 · 신규 +220만 원~(VAT 포함)이 가산됩니다. 결제는 A안 일시 구축형(1,100만 원 · 월 고정비 0원), B-1안 6개월 구독형(초기 300만 원 + 월 150만 원), B-2안 12개월 구독형(초기 300만 원 + 월 80만 원) 중에서 고르시고, 원하시면 월 50~80만 원의 유지보수를 붙일 수 있습니다. <b>상담 → 범위 확정 → 견적서</b> 순서로 진행하며, 시작 전에 일정과 금액을 문서로 확정합니다. 추가 요청은 별도로 합의합니다.</div>
+          <div class="ans" data-i18n="faq.a6"><b>1단계(전용 API 풀스택)는 VAT 포함 1,100만 원~(공급가 1,000만 원), 2단계(초고속 DMA 인프라)는 VAT 포함 2,200만 원~(공급가 2,000만 원)</b>입니다. 1단계는 <b>2전략 + 1증권사</b>가 기본 포함(7개 기본 모듈 합산 공급가 1,000만 원)이며, 3번째 전략부터 +110만 원~, 추가 증권사는 REST +110만 원 · OCX +165만 원 · 신규 +220만 원~(VAT 포함)이 가산됩니다. 결제는 A안 일시 구축형(1,100만 원 · 월 고정비 0원), B-1안 6개월 구독형(초기 300만 원 + 월 150만 원), B-2안 12개월 구독형(초기 300만 원 + 월 80만 원) 중에서 고르시고, 원하시면 월 50~80만 원의 유지보수를 붙일 수 있습니다. <b>상담 → 범위 확정 → 견적서</b> 순서로 진행하며, 시작 전에 일정과 금액을 문서로 확정합니다. 추가 요청은 별도로 합의합니다.</div>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q7">해외선물·옵션도 가능한가요?</summary>
@@ -2077,7 +2085,7 @@
       <div class="cqb-copy">
         <span class="cqb-eyebrow" data-i18n="cqb.eyebrow">INDIVIDUAL · CLICKQUANT</span>
         <h2 class="cqb-h" id="cqbTitle" data-i18n="cqb.h">개인용 · 클릭퀀트(ClickQuant)</h2>
-        <p class="cqb-p" data-i18n="cqb.p">외부 툴·코딩 없이 클릭만으로 국내 증권사 5곳·코인 3사 자동매매 &amp; <b>스피드주문</b> · 얼리버드 월 <b>4.9 · 12.9 · 24.9만</b></p>
+        <p class="cqb-p" data-i18n="cqb.p">코딩 없이 클릭만으로 국내 증권사 5곳·코인 3사 자동매매 &amp; <b>스피드주문</b><br>얼리버드 월 <b>4.9 · 12.9 · 24.9만</b></p>
       </div>
       <div class="cqb-actions">
         <a class="btn btn-primary cqb-btn" href="https://withhyun79-prog.github.io/clickquant-showroom/" target="_blank" rel="noopener"><span data-i18n="cqb.btn1">클릭퀀트 자세히 보기</span> <span class="ar" aria-hidden="true">↗</span></a>
@@ -2092,7 +2100,7 @@
   <div class="wrap">
     <div class="cta-box rv">
       <div class="cta-in">
-        <div>
+        <div class="cta-copy">
           <span class="eyebrow">CONTACT</span>
           <h2 style="margin-top:14px" data-i18n="cta.h2">내 계좌·내 증권사에 맞는 구성부터<br class="pc"> 함께 정리해 드립니다</h2>
           <p>
@@ -2103,20 +2111,22 @@
             상담은 무료이며, 상담 후 진행을 결정하지 않으셔도 됩니다.<br>
             계좌번호·비밀번호·API 키는 상담 단계에서 요청하지 않습니다.
           </p>
+          <div class="cta-main-actions">
+            <a class="docs-jump" href="#contract-docs">
+              <span><span data-i18n="cta.docs">계약 서류 3종 바로가기</span><small data-i18n="cta.docsSub">전략기술서 · 표준 견적서 · 용역계약서(NDA 포함)</small></span><span aria-hidden="true">→</span>
+            </a>
+            <a class="cta-btn" id="ctaForm" href="#consultForm">
+              <span data-i18n="cta.btn1">온라인 무료상담 신청서 작성하기</span><span>→</span>
+            </a>
+          </div>
         </div>
         <div class="cta-actions">
-          <a class="docs-jump" href="#contract-docs">
-            <span><span data-i18n="cta.docs">계약 서류 3종 바로가기</span><small data-i18n="cta.docsSub">전략기술서 · 표준 견적서 · 용역계약서(NDA 포함)</small></span><span aria-hidden="true">→</span>
-          </a>
-          <a class="cta-btn" id="ctaForm" href="#consultForm">
-            <span data-i18n="cta.btn1">온라인 무료상담 신청서 작성하기</span><span>→</span>
-          </a>
           <button type="button" class="cta-btn alt" id="ctaCopy">
             <span data-i18n="cta.btn2">상담 문구 복사하기</span><span>⧉</span>
           </button>
           <p class="cta-small" data-i18n="cta.small2"><b>24시간 온라인 접수 가능</b> — 아래 온라인 무료상담 신청서 5개 항목(1분)을 남겨 주시면 남겨 주신 연락처로 24시간 안에 회신드립니다. 아래 문구를 복사해 신청서에 붙여 넣으면 범위·일정·비용 정리가 빨라집니다.</p>
           <div class="contact-open on" id="contactOpen">
-            <p class="co-stage" id="coStage">선택한 단계 · 2단계: 증권사 API 단독</p>
+            <p class="co-stage" id="coStage">선택한 단계 · 1단계: 증권사 API 단독</p>
             <b data-i18n="cta.coB">먼저 정리해 두시면 상담이 빨라집니다</b>
             <ol>
               <li data-i18n="cta.coLi1">사용 중인 증권사와 상품 (국내주식 / 해외선물옵션 / 국내 파생 등)</li>
@@ -2146,8 +2156,8 @@
         <div class="cf-block">
           <label><span data-i18n="cf.stage">관심 단계</span> <span class="req">*</span></label>
           <div class="cf-radios" role="radiogroup" aria-label="관심 단계">
-            <label class="cf-opt"><input type="radio" name="cf_stage" value="2단계 · 증권사 API 단독 구축" checked><span data-i18n="cf.st2">2단계 · 증권사 API 단독 구축</span></label>
-            <label class="cf-opt"><input type="radio" name="cf_stage" value="3단계 · 증권사 DMA 직결"><span data-i18n="cf.st3">3단계 · 증권사 DMA 직결</span></label>
+            <label class="cf-opt"><input type="radio" name="cf_stage" value="ATL 맞춤 개발 · API 자동매매 (단건)" checked><span data-i18n="cf.st2">1단계 · 증권사 API 단독 구축</span></label>
+            <label class="cf-opt"><input type="radio" name="cf_stage" value="ATL 맞춤 개발 · 증권사 DMA (단건)"><span data-i18n="cf.st3">2단계 · 증권사 DMA 직결</span></label>
             <label class="cf-opt"><input type="radio" name="cf_stage" value="아직 미정 · 상담 후 결정"><span data-i18n="cf.st4">아직 미정 · 상담 후 결정</span></label>
           </div>
         </div>
@@ -2291,34 +2301,34 @@
     if (lab) { lab.textContent = UI('copied'); setTimeout(function(){ lab.textContent = UI('copyLong'); }, 2200); }
   });
 
-  // ── 서비스 3단계 선택 ──────────────────────────────
+  // ── 서비스 단계 선택 (1·2단계) ──────────────────────────────
   var STAGES = {
-    '2': {
+    '1': {
       ko: {
-        name: '2단계: 증권사 API 단독',
+        name: '1단계: 증권사 API 단독',
         meta: '전업·자체로직 · 범위에 따라 2~6주',
-        desc: '파이썬·C#·C++ 기반으로 한투·키움·교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션의 2단계 4탭 통합 콘솔(A1~A10 전략·주문/체결·성과 시뮬레이터)과 3단계 파생 DMA 관제 데모 화면에서 실제 구조를 확인하실 수 있습니다.',
-        text: '[2단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (한투 / 키움 / 교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 해외주식 / 국내파생 / 해외파생 / 암호화폐(코인거래소))\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 2단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
+        desc: '파이썬·C#·C++ 기반으로 한투·키움·교보·DB·유안타 OpenAPI에 직접 붙는 자체 알고리즘·체결·리스크 엔진을 구축합니다. 둘 이상의 전략을 한 계좌에서 돌리는 구조에 맞추며, 서비스 섹션의 1단계 4탭 통합 콘솔(A1~A10 전략·주문/체결·성과 시뮬레이터)과 2단계 파생 DMA 관제 데모 화면에서 실제 구조를 확인하실 수 있습니다.',
+        text: '[1단계 · 증권사 API 단독 구축] 상담 신청합니다.\n\n· 사용 증권사: (한투 / 키움 / 교보 / DB / 유안타)\n· 거래 상품: (국내주식 / 해외주식 / 국내파생 / 해외파생 / 암호화폐(코인거래소))\n· 자체 로직: (진입·청산·손절 규칙 2~3줄)\n· 개발 언어 희망: Python / C# / C++ (무관 포함)\n· 리스크 규칙: 1일 최대 주문 수, 손실 한도, 킬스위치 조건\n· 운영 환경: 집 PC / 서버 / VPS\n\n위 조건으로 1단계 구축 범위와 일정·비용을 안내받고 싶습니다.'
       },
       en: {
-        name: 'Stage 2: standalone broker API',
+        name: 'Stage 1: standalone broker API',
         meta: 'Full-time · own logic · 2–6 weeks depending on scope',
-        desc: 'We build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Korea Investment, Kiwoom, Kyobo, DB and Yuanta OpenAPI. It is designed for running more than one strategy in a single account, and you can see the structure in the Stage 2 four-tab console (A1–A10 strategies, orders and fills, performance simulator) and the Stage 3 derivatives DMA console demo.',
-        text: '[Stage 2 · Standalone broker API build] Consultation request.\n\n· Broker: (Korea Investment / Kiwoom / Kyobo / DB / Yuanta)\n· Instruments: (Korean equities / overseas equities / domestic derivatives / overseas derivatives / crypto exchange)\n· Own logic: (entry, exit and stop rules in 2–3 lines)\n· Preferred language: Python / C# / C++ (no preference included)\n· Risk rules: daily maximum order count, loss limit, kill-switch condition\n· Runtime: home PC / server / VPS\n\nI would like the Stage 2 scope, timeline and cost for these conditions.'
+        desc: 'We build a strategy, execution and risk engine in Python, C# or C++ that talks directly to the Korea Investment, Kiwoom, Kyobo, DB and Yuanta OpenAPI. It is designed for running more than one strategy in a single account, and you can see the structure in the Stage 1 four-tab console (A1–A10 strategies, orders and fills, performance simulator) and the Stage 2 derivatives DMA console demo.',
+        text: '[Stage 1 · Standalone broker API build] Consultation request.\n\n· Broker: (Korea Investment / Kiwoom / Kyobo / DB / Yuanta)\n· Instruments: (Korean equities / overseas equities / domestic derivatives / overseas derivatives / crypto exchange)\n· Own logic: (entry, exit and stop rules in 2–3 lines)\n· Preferred language: Python / C# / C++ (no preference included)\n· Risk rules: daily maximum order count, loss limit, kill-switch condition\n· Runtime: home PC / server / VPS\n\nI would like the Stage 1 scope, timeline and cost for these conditions.'
       }
     },
-    '3': {
+    '2': {
       ko: {
-        name: '3단계: 증권사 DMA 직결',
+        name: '2단계: 증권사 DMA 직결',
         meta: '초고속·전문가/법인 · 프로젝트별 협의',
         desc: 'FEP·주문 세션 직결, 초저지연(C/C++) 주문·청산·킬스위치 아키텍처와 거래소 동시호가·장중 고속 매매를 설계·검증하는 기술 컨설팅입니다. 개발팀과 함께 지연 구간을 측정하고 병목을 정리합니다.',
-        text: '[3단계 · 증권사 DMA 직결] 상담 신청합니다.\n\n· 증권사 / 계좌: (예: 국내 증권사 파생 DMA)\n· 거래 상품·시장: (국내파생 / 해외파생 등)\n· 현재 환경: 호가 수신 방식, 서버·회선, 사용 언어(C/C++)\n· 목표: 주문 지연 구간, 동시호가 대응, 킬스위치·청산 요건\n· 검토 희망 범위: 아키텍처 설계 / 지연 측정·병목 분석 / 엔진·코드 리뷰\n\n위 조건으로 3단계 컨설팅 범위와 일정을 안내받고 싶습니다.'
+        text: '[2단계 · 증권사 DMA 직결] 상담 신청합니다.\n\n· 증권사 / 계좌: (예: 국내 증권사 파생 DMA)\n· 거래 상품·시장: (국내파생 / 해외파생 등)\n· 현재 환경: 호가 수신 방식, 서버·회선, 사용 언어(C/C++)\n· 목표: 주문 지연 구간, 동시호가 대응, 킬스위치·청산 요건\n· 검토 희망 범위: 아키텍처 설계 / 지연 측정·병목 분석 / 엔진·코드 리뷰\n\n위 조건으로 2단계 컨설팅 범위와 일정을 안내받고 싶습니다.'
       },
       en: {
-        name: 'Stage 3: direct broker DMA',
+        name: 'Stage 2: direct broker DMA',
         meta: 'Ultra-low latency · pro / institutional · scoped per project',
         desc: 'Technical consulting that designs and validates FEP and order-session direct connection, the low-latency (C/C++) order, exit and kill-switch architecture, and exchange auction and intraday high-speed trading. We measure the latency segments together with your development team and clear the bottlenecks.',
-        text: '[Stage 3 · Direct broker DMA] Consultation request.\n\n· Broker / account: (e.g. domestic broker derivatives DMA)\n· Instruments / market: (domestic derivatives / overseas derivatives, etc.)\n· Current setup: how quotes are received, server and line, language in use (C/C++)\n· Goals: order latency segments, auction handling, kill-switch and exit requirements\n· Scope to review: architecture design / latency measurement and bottleneck analysis / engine and code review\n\nI would like the Stage 3 consulting scope and timeline for these conditions.'
+        text: '[Stage 2 · Direct broker DMA] Consultation request.\n\n· Broker / account: (e.g. domestic broker derivatives DMA)\n· Instruments / market: (domestic derivatives / overseas derivatives, etc.)\n· Current setup: how quotes are received, server and line, language in use (C/C++)\n· Goals: order latency segments, auction handling, kill-switch and exit requirements\n· Scope to review: architecture design / latency measurement and bottleneck analysis / engine and code review\n\nI would like the Stage 2 consulting scope and timeline for these conditions.'
       }
     }
   };
@@ -2360,7 +2370,7 @@
     post: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/formResponse',
     e: { name: 'entry.752993406', contact: 'entry.415713254', stage: 'entry.454816183', brokers: 'entry.774566840', text: 'entry.813843962' }
   };
-  var CF_STAGE_VAL = { '2': '2단계 · 증권사 API 단독 구축', '3': '3단계 · 증권사 DMA 직결' };
+  var CF_STAGE_VAL = { '1': 'ATL 맞춤 개발 · API 자동매매 (단건)', '2': 'ATL 맞춤 개발 · 증권사 DMA (단건)' };
   var CF_KO = {
     errName: '성함 또는 닉네임을 입력해 주세요.',
     errContact: '회신받을 연락처를 입력해 주세요.',
@@ -2471,7 +2481,7 @@
   var EN = window.ATL_EN || {};
   var KO_UI = { copy: '복사', copied: '복사됨 ✓', copyLong: '상담 문구 복사하기', stagePrefix: '선택한 단계 · ' };
   var LANG = (document.documentElement.getAttribute('data-lang') === 'en') ? 'en' : 'ko';
-  var currentStage = '2';
+  var currentStage = '1';
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang-sw .ls'));
 
   function UI(key){

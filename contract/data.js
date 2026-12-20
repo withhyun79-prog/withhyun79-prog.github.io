@@ -20,8 +20,8 @@
       },
       opt: {
         stage: {
-          '2': '2단계 · 전용 API 자동매매',
-          '3': '3단계 · 초고속 DMA 직결'
+          '1': '1단계 · 전용 API 자동매매',
+          '2': '2단계 · 초고속 DMA 직결'
         },
         brokers: ['한국투자증권', '키움증권', '교보증권', 'DB증권', '유안타증권', '바이낸스 · 바이비트', '기타 국내 증권사'],
         products: ['국내주식', '해외주식', '국내파생', '해외파생', '암호화폐(코인거래소)', '기타'],
@@ -87,7 +87,7 @@
       post: 'https://docs.google.com/forms/d/e/1FAIpQLSdhk6FnPQh4rtJOGUDhvMO5zlarfizSM8ZGnVa8RiRZ6p7Igw/formResponse',
       e: { name: 'entry.752993406', contact: 'entry.415713254', stage: 'entry.454816183', brokers: 'entry.774566840', text: 'entry.813843962' },
       opt: {
-        stage: { '2': '2단계 · 증권사 API 단독 구축', '3': '3단계 · 증권사 DMA 직결', 'undecided': '아직 미정 · 상담 후 결정' }
+        stage: { '1': 'ATL 맞춤 개발 · API 자동매매 (단건)', '2': 'ATL 맞춤 개발 · 증권사 DMA (단건)', 'undecided': '아직 미정 · 상담 후 결정' }
       }
     }
   };

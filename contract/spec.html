@@ -307,10 +307,10 @@
 
       <div class="fsec">
         <h3><span class="n">2</span> 희망 개발 단계 <span class="req">*</span></h3>
-        <div class="fsec-hint">대표 주력은 2단계 전용 API 자동매매이고, 3단계 초고속 DMA 직결로 확장합니다. 한 가지만 선택합니다.</div>
+        <div class="fsec-hint">대표 주력은 1단계 전용 API 자동매매이고, 2단계 초고속 DMA 직결로 확장합니다. 한 가지만 선택합니다.</div>
         <div class="radios" id="stageGroup" role="radiogroup" aria-label="희망 개발 단계">
-          <label class="radio"><input type="radio" name="stage" value="2" checked> 2단계 · 전용 API 자동매매 (VAT 포함 1,100만 원~)</label>
-          <label class="radio"><input type="radio" name="stage" value="3"> 3단계 · 초고속 DMA 직결 (VAT 포함 2,200만 원~)</label>
+          <label class="radio"><input type="radio" name="stage" value="1" checked> 1단계 · 전용 API 자동매매 (VAT 포함 1,100만 원~)</label>
+          <label class="radio"><input type="radio" name="stage" value="2"> 2단계 · 초고속 DMA 직결 (VAT 포함 2,200만 원~)</label>
         </div>
       </div>
 
@@ -356,7 +356,7 @@
 
       <div class="fsec">
         <h3><span class="n">7</span> 추가 기능 · 인프라 · 유지보수 선택</h3>
-        <div class="fsec-hint">4탭 UI·킬스위치·워크포워드·몬테카를로 검증·텔레그램 알림은 TIER 02 기본 구성에 포함(0원)되며, 3단계로 확장해도 같은 실행 엔진을 이어 씁니다. 아래는 추가로 선택하는 유상 옵션입니다.</div>
+        <div class="fsec-hint">4탭 UI·킬스위치·워크포워드·몬테카를로 검증·텔레그램 알림은 TIER 02 기본 구성에 포함(0원)되며, 2단계로 확장해도 같은 실행 엔진을 이어 씁니다. 아래는 추가로 선택하는 유상 옵션입니다.</div>
 
         <div class="sub-h" style="margin-top:4px"><h3 style="font-size:13.4px">API 유상 추가기능 메뉴판 <span class="gold">(VAT 포함 · 확정)</span></h3></div>
         <div class="checks">
@@ -665,8 +665,8 @@
   }
 
   /* ---------- add-ons & estimate ---------- */
-  function baseCount() { var st = document.querySelector('input[name="stage"]:checked'); return st && st.value === '2' ? 2 : 1; }
-  function stage() { var st = document.querySelector('input[name="stage"]:checked'); return st ? st.value : '2'; }
+  function baseCount() { var st = document.querySelector('input[name="stage"]:checked'); return st && st.value === '1' ? 2 : 1; }
+  function stage() { var st = document.querySelector('input[name="stage"]:checked'); return st ? st.value : '1'; }
 
   function newCount() { return newStrats.length; }
   function totalStrategyCount() { return newStrats.length + selectedValues('strategy').length; }
@@ -705,7 +705,7 @@
     var st = stage();
     var lines = [];
     var base = 0, baseLabel = '';
-    if (st === '3') { base = 22000000; baseLabel = 'TIER 03 초고속 DMA 기본 (VAT 포함)'; }
+    if (st === '2') { base = 22000000; baseLabel = 'TIER 03 초고속 DMA 기본 (VAT 포함)'; }
     else { base = 11000000; baseLabel = 'TIER 02 전용 API 풀스택 기본 (VAT 포함)'; }
     var vatAdd = 0;
     var es = extraStrategyCount();
@@ -811,7 +811,7 @@
     L.push('5. 사용 증권사·거래소: ' + (selectedValues('broker').join(', ') || '(미선택)'));
     L.push('6. 대상 상품군: ' + (selectedValues('product').join(', ') || '(미선택)'));
     L.push('7. 구축 전략 (총 ' + tc + '개' + (tc ? ' = 신규 맞춤 ' + nc + ' + 기존 레퍼런스 ' + rc : '') + '): ' + (stratNames.join(' / ') || '(미선택)') +
-      (stage() === '2' ? ' — TIER 02 기본 2전략 포함' + (extraStrategyCount() > 0 ? ', 초과 ' + extraStrategyCount() + '종 가산' : '') : ''));
+      (stage() === '1' ? ' — TIER 02 기본 2전략 포함' + (extraStrategyCount() > 0 ? ', 초과 ' + extraStrategyCount() + '종 가산' : '') : ''));
     if (tc) {
       newStrats.forEach(function (s, i) {
         L.push('   [신규 맞춤 전략 #' + (i + 1) + '] ' + newMetaLine(s));
