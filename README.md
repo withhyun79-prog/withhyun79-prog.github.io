@@ -39,7 +39,7 @@
 
 - `index.html` 은 `.build/build_split_atl.py` 가 생성합니다 — 원본 `.build/backup-20261220-clickquant/index.html`(efe10cf, 클릭퀀트 이전 API·DMA 레이아웃)에서 뼈대를, `.build/qc-main-a1cf251.html`(7c350d4에서 정리된 ATL 섹션)에서 2·3단계 서비스·가격표·6곳 링크 등을 가져와 조립합니다. (이전 `.build/build_clickquant_home.py` 는 7c350d4 시점 산출물로, 지금 index.html과는 무관)
 - `i18n-en.js` 는 `.build/build_split_atl_i18n.py` 가 `index.html`에 실제로 쓰인 키만 추려 생성합니다.
-- 아키텍처 흐름도 원본은 `.build/arch_v5.html`(→ `assets/arch-api-overview.png`, 1920×1280) · `.build/arch_v4.html`의 DMA 도면(`arch-dma-overview.png`).
+- 아키텍처 흐름도 원본은 `.build/arch_v5.html`(→ `assets/arch-api-overview.png`, 1920×1280) · `.build/arch_v4.html`의 DMA 도면(`arch-dma-overview.png`). 공유 이미지 `og-image.png`(1200×630) 원본은 `.build/og_v5.html`.
 - 배포: `git add -A && git commit -m "..." && git push origin main` (GitHub Pages가 1~2분 내 반영)
 - 검수: `.build/check_split_atl.py` (1280/390 · KR/EN 가로넘침·헤더 1줄·콘솔오류·TradingView/웹훅 노출 0건 점검)
 - 금지: `TradingView` / `트레이딩뷰` / `웹훅` 문구를 페이지·영문 문자열·흐름도 이미지에 노출하지 않습니다.
