@@ -23,7 +23,7 @@
           '1': '1단계 · 전용 API 자동매매',
           '2': '2단계 · 초고속 DMA 직결'
         },
-        brokers: ['한국투자증권', '키움증권', '교보증권', 'DB증권', '유안타증권', '바이낸스 · 바이비트', '기타 국내 증권사'],
+        brokers: ['한국투자증권', '키움증권', '교보증권', 'DB증권', '유안타증권', '바이낸스', '기타 국내 증권사'],
         products: ['국내주식', '해외주식', '국내파생', '해외파생', '암호화폐(코인거래소)', '기타'],
         count: ['1개 전략', '2개 전략 (전용 API 풀스택 기본 포함)', '3개 전략 (+110만 원~)', '4~5개 전략', '6~9개 전략', '10개 이상 / 맞춤 협의'],
         pay: [
@@ -142,11 +142,11 @@
       sub: 'MGC(금) · MCL(원유) · 6E(유로/달러) · 유럽~미국 개장 60분 레인지',
       brokers: '한투 · 키움 · DB · 유안타', product: '해외파생' },
     { code: 'A9', asset: 'crypto', assetName: '코인거래소', name: '코인 선물 일목·돈치안 돌파',
-      sub: 'Binance · Bybit USDT-M 무기한 · 4시간~일봉 · 1일 레짐 게이트',
-      brokers: 'Binance · Bybit', product: '암호화폐(코인거래소)' },
+      sub: 'Binance USDT-M 무기한 · 4시간~일봉 · 1일 레짐 게이트',
+      brokers: 'Binance', product: '암호화폐(코인거래소)' },
     { code: 'A10', asset: 'crypto', assetName: '코인거래소', name: '코인 펀딩비 캐리 델타 뉴트럴',
-      sub: 'Binance · Bybit USDT-M · 현물 매수 + 선물 1배 숏 · 방향 노출 제거',
-      brokers: 'Binance · Bybit', product: '암호화폐(코인거래소)' }
+      sub: 'Binance USDT-M · 현물 매수 + 선물 1배 숏 · 방향 노출 제거',
+      brokers: 'Binance', product: '암호화폐(코인거래소)' }
   ];
 
   /* TIER 02 기본 7모듈 — 공급가 10,000,000 / VAT 포함 11,000,000 */
