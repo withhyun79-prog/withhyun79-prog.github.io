@@ -80,7 +80,7 @@ window.ATL_EN = {
   "cqb.btn2": "Order desk demo",
   "cqb.eyebrow": "INDIVIDUAL · CLICKQUANT",
   "cqb.h": "Individual · ClickQuant",
-  "cqb.p": "Click only, no code — automate 8 Korean brokers &amp; 3 coin exchanges, with <b>speed order</b><br>Early bird <b>KRW 49,000 · 129,000 · 249,000</b> / month",
+  "cqb.p": "Connection status for 7 Korean brokers and 3 crypto exchanges.<br>Korea Investment and DB checked for domestic derivatives quotes and free HKE data. Yuanta production COM connection confirmed.<br>Early bird <b>KRW 49,000 · 129,000 · 249,000</b> / month",
   "cta.btn1": "Fill in the Free Online Consultation form",
   "cta.btn2": "Copy the consultation text",
   "cta.coB": "It helps to have these ready",
