@@ -4,7 +4,7 @@
 개인용 **클릭퀀트(ClickQuant)** 는 별도 시연장(`https://withhyun79-prog.github.io/clickquant-showroom/`)으로 분리하고, 이 페이지에서는 상단 내비 `클릭퀀트 ↗` 와 가격표 아래 배너 카드 1장으로만 연결합니다.
 
 - 라이브: https://withhyun79-prog.github.io/
-- 구성: `index.html` (외부 의존성 없는 단일 파일), `i18n-en.js` (KR|EN 토글 영문 문자열), `assets/` 화면 캡처·아키텍처 흐름도, `og-image.png`, `promo-shorts.mp4` (43초 ATL 홍보영상), `contract/` 온라인 계약 서류 3종
+- 구성: `index.html` (외부 의존성 없는 단일 파일), `i18n-en.js` (KR|EN 토글 영문 문자열), `assets/` 화면 캡처·아키텍처 흐름도 · 내장 `수익분석` 로컬 CSV 위젯(`assets/pnl-sim-core.js` 계산 코어 + `assets/atl-pnl.js` 화면 스크립트, 외부 요청 0), `og-image.png`, `promo-shorts.mp4` (43초 ATL 홍보영상), `contract/` 온라인 계약 서류 3종
 - 클릭퀀트(분리): https://withhyun79-prog.github.io/clickquant-showroom/ · 주문 데스크 시연 `.../clickquant-showroom/ui-demo/monitor.html`
 
 ## 페이지 순서 (2026-12-20 분리 복구, `#45379`)
@@ -41,6 +41,7 @@
 - `index.html` 은 `.build/build_split_atl.py` 가 생성합니다 — 원본 `.build/backup-20261220-clickquant/index.html`(efe10cf, 클릭퀀트 이전 API·DMA 레이아웃)에서 뼈대를, `.build/qc-main-a1cf251.html`(7c350d4에서 정리된 ATL 섹션)에서 2·3단계 서비스·가격표·6곳 링크 등을 가져와 조립합니다. (이전 `.build/build_clickquant_home.py` 는 7c350d4 시점 산출물로, 지금 index.html과는 무관)
 - `i18n-en.js` 는 `.build/build_split_atl_i18n.py` 가 `index.html`에 실제로 쓰인 키만 추려 생성합니다.
 - 아키텍처 흐름도 원본은 `.build/arch_v5.html`(→ `assets/arch-api-overview.png`, 1920×1280) · `.build/arch_dma_v6.html`(→ `assets/arch-dma-overview.png`, 1920×1200, `shot_arch_dma_v6.py`로 캡처; 2026-12-21 패치 박스 없는 단일 도면 재제작, 소제목 `STAGE 02`, `?v=20261221fix`). 공유 이미지 `og-image.png`(1200×630) 원본은 `.build/og_v5.html`.
+- 내장 `수익분석`(`#models` 섹션 `#atlPnl`): 옛 정적 예시 리포트(`assets/sim-report-sample.png`)를 삭제하고 실제 로컬 CSV 계산 위젯으로 교체했습니다. 계산 코어 `assets/pnl-sim-core.js`(원본 `atl-quant-lab/shared/pnl-sim/pnl-sim-core.js` 복사) + 화면 `assets/atl-pnl.js` + `index.html` `#atlPnl` 스코프 CSS. 모든 입력은 공란·미선택에서 시작(T-068)하며 `샘플(가상 예시)` 버튼을 눌렀을 때만 가상 데이터가 들어갑니다.
 - 배포: `git add -A && git commit -m "..." && git push origin main` (GitHub Pages가 1~2분 내 반영)
 - 검수: `.build/check_split_atl.py` (1280/390 · KR/EN 가로넘침·헤더 1줄·콘솔오류·TradingView/웹훅 노출 0건 점검)
 - 금지: `TradingView` / `트레이딩뷰` / `웹훅` 문구를 페이지·영문 문자열·흐름도 이미지에 노출하지 않습니다.
