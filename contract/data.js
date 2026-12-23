@@ -1,5 +1,5 @@
 /* ATL 온라인 계약 3종 — 공통 데이터 (2026-12-18 기준 · 홈페이지 라이브와 동일)
-   · 5대 자산군 · 10전략(A1~A10) · 5개 증권사 × 4대 시장 매트릭스
+   · 5대 자산군 · 10전략(A1~A10) · 4개 증권사 × 4대 시장 매트릭스
    · TIER 02 기본 7모듈(공급가 1,000만 / VAT 포함 1,100만) · 추가 단가 · API 유상 추가기능 메뉴판
    · 구글폼 formResponse 백그라운드 전송 URL·entry ID (2026-12-18 viewform 실측) */
 (function () {
@@ -23,7 +23,7 @@
           '1': '1단계 · 전용 API 자동매매',
           '2': '2단계 · 초고속 DMA 직결'
         },
-        brokers: ['한국투자증권', '키움증권', '교보증권', 'DB증권', '유안타증권', '바이낸스', '기타 국내 증권사'],
+        brokers: ['한국투자증권', '키움증권', 'DB증권', '유안타증권', '바이낸스', '기타 국내 증권사'],
         products: ['국내주식', '해외주식', '국내파생', '해외파생', '암호화폐(코인거래소)', '기타'],
         count: ['1개 전략', '2개 전략 (전용 API 풀스택 기본 포함)', '3개 전략 (+110만 원~)', '4~5개 전략', '6~9개 전략', '10개 이상 / 맞춤 협의'],
         pay: [
@@ -92,7 +92,7 @@
     }
   };
 
-  /* 5개 증권사 × 4대 시장 — 라이브 홈페이지(index.html, 커밋 9c9cb3c/15da44d) 매트릭스와 동일 */
+  /* 4개 증권사 × 4대 시장 — 라이브 홈페이지(index.html, 커밋 9c9cb3c/15da44d) 매트릭스와 동일 */
   var BROKERS = [
     { key: 'hantu', name: '한국투자증권', short: '한투', sub: '4대 시장 REST', kr: true, us: true, kd: true, od: true,
       how: 'REST / WebSocket', howNote: '', formValue: '한국투자증권', addon: 'rest' },
@@ -101,9 +101,7 @@
     { key: 'db', name: 'DB증권', short: 'DB', sub: '4대 시장 REST', kr: true, us: true, kd: true, od: true,
       how: 'REST / WebSocket', howNote: '', formValue: 'DB증권', addon: 'rest' },
     { key: 'yuanta', name: '유안타증권', short: '유안타', sub: '4대 시장 · 해외주식 미국·대만', kr: true, us: true, kd: true, od: true,
-      usNote: '미국·대만', how: 'Windows COM · 표준 DLL', howNote: 'C/C++ · C# · VB', formValue: '유안타증권', addon: 'ocx' },
-    { key: 'kyobo', name: '교보증권', short: '교보', sub: '국내주식·파생 + 해외파생 별도', kr: true, us: false, kd: true, od: true,
-      odNote: '국제선물부 별도 신청', how: 'OpenAPI · Windows C/C++ 모듈', howNote: '해외파생은 국제선물부 별도 신청', formValue: '교보증권', addon: 'ocx' }
+      usNote: '미국·대만', how: 'Windows COM · 표준 DLL', howNote: 'C/C++ · C# · VB', formValue: '유안타증권', addon: 'ocx' }
   ];
 
   /* 5대 자산군 — 국내주식 → 해외주식 → 국내파생 → 해외파생 → 코인거래소 */
@@ -119,10 +117,10 @@
   var STRATEGIES = [
     { code: 'A1', asset: 'krEq', assetName: '국내주식', name: '일목 + 거래량 변동성 돌파',
       sub: '코스피·코스닥 · 일봉 지표 + 장중 신호 · 최대 5종목 · 하락 레짐 현금 대기',
-      brokers: '한투 · 키움 · 교보 · DB · 유안타', product: '국내주식' },
+      brokers: '한투 · 키움 · DB · 유안타', product: '국내주식' },
     { code: 'A2', asset: 'krEq', assetName: '국내주식', name: '20/55일 신고가 스윙 추세추종',
       sub: '코스피·코스닥 · 일봉 · 수일~수주 보유 · ATR 역가중 분산',
-      brokers: '한투 · 키움 · 교보 · DB · 유안타', product: '국내주식' },
+      brokers: '한투 · 키움 · DB · 유안타', product: '국내주식' },
     { code: 'A3', asset: 'usEq', assetName: '해외주식', name: '미국 섹터·지수 추세 추종',
       sub: '미국 섹터·지수 ETF/주식(SPY·QQQ·XLK·XLF·XLE) · 정규장 · 최대 5종목',
       brokers: '한투 · 키움 · DB', product: '해외주식' },
@@ -131,10 +129,10 @@
       brokers: '한투 · 키움 · DB', product: '해외주식' },
     { code: 'A5', asset: 'kd', assetName: '국내파생', name: '지수선물 당일 돌파 ORB + 노이즈 필터',
       sub: '코스피200 지수선물 · 08:45~09:00 레인지 · 당일 청산 · 롱/숏 양방향',
-      brokers: '한투 · 키움 · 교보 · DB · 유안타', product: '국내파생' },
+      brokers: '한투 · 키움 · DB · 유안타', product: '국내파생' },
     { code: 'A6', asset: 'kd', assetName: '국내파생', name: '코스피200 옵션 조건부 양매수',
       sub: 'KOSPI200 옵션(위클리 포함) · 5중 진입 게이트 · 기계적 청산',
-      brokers: '한투 · 키움 · 교보 · DB · 유안타', product: '국내파생' },
+      brokers: '한투 · 키움 · DB · 유안타', product: '국내파생' },
     { code: 'A7', asset: 'od', assetName: '해외파생', name: 'CME 지수선물 세션 추세추종',
       sub: 'MNQ(나스닥100 마이크로) · MES(S&P500 마이크로) · 본장 + 야간 세션',
       brokers: '한투 · 키움 · DB · 유안타', product: '해외파생' },
@@ -164,7 +162,7 @@
   var BASE_ADDONS = [
     { id: 'strategy', name: '추가 전략 (3번째부터)', unit: '1종당', supply: 1000000, price: 1100000, from: true },
     { id: 'rest', name: '추가 증권사 — REST 어댑터', unit: '1곳당', sub: '한투 · 키움주식 · DB · 코인', supply: 1000000, price: 1100000 },
-    { id: 'ocx', name: '추가 증권사 — OCX/COM 사이드카', unit: '1곳당', sub: '유안타 · 교보 · 키움선물', supply: 1500000, price: 1650000 },
+    { id: 'ocx', name: '추가 증권사 — OCX/COM 사이드카', unit: '1곳당', sub: '유안타 · 키움선물', supply: 1500000, price: 1650000 },
     { id: 'newb', name: '추가 증권사 — 신규 어댑터', unit: '1곳당', sub: 'API 문서 분석 · 인증 · 주문/체결/잔고 전수 테스트', supply: 2000000, price: 2200000, from: true }
   ];
 
