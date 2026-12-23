@@ -702,13 +702,173 @@
   .feat p{font-size:13px;color:var(--ink-soft);line-height:1.74}
   .feat p+p{margin-top:8px}
   .feat p b{color:var(--gold-bright);font-weight:700}
-  /* simulation report figure */
-  .simrep{margin-top:36px}
-  .sr-head{max-width:900px;margin-bottom:18px}
+  /* ── 수익분석 (내장 · 로컬 CSV · ATL 다크 테마) ───────────────── */
+  .simrep{margin-top:40px;scroll-margin-top:90px}
+  .sr-head{max-width:920px;margin-bottom:18px}
   .sr-head h3{font-size:clamp(21px,2.4vw,28px);margin-top:10px}
   .sr-head p{margin-top:12px;font-size:14.6px;color:var(--ink-soft);line-height:1.8}
   .sr-head p b{color:var(--gold-bright);font-weight:700}
-  .simrep-fig .body{background:#070c16}
+  #atlPnl{
+    --p-bg:#070c16; --p-card:#0a1322; --p-line-soft:rgba(255,255,255,.075);
+    --p-ink:#eef3fa; --p-soft:#b9c5d6; --p-mute:#7d8ba1;
+    --p-goldb:#f2d27a; --p-pos:#3ddc97; --p-neg:#ff6b6b; --p-cyan:#6fd3f2; --p-violet:#b18cff;
+    position:relative; margin-top:16px; padding:16px 18px 18px; border-radius:20px;
+    border:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.005)), var(--p-bg);
+    color:var(--p-ink); font-size:13.5px; line-height:1.5; letter-spacing:0;
+    box-shadow:0 30px 70px -46px rgba(0,0,0,.95);
+  }
+  #atlPnl *,#atlPnl *::before,#atlPnl *::after{box-sizing:border-box}
+  #atlPnl [hidden]{display:none !important}
+  #atlPnl .num{font-variant-numeric:tabular-nums}
+  #atlPnl h2{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin:0}
+  #atlPnl p{margin:0}
+  #atlPnl button,#atlPnl input,#atlPnl select{font-family:inherit}
+  #atlPnl button{cursor:pointer}
+  #atlPnl .p-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  #atlPnl .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  #atlPnl .tab{appearance:none;border:1px solid var(--p-line-soft);background:rgba(255,255,255,.02);
+    padding:9px 15px;border-radius:11px;font-size:13px;font-weight:700;color:var(--p-soft);
+    display:inline-flex;align-items:center;gap:8px;letter-spacing:0;transition:.18s}
+  #atlPnl .tab:hover{color:var(--p-ink);border-color:rgba(212,175,55,.35)}
+  #atlPnl .tab .tab-dot{width:7px;height:7px;border-radius:50%;background:#4b5a70;display:inline-block}
+  #atlPnl .tab.is-active{background:linear-gradient(135deg,rgba(242,210,122,.16),rgba(212,175,55,.06));border-color:rgba(212,175,55,.55);color:var(--p-goldb)}
+  #atlPnl .tab.is-active .tab-dot{background:var(--p-goldb);box-shadow:0 0 8px rgba(242,210,122,.8)}
+  #atlPnl .p-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #atlPnl .badge-sample{display:inline-block;background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(251,191,36,.55);
+    font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  #atlPnl .badge-file{display:inline-block;background:rgba(61,220,151,.12);color:#8ff0c4;border:1px solid rgba(61,220,151,.45);
+    font-weight:700;font-size:12px;padding:4px 11px;border-radius:999px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+  #atlPnl .upload-card{border:1px solid var(--p-line-soft);border-radius:16px;background:rgba(255,255,255,.02);padding:12px 14px 10px}
+  #atlPnl .dropzone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed rgba(212,175,55,.32);border-radius:13px;
+    background:rgba(212,175,55,.035);padding:11px 14px;cursor:pointer;transition:background .15s,border-color .15s;outline:none}
+  #atlPnl .dropzone:hover,#atlPnl .dropzone:focus-visible{border-color:rgba(242,210,122,.7);background:rgba(212,175,55,.07)}
+  #atlPnl .dropzone.over{border-color:var(--p-goldb);background:rgba(212,175,55,.12)}
+  #atlPnl .dz-icon{width:36px;height:36px;border-radius:50%;background:rgba(212,175,55,.14);color:var(--p-goldb);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:0 0 auto}
+  #atlPnl .dz-text{flex:1 1 240px;min-width:200px}
+  #atlPnl .dz-text b{display:block;font-size:13.5px;color:var(--p-ink)}
+  #atlPnl .dz-text span{display:block;font-size:12px;color:var(--p-mute);margin-top:2px}
+  #atlPnl .dz-actions{display:flex;gap:7px;flex-wrap:wrap}
+  #atlPnl .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border-radius:10px;
+    font-size:12.5px;font-weight:700;white-space:nowrap;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.04);color:var(--p-ink);transition:.18s;letter-spacing:0;box-shadow:none}
+  #atlPnl .btn:hover:not(:disabled){background:rgba(255,255,255,.09);border-color:rgba(212,175,55,.45);transform:none;box-shadow:none}
+  #atlPnl .btn:disabled{opacity:.45;cursor:not-allowed}
+  #atlPnl .btn-primary{background:linear-gradient(135deg,var(--p-goldb),var(--gold));border-color:transparent;color:#160f04;box-shadow:0 8px 22px rgba(212,175,55,.2)}
+  #atlPnl .btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#ffe49a,var(--p-goldb));border-color:transparent;box-shadow:0 10px 26px rgba(212,175,55,.3);transform:none}
+  #atlPnl .btn-ghost{background:transparent;border-color:transparent;color:var(--p-soft)}
+  #atlPnl .btn-ghost:hover:not(:disabled){background:rgba(255,255,255,.06);border-color:transparent}
+  #atlPnl .data-meta{margin-top:8px;font-size:12px;color:var(--p-soft);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:18px}
+  #atlPnl .data-meta b{color:var(--p-ink)}
+  #atlPnl .data-meta .dot-ok{width:7px;height:7px;border-radius:50%;background:var(--p-pos);display:inline-block;margin-right:6px}
+  #atlPnl .data-meta .dot-sample{width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block;margin-right:6px}
+  #atlPnl .data-meta .err{color:var(--p-neg);font-weight:700}
+  #atlPnl .p-optrow{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px solid var(--p-line-soft)}
+  #atlPnl .p-optrow label{font-size:12px;font-weight:700;color:var(--p-soft)}
+  #atlPnl .p-optrow input{width:132px}
+  #atlPnl .p-optrow small{font-size:11px;color:var(--p-mute)}
+  #atlPnl .tag-sample{display:inline-block;margin-left:4px;font-size:10px;font-weight:800;color:#fcd34d;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.5);border-radius:999px;padding:1px 7px;white-space:nowrap}
+  #atlPnl select,#atlPnl input[type="number"]{border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:6px 10px;font-size:12.5px;color:var(--p-ink);background:#0c1626;max-width:100%}
+  #atlPnl input[type="number"]::placeholder{color:#5b6b82}
+  #atlPnl select:focus,#atlPnl input[type="number"]:focus{outline:2px solid rgba(242,210,122,.6);outline-offset:1px}
+  #atlPnl .charts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  #atlPnl .card{background:var(--p-card);border:1px solid var(--p-line-soft);border-radius:14px;padding:13px 15px;min-width:0}
+  #atlPnl .card-head{margin-bottom:8px}
+  #atlPnl .card-head.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  #atlPnl .card-sub{font-size:11.8px;color:var(--p-mute);margin-top:3px;line-height:1.55}
+  #atlPnl .chart2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #atlPnl .chart{width:100%;min-width:0}
+  #atlPnl .chart-svg{display:block;width:100%;height:auto}
+  #atlPnl .empty-chart{border:1px dashed rgba(255,255,255,.14);border-radius:11px;padding:22px 12px;text-align:center;color:var(--p-mute);font-size:12px;background:rgba(255,255,255,.015)}
+  #atlPnl .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #atlPnl .kpi{background:var(--p-card);border:1px solid var(--p-line-soft);border-radius:12px;padding:10px 12px;min-width:0}
+  #atlPnl .kpi .k-label{font-size:11.2px;color:var(--p-mute);font-weight:700}
+  #atlPnl .kpi .k-value{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;color:var(--p-ink)}
+  #atlPnl .kpi .k-sub{font-size:10.5px;color:var(--p-mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #atlPnl .kpi.pos .k-value{color:var(--p-pos)}
+  #atlPnl .kpi.neg .k-value{color:var(--p-neg)}
+  #atlPnl .filters{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+  #atlPnl .filter-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  #atlPnl .chip{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:var(--p-soft);padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700}
+  #atlPnl .chip.is-active{background:rgba(242,210,122,.16);border-color:rgba(242,210,122,.6);color:var(--p-goldb)}
+  #atlPnl .mini-label{font-size:11.8px;font-weight:700;color:var(--p-soft)}
+  #atlPnl .legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin:2px 0 4px;font-size:11.5px;color:var(--p-soft)}
+  #atlPnl .lg{display:inline-flex;align-items:center;gap:6px}
+  #atlPnl .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+  #atlPnl .dot-actual{background:var(--p-goldb)}
+  #atlPnl .dot-sim{background:var(--p-cyan)}
+  #atlPnl .dot-win{background:var(--p-pos)}
+  #atlPnl .dot-loss{background:var(--p-neg)}
+  #atlPnl .dot-dd{background:var(--p-neg)}
+  #atlPnl .dot-roll{background:var(--p-cyan)}
+  #atlPnl .heat-block{margin-top:8px}
+  #atlPnl .heat-title{font-size:11.6px;font-weight:800;color:var(--p-soft);margin-bottom:5px}
+  #atlPnl .scroll-x{overflow-x:auto;max-width:100%;padding-bottom:3px}
+  #atlPnl .hm-grid{display:grid;gap:3px;min-width:720px}
+  #atlPnl .hm-grid.hm-24{grid-template-columns:repeat(24,minmax(0,1fr))}
+  #atlPnl .hm-grid.hm-7{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}
+  #atlPnl .hm-cell{border-radius:7px;padding:5px 2px;text-align:center;background:rgba(255,255,255,.04);color:var(--p-mute);min-width:0}
+  #atlPnl .hm-cell b{display:block;font-size:10.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #atlPnl .hm-cell small{display:block;font-size:9.5px;opacity:.85;margin-top:1px}
+  #atlPnl .hm-cell .hm-pnl{display:block;font-size:9.8px;font-weight:800;margin-top:1px;white-space:nowrap}
+  #atlPnl .hm-session{display:flex;flex-direction:column;gap:5px}
+  #atlPnl .hm-srow{display:grid;grid-template-columns:150px 1fr 130px;gap:10px;align-items:center;font-size:11.5px}
+  #atlPnl .hm-strack{height:11px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;display:flex}
+  #atlPnl .hm-sbar{height:100%}
+  #atlPnl .hm-snumbers{display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+  #atlPnl .cost-row{display:grid;grid-template-columns:82px 1fr 130px;gap:10px;align-items:center;margin-top:7px;font-size:12px}
+  #atlPnl .cost-track{height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+  #atlPnl .cost-fill{height:100%;border-radius:999px}
+  #atlPnl .cost-sum{margin-top:10px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--p-line-soft);font-size:11.8px;display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;color:var(--p-soft)}
+  #atlPnl .cost-sum b{font-variant-numeric:tabular-nums;color:var(--p-ink)}
+  #atlPnl .table-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  #atlPnl .table-wrap{overflow:auto;margin-top:8px;max-width:100%;max-height:340px}
+  #atlPnl table{border-collapse:collapse;width:100%;font-size:11.5px;min-width:760px}
+  #atlPnl th,#atlPnl td{padding:6px 8px;border-bottom:1px solid var(--p-line-soft);text-align:left;white-space:nowrap;color:var(--p-soft)}
+  #atlPnl th{color:var(--p-mute);font-weight:800;font-size:11px;background:#101b2e;position:sticky;top:0;z-index:1}
+  #atlPnl td.num,#atlPnl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  #atlPnl td.net{color:var(--p-ink);font-weight:700}
+  #atlPnl tr.win td.net{color:var(--p-pos)}
+  #atlPnl tr.loss td.net{color:var(--p-neg)}
+  #atlPnl .flag-fail{display:inline-block;font-size:10px;font-weight:800;color:#fcd34d;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.5);border-radius:999px;padding:1px 7px}
+  #atlPnl .eq-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:start}
+  #atlPnl .eq-head{margin-bottom:4px}
+  #atlPnl .eq-summary{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:8px;font-size:11.8px;color:var(--p-mute)}
+  #atlPnl .eq-summary b{color:var(--p-ink);font-variant-numeric:tabular-nums}
+  #atlPnl .eq-summary .pos{color:var(--p-pos)}
+  #atlPnl .eq-summary .neg{color:var(--p-neg)}
+  #atlPnl .eq-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px}
+  #atlPnl .eq-kpi-grid .kpi{padding:7px 10px;border-radius:11px}
+  #atlPnl .eq-kpi-grid .kpi .k-label{font-size:10.5px}
+  #atlPnl .eq-kpi-grid .kpi .k-value{font-size:15px;margin-top:1px}
+  #atlPnl .eq-kpi-grid .kpi .k-sub{font-size:9.5px;margin-top:1px}
+  #atlPnl .sim-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #atlPnl .ss-box{border:1px solid var(--p-line-soft);border-radius:11px;padding:9px 11px;background:rgba(255,255,255,.025);min-width:0}
+  #atlPnl .ss-box .l{font-size:11px;color:var(--p-mute);font-weight:700}
+  #atlPnl .ss-box .v{font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--p-ink)}
+  #atlPnl .ss-box .k-sub{font-size:10px;color:var(--p-mute);margin-top:1px}
+  #atlPnl .p-foot{font-size:11px;color:var(--p-mute);text-align:center;padding:8px 4px 0;line-height:1.65}
+  @media (max-width:1000px){
+    #atlPnl .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #atlPnl .eq-grid{grid-template-columns:1fr}
+    #atlPnl .eq-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:820px){
+    #atlPnl .chart2-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    #atlPnl{padding:12px 12px 14px;border-radius:16px}
+    #atlPnl .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    #atlPnl .kpi{padding:9px 10px}
+    #atlPnl .kpi .k-value{font-size:16px}
+    #atlPnl .card{padding:11px 11px 12px}
+    #atlPnl .hm-srow{grid-template-columns:104px 1fr 100px;font-size:10.5px}
+    #atlPnl .cost-row{grid-template-columns:64px 1fr 96px;font-size:11px}
+    #atlPnl .eq-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #atlPnl .dz-actions{width:100%}
+    #atlPnl .dz-actions .btn{flex:1 1 auto}
+    #atlPnl .p-optrow input{width:100%;max-width:180px}
+    #atlPnl .table-wrap{max-height:300px}
+  }
   @media (max-width:1000px){
     .nav-links{gap:18px;font-size:13.4px}
     .mg-grid,.mg-grid.two{grid-template-columns:1fr}
@@ -939,7 +1099,7 @@
   }
 </style>
 <!-- EN strings for the KR | EN toggle (keys are referenced by data-i18n attributes below). -->
-<script src="i18n-en.js?v=t067"></script>
+<script src="i18n-en.js?v=20261223"></script>
 <script>
 /* Language bootstrap — decides KR/EN before first paint so English visitors never see a Korean flash,
    and switches the document title / meta description immediately (the meta tags above are already parsed). */
@@ -1588,21 +1748,214 @@
 
     <div class="simrep rv">
       <div class="sr-head">
-        <span class="eyebrow">SIMULATION REPORT · SAMPLE</span>
-        <h3 data-i18n="simrep.h3">검증 리포트는 이렇게 나옵니다</h3>
-        <p data-i18n="simrep.p">누적 수익곡선과 벤치마크, 언더워터 낙폭, 월별 수익률 히트맵, 그리고 샤프·MDD·워크포워드·몬테카를로 요약까지
-          한 장으로 정리합니다. <b>아래 이미지는 형식을 보여 드리는 예시(샘플 데이터)</b>이고, 실제 검증은 고객님 계좌의 수수료율·호가 슬리피지로
-          다시 돌려 나온 값으로 갱신합니다.</p>
+        <span class="eyebrow">PROFIT ANALYTICS · LOCAL CSV</span>
+        <h3 data-i18n="simrep.h3">수익분석 — 내 체결 CSV로 직접 확인</h3>
+        <p data-i18n="simrep.p">누적 수익곡선·언더워터 낙폭·수익 분포·시간대/요일/세션별 히트맵·3중 비용 분해와 순손익·승률·Profit Factor·샤프·최대 낙폭 지표를 <b>내 체결 CSV</b>로 직접 확인합니다. 모든 계산은 이 브라우저 안에서만 처리하고 <b>외부로 전송하지 않습니다</b> — 주문 기능 없음, 투자 권유·추천값 없음.</p>
       </div>
-      <figure class="shot simrep-fig">
-        <div class="bar"><span class="n">SIM</span><span class="t" data-i18n="simrep.bart">전략검증 시뮬레이션 리포트 — 예시 / 샘플 데이터</span><span class="r">SAMPLE</span></div>
-        <div class="body"><img src="assets/sim-report-sample.png" width="2240" height="1400" alt="전략검증 시뮬레이션 리포트 예시 — 누적 수익곡선 vs 벤치마크, 언더워터 낙폭, 월별 수익률 히트맵, 샤프·MDD·워크포워드·몬테카를로 요약(샘플 데이터)" data-i18n-alt="simrep.alt" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <b data-i18n="simrep.figb">① 누적 수익곡선 ② 언더워터 낙폭 ③ 월별 히트맵 ④ 검증 요약</b>
-          <span data-i18n="simrep.figt">예시 값은 무작위 샘플 데이터로 만들어졌고 실제 성과·수익률이 아닙니다. 실계좌 이관 전에는 같은 리포트를
-          <em>고객님 계좌의 실제 수수료율과 슬리피지 가정</em>으로 다시 계산해, 통과한 설정만 남깁니다.</span>
-        </figcaption>
-      </figure>
+
+      <div id="atlPnl" aria-label="수익분석 — 로컬 CSV 계산">
+        <div class="p-top">
+          <div class="tabs" role="tablist" aria-label="화면 전환">
+            <button type="button" id="tabAnalytics" class="tab is-active" role="tab" aria-selected="true" aria-controls="viewAnalytics" data-view="analytics"><span class="tab-dot"></span>수익분석</button>
+            <button type="button" id="tabEquity" class="tab" role="tab" aria-selected="false" aria-controls="viewEquity" data-view="equity"><span class="tab-dot"></span>누적수익곡선·평가지표</button>
+          </div>
+          <div class="p-badges">
+            <span id="sampleBadge" class="badge-sample" hidden>샘플(가상 예시)</span>
+            <span id="fileBadge" class="badge-file" hidden></span>
+          </div>
+        </div>
+
+        <div class="upload-card">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="CSV 파일 업로드 — 끌어다 놓거나 누르세요">
+            <div class="dz-icon" aria-hidden="true">⬆</div>
+            <div class="dz-text">
+              <b>CSV 파일을 여기로 드래그&amp;드롭</b>
+              <span>또는 버튼으로 선택 — 모든 계산은 이 브라우저 안에서만 처리합니다 (외부 전송 0).</span>
+            </div>
+            <div class="dz-actions">
+              <button type="button" id="btnPick" class="btn btn-primary">CSV 파일 선택</button>
+              <button type="button" id="btnSample" class="btn" aria-pressed="false">샘플(가상 예시)</button>
+              <button type="button" id="btnTemplate" class="btn btn-ghost">템플릿 CSV 받기</button>
+            </div>
+            <input type="file" id="fileInput" accept=".csv,.txt,text/csv" hidden>
+          </div>
+          <div class="data-meta" id="dataMeta"></div>
+          <div class="p-optrow">
+            <label for="sp-capital">초기 자본 (원) <span class="tag-sample" id="sampleTagCapital" hidden>샘플(가상 예시)</span></label>
+            <input id="sp-capital" class="param-input sim-core-input" type="number" inputmode="decimal" min="0" step="1" value="" placeholder="직접 입력" autocomplete="off">
+            <small>공란에서 시작합니다 — 직접 입력할 때만 수익률(%)·% 낙폭·칼마를 계산합니다(추천값 없음).</small>
+          </div>
+        </div>
+
+        <!-- ── 수익분석 ── -->
+        <div id="viewAnalytics" class="charts" role="tabpanel" aria-labelledby="tabAnalytics">
+          <div id="kpiGrid" class="kpi-grid"></div>
+
+          <section class="card">
+            <div class="card-head row">
+              <div>
+                <h2>거래 필터 · 목록 정리</h2>
+                <p class="card-sub">표시 중인 행만 CSV로 내보냅니다 · 아래 상세 테이블과 차트·지표에 같은 필터가 적용됩니다.</p>
+              </div>
+              <button type="button" id="btnExport" class="btn btn-primary">표시 행 CSV 내보내기</button>
+            </div>
+            <div class="filters">
+              <div class="filter-group" id="filterOneWay" role="group" aria-label="원웨이 실패 필터">
+                <button type="button" class="chip is-active" data-ow="all">전체</button>
+                <button type="button" class="chip" data-ow="only">원웨이 실패만</button>
+                <button type="button" class="chip" data-ow="exclude">원웨이 실패 제외</button>
+              </div>
+              <div class="filter-group">
+                <label for="rollingWindow" class="mini-label">롤링 표시 창</label>
+                <select id="rollingWindow" aria-label="롤링 표시 창">
+                  <option value="" selected>선택</option>
+                  <option value="10">10거래</option>
+                  <option value="20">20거래</option>
+                  <option value="30">30거래</option>
+                  <option value="50">50거래</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <div class="chart2-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>누적 손익 곡선</h2>
+                <p class="card-sub">청산 순서 기준 누적 순손익 · 실측 체결 CSV</p>
+              </div>
+              <div id="chartEquity" class="chart"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <h2>언더워터 (낙폭 지속) 곡선</h2>
+                <p class="card-sub">직전 고점 대비 하락폭(원) — 0 아래로 깊게·길게 머물수록 회복이 오래 걸렸습니다.</p>
+              </div>
+              <div class="legend"><span class="lg"><i class="dot dot-dd"></i>고점 대비 낙폭</span></div>
+              <div id="chartUnderwater" class="chart"></div>
+            </article>
+          </div>
+
+          <div class="chart2-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>MAE / MFE 산점도</h2>
+                <p class="card-sub">x = 최대 역행폭(MAE) · y = 최대 유리폭(MFE) · 초록=이익 거래, 빨강=손실 거래</p>
+              </div>
+              <div class="legend"><span class="lg"><i class="dot dot-win"></i>이익 거래</span><span class="lg"><i class="dot dot-loss"></i>손실 거래</span></div>
+              <div id="chartMaeMfe" class="chart"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <h2>수익 분포 히스토그램</h2>
+                <p class="card-sub">건당 순손익(원) 분포 · 구간 20개</p>
+              </div>
+              <div id="chartHist" class="chart"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>시간대 · 요일 · 세션별 손익 히트맵</h2>
+              <p class="card-sub">진입 시각(KST) 기준 · 초록=이익, 빨강=손실, 농도는 금액 크기</p>
+            </div>
+            <div id="heatHour" class="heat-block"></div>
+            <div id="heatDow" class="heat-block"></div>
+            <div id="heatSession" class="heat-block"></div>
+          </article>
+
+          <div class="chart2-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>롤링 승률</h2>
+                <p class="card-sub">선택한 표시 창 안의 이익 거래 비율</p>
+              </div>
+              <div id="chartRollWin" class="chart"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <h2>롤링 샤프</h2>
+                <p class="card-sub">표시 창 안 건당 수익의 평균 ÷ 표준편차</p>
+              </div>
+              <div id="chartRollSharpe" class="chart"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>3중 비용 분해</h2>
+              <p class="card-sub">수수료 · 슬리피지 · 펀딩비 — 총손익(차감 전)에서 빼면 순손익</p>
+            </div>
+            <div id="costBreakdown"></div>
+          </article>
+
+          <section class="card">
+            <div class="card-head table-head">
+              <div>
+                <h2>상세 거래 <span id="detailTitle"></span></h2>
+                <p class="card-sub">표시 행 기준 · 시각은 KST · 금액은 CSV 기록 단위</p>
+              </div>
+              <div id="detailCount" class="mini-label"></div>
+            </div>
+            <div class="table-wrap">
+              <table id="detailTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ── 누적수익곡선 · 평가지표 ── -->
+        <div id="viewEquity" class="charts" role="tabpanel" aria-labelledby="tabEquity" hidden>
+          <div class="eq-grid">
+            <article class="card">
+              <div class="card-head row">
+                <div>
+                  <h2>누적 수익곡선</h2>
+                  <p class="card-sub">청산 순서 기준 누적 순손익 · 초기 자본을 입력하면 시작 자본 + 누적 손익을 자산 곡선으로 표시합니다.</p>
+                </div>
+                <div class="filter-group">
+                  <button type="button" id="btnEquityToAnalytics" class="btn">← 수익분석으로 보내기</button>
+                </div>
+              </div>
+              <div class="legend"><span class="lg"><i class="dot dot-actual"></i>누적 순손익 (청산 순서)</span><span class="lg" id="equityCapitalLegend" hidden><i class="dot dot-sim"></i>초기 자본 포함 자산 곡선</span></div>
+              <div id="chartEquityMain" class="chart"></div>
+              <div id="equitySummary" class="eq-summary"></div>
+            </article>
+
+            <section class="card" aria-label="수익 평가 지표">
+              <div class="eq-head card-head row">
+                <div>
+                  <h2>수익 평가 지표</h2>
+                  <p class="card-sub">현재 표시 중인 거래 기준 — 필터·초기 자본 반영 (전체 16개 지표는 수익분석 탭)</p>
+                </div>
+              </div>
+              <div id="equityKpiGrid" class="eq-kpi-grid"></div>
+            </section>
+          </div>
+
+          <div class="chart2-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>낙폭 지속(언더워터) 곡선</h2>
+                <p class="card-sub">직전 고점 대비 하락폭(원) — 0 아래로 깊게·길게 머물수록 회복이 오래 걸렸습니다.</p>
+              </div>
+              <div class="legend"><span class="lg"><i class="dot dot-dd"></i>고점 대비 낙폭</span></div>
+              <div id="chartEquityDd" class="chart"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <h2>낙폭 · 연속 손실 요약</h2>
+                <p class="card-sub">최대 낙폭과 연속 승·패 — 수익 곡선과 함께 한 화면에서 확인합니다.</p>
+              </div>
+              <div id="equityRiskList" class="sim-summary"></div>
+            </article>
+          </div>
+        </div>
+
+        <p class="p-foot">모든 계산은 이 브라우저 안에서만 처리됩니다 — CSV는 외부로 전송되지 않습니다. · 주문·전송 기능 없음 · 투자 권유·추천값 없음.<br>샘플 데이터는 실제 시세가 아닌 가상 예시이며, 「샘플(가상 예시)」 버튼을 눌렀을 때만 사용합니다.</p>
+      </div>
     </div>
 
     <div class="hero-actions rv" style="margin-top:30px">
@@ -2229,6 +2582,8 @@
   </div>
 </footer>
 
+<script src="assets/pnl-sim-core.js?v=20261223"></script>
+<script src="assets/atl-pnl.js?v=20261223"></script>
 <script>
 (function(){
   var header = document.getElementById('top');
