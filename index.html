@@ -1100,6 +1100,25 @@
     .cqb{padding:24px 20px}
     .cqb-btn{flex:1 1 100%;justify-content:center}
   }
+
+  /* 2026-12-25: 중간 아키텍처 이미지 — 글씨 확대 재제작(1120px) + 눌러서 확대(라이트박스) + 모바일 가로 스크롤 */
+  .shot .body{cursor:zoom-in}
+  .shot-hint{display:none;padding:8px 14px 0;font-size:12px;font-weight:700;color:var(--gold-bright)}
+  .shot-zoomrow{display:flex;justify-content:flex-end;padding:8px 12px 10px;border-top:1px solid var(--line-soft)}
+  .shot-zoombtn{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+  .shot-zoombtn:hover{color:var(--gold-bright);border-color:rgba(212,175,55,.5)}
+  .img-modal{position:fixed;inset:0;z-index:2000;background:rgba(3,7,14,.97);display:flex;flex-direction:column}
+  .img-modal[hidden]{display:none}
+  .img-modal__bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.14);font-size:13.5px;font-weight:700;color:#e2e8f0}
+  .img-modal__close{font:inherit;font-size:13px;font-weight:700;color:#0b111d;background:#e2be58;border:0;border-radius:999px;padding:7px 13px;cursor:pointer}
+  .img-modal__scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px}
+  .img-modal__scroll img{display:block;width:1120px;max-width:none;height:auto;margin:0 auto}
+  @media(max-width:760px){
+    .shot .body{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .shot .body img{width:1080px;max-width:none}
+    .shot-hint{display:block}
+    .img-modal__scroll img{width:1080px;margin:0}
+  }
 </style>
 <!-- EN strings for the KR | EN toggle (keys are referenced by data-i18n attributes below). -->
 <script src="i18n-en.js?v=20261223"></script>
@@ -1397,12 +1416,16 @@
 
     <div id="arch-diagrams" class="shots rv" style="margin-top:34px;scroll-margin-top:84px">
       <figure class="shot">
-        <div class="bar"><span class="n s2" data-i18n="arch.d1n">1단계</span><span class="t" data-i18n="arch.d1bart">전용 API 통합 시스템 아키텍처 (공용 코어 × 7대 브로커 × 5대 시장)</span><span class="r" data-i18n="arch.d1r">API 풀스택</span></div>
-        <div class="body"><img src="assets/arch-api-overview.png?v=20261220stages" width="1920" height="1280" data-i18n-alt="arch.d1alt" alt="API 자동매매 통합 시스템 아키텍처 흐름도 — 4탭 통합 UI, 10대 전략 엔진(A1~A10), 4중 안전 게이트, 5대 시장 라우터, 7대 브로커 어댑터" loading="lazy" decoding="async"></div>
+        <div class="bar"><span class="n s2" data-i18n="arch.d1n">1단계</span><span class="t" data-i18n="arch.d1bart">전용 API 통합 시스템 아키텍처 (공용 코어 × 5대 브로커 × 5대 시장)</span><span class="r" data-i18n="arch.d1r">API 풀스택</span></div>
+        <div class="shot-hint" data-i18n="arch.hint">← → 좌우로 밀어서 크게 보기 · 눌러서 전체 화면</div>
+        <div class="body"><img class="shot-img" src="assets/arch-api-overview.png?v=20261225" width="1120" height="1660" data-i18n-alt="arch.d1alt" alt="API 자동매매 통합 시스템 아키텍처 흐름도 — 4탭 통합 UI, 10대 전략 엔진(A1~A10), 4중 안전 게이트, 5대 시장 라우터, 5대 브로커 어댑터(증권사 4사 + 바이낸스)" loading="lazy" decoding="async" data-zoom-title="API 자동매매 통합 시스템 아키텍처 흐름도"></div>
+        <div class="shot-zoomrow"><button type="button" class="shot-zoombtn"><span data-i18n="arch.zoom">크게 보기</span> ⤢</button></div>
       </figure>
       <figure class="shot">
         <div class="bar"><span class="n s3" data-i18n="arch.d2n">2단계</span><span class="t" data-i18n="arch.d2bart">초고속 DMA 직결 인프라 아키텍처 (FEP 직결 × 커널 바이패스 × PTP ns)</span><span class="r" data-i18n="arch.d2r">초고속 DMA</span></div>
-        <div class="body"><img src="assets/arch-dma-overview.png?v=20261221fix" width="1920" height="1200" data-i18n-alt="arch.d2alt" alt="초고속 DMA 직결 인프라 아키텍처 흐름도 — 운영 콘솔, C/C++ 전략·주문 엔진, 커널 바이패스·PTP 하드웨어 타임스탬프, 증권사 FEP·거래소 직결" loading="lazy" decoding="async"></div>
+        <div class="shot-hint" data-i18n="arch.hint">← → 좌우로 밀어서 크게 보기 · 눌러서 전체 화면</div>
+        <div class="body"><img class="shot-img" src="assets/arch-dma-overview.png?v=20261225" width="1120" height="1279" data-i18n-alt="arch.d2alt" alt="초고속 DMA 직결 인프라 아키텍처 흐름도 — 운영 콘솔, C/C++ 전략·주문 엔진, 커널 바이패스·PTP 하드웨어 타임스탬프, 증권사 FEP·거래소 직결" loading="lazy" decoding="async" data-zoom-title="초고속 DMA 직결 인프라 아키텍처 흐름도"></div>
+        <div class="shot-zoomrow"><button type="button" class="shot-zoombtn"><span data-i18n="arch.zoom">크게 보기</span> ⤢</button></div>
       </figure>
     </div>
   </div>
@@ -1971,7 +1994,7 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">GET READY</span>
-      <h2 data-i18n="links.h2">시작 전에 준비할 공식 사이트 6곳</h2>
+      <h2 data-i18n="links.h2">시작 전에 준비할 공식 사이트 5곳</h2>
       <p data-i18n="links.p">대표 상품인 <b class="gold">전용 API 자동매매(1단계)</b> 기준으로 준비 순서를 정리했습니다. 증권사 4곳과 코인 거래소가 먼저입니다. 도구는 모두 각 사 공식 사이트에서 본인 명의로 준비하며, 링크는 새 탭에서 열립니다.</p>
     </div>
 
@@ -1987,11 +2010,11 @@
         <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
       <a class="linkcard" href="https://www.myasset.com/myasset/trading/apiSvc/TR_1604001_P1.cmd" target="_blank" rel="noopener">
-        <span class="ln" data-i18n="links.b3ln">STEP 02 · API · 국내·해외주식 + 파생</span>
+        <span class="ln" data-i18n="links.b3ln">STEP 02 · API · 국내주식 + 파생</span>
         <h3 data-i18n="links.b3h">유안타증권 티레이더 Open API</h3>
         <span class="dom">www.myasset.com</span>
-        <p data-i18n="links.b3p">국내주식과 해외주식(미국·대만), 국내·해외파생을 한 계좌·한 API로 커버하는 창구. Windows COM·표준 DLL로 붙습니다.</p>
-        <div class="tags"><span data-i18n="links.b3tag1">국내주식</span><span data-i18n="links.b3tag4">해외주식(미국·대만)</span><span data-i18n="links.b3tag2">국내파생</span><span data-i18n="links.b3tag5">해외파생</span></div>
+        <p data-i18n="links.b3p">국내주식·국내파생·해외파생을 한 계좌·한 API로 커버하는 창구. 해외주식은 공식 API TR이 없어 미지원입니다. Windows COM·표준 DLL로 붙습니다.</p>
+        <div class="tags"><span data-i18n="links.b3tag1">국내주식</span><span data-i18n="links.b3tag2">국내파생</span><span data-i18n="links.b3tag5">해외파생</span></div>
         <span class="mods" data-i18n="links.b3mods">Windows COM · 표준 DLL (C/C++ · C# · VB) · 국내주식 프로파일</span>
         <span class="go" data-i18n="links.go">사이트 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
@@ -2027,7 +2050,7 @@
         <span class="ln" data-i18n="links.b8ln">MORE · CUSTOM BROKERS</span>
         <h3 data-i18n="links.b8h">그 외 증권사 · 해외 브로커 (추가 연동)</h3>
         <span class="dom" data-i18n="links.b8dom">공식 API 제공 전 증권사·거래소</span>
-        <p data-i18n="links.b8p">위에 나열된 7곳 외에도 대신·미래에셋·NH·삼성증권, Interactive Brokers 등 공식 API를 제공하는 곳이라면 같은 코어 구조 위에 추가 연동해 드립니다.</p>
+        <p data-i18n="links.b8p">위에 안내한 5곳 외에도 대신·미래에셋·NH·삼성증권, Interactive Brokers 등 공식 API를 제공하는 곳이라면 같은 코어 구조 위에 추가 연동해 드립니다.</p>
         <div class="tags"><span data-i18n="links.b8tag1">추가 연동</span><span data-i18n="links.b8tag2">국내·해외</span><span data-i18n="links.b8tag3">맞춤 어댑터</span></div>
         <span class="mods" data-i18n="links.b8mods">REST · WebSocket · COM/DLL · FIX 등 제공 규격 맞춤</span>
         <span class="go" data-i18n="links.b8go">추가 지원 온라인 무료상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
@@ -2044,10 +2067,10 @@
             <tr><th data-i18n="links.t1r4h">한국투자증권<small>4대 시장 REST</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r4d3">REST / WebSocket</td></tr>
             <tr><th data-i18n="links.t1r5h">키움증권<small>주식 REST · 파생 OCX</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r5d3">REST / WebSocket · OCX<small>주식 REST · 파생 OpenAPI+/W(OCX)</small></td></tr>
             <tr><th data-i18n="links.t1r2h">DB증권<small>4대 시장 REST</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r2d3">REST / WebSocket</td></tr>
-            <tr><th data-i18n="links.t1r3h">유안타증권<small>국내·해외주식 + 파생 COM</small></th><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r3d3">Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
+            <tr><th data-i18n="links.t1r3h">유안타증권<small>국내주식 + 파생 COM</small></th><td class="yes"><span class="o">O</span></td><td class="no"><span class="x">X</span></td><td class="yes"><span class="o">O</span></td><td class="yes"><span class="o">O</span></td><td style="font-size:11.5px" data-i18n="links.t1r3d3">Windows COM · 표준 DLL<small>C/C++ · C# · VB</small></td></tr>
           </tbody>
         </table>
-        <p class="ptable-f" data-i18n="links.t1f"><b>한국투자증권·DB증권</b>은 국내주식·해외주식·국내파생·해외파생 4대 시장을 REST·WebSocket으로, <b>키움증권</b>은 주식(국내·해외) REST와 파생(국내·해외) OCX(OpenAPI+/W)로 지원합니다. <b>유안타증권</b>은 국내주식·해외주식(미국·대만)·국내파생·해외파생 4대 시장을 지원합니다. 해외주식은 한국투자증권·키움증권·DB증권·유안타증권으로, 해외파생은 한국투자증권·키움증권·DB증권·유안타증권으로 구성합니다.</p>
+        <p class="ptable-f" data-i18n="links.t1f"><b>한국투자증권·DB증권</b>은 국내주식·해외주식·국내파생·해외파생 4대 시장을 REST·WebSocket으로, <b>키움증권</b>은 주식(국내·해외) REST와 파생(국내·해외) OCX(OpenAPI+/W)로 지원합니다. <b>유안타증권</b>은 국내주식·국내파생·해외파생을 지원하며, 해외주식은 공식 API TR이 없어 미지원입니다. 해외주식은 한국투자증권·키움증권·DB증권으로, 해외파생은 한국투자증권·키움증권·DB증권·유안타증권으로 구성합니다.</p>
       </div>
     </div>
 
@@ -2074,7 +2097,7 @@
 
     <div class="linknote rv">
       <span data-i18n="links.note2">※ 계정과 API 키 발급은 <b>본인 명의로 직접</b> 진행합니다. 계좌번호·비밀번호·API 키는 상담 단계에서도 요청하지 않습니다.</span>
-      <span data-i18n="links.note3">※ 위 6곳은 각 사가 운영하는 <b>공식 사이트</b>로, 당사는 각 증권사·거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 링크는 본인 명의 계좌·키를 준비하는 경로 안내일 뿐, 해당 기관의 보증이나 공식 지원을 뜻하지 않습니다.</span>
+      <span data-i18n="links.note3">※ 위 5곳은 각 사가 운영하는 <b>공식 사이트</b>로, 당사는 각 증권사·거래소와 <b>제휴·협력·위탁 관계가 없는 독립 소프트웨어 개발사</b>입니다. 링크는 본인 명의 계좌·키를 준비하는 경로 안내일 뿐, 해당 기관의 보증이나 공식 지원을 뜻하지 않습니다.</span>
       <span data-i18n="links.note4">상담은 <b>홈페이지 온라인 무료상담 접수서로 24시간 접수</b>합니다. 아래 <b>온라인 무료상담</b> 버튼에서 바로 작성할 수 있습니다.</span>
     </div>
   </div>
@@ -2378,7 +2401,7 @@
         </details>
         <details class="faq">
           <summary data-i18n="faq.q2">제 증권사에서도 자동주문이 되나요?</summary>
-          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식 · 국내파생 · 해외파생 · 암호화폐(코인거래소)</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>한국투자증권·DB증권은 4대 시장 전부</b>를 REST·WebSocket으로, <b>키움증권은 주식(국내·해외) REST + 파생(국내·해외) OCX(OpenAPI+/W)</b>로 지원합니다. <b>유안타증권은 국내주식·해외주식(미국·대만)·국내파생·해외파생</b>을 지원합니다. 그래서 해외주식은 한국투자증권·키움증권·DB증권·유안타증권으로 구성하고, 장내채권은 증권사별 지원 여부를 따로 확인합니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / COM·OCX / 증권사 협의)를 정리해 드립니다.</div>
+          <div class="ans" data-i18n="faq.a2"><b>국내주식 · 해외주식 · 국내파생 · 해외파생 · 암호화폐(코인거래소)</b>까지 자동주문 구성을 지원합니다(증권사별 지원 범위 상이). <b>한국투자증권·DB증권은 4대 시장 전부</b>를 REST·WebSocket으로, <b>키움증권은 주식(국내·해외) REST + 파생(국내·해외) OCX(OpenAPI+/W)</b>로 지원합니다. <b>유안타증권은 국내주식·국내파생·해외파생</b>을 지원합니다(해외주식은 공식 API 미지원). 그래서 해외주식은 한국투자증권·키움증권·DB증권으로 구성하고, 장내채권은 증권사별 지원 여부를 따로 확인합니다. <b>사용 중인 증권사와 상품을 먼저 확인한 뒤</b> 가능한 경로(OpenAPI / COM·OCX / 증권사 협의)를 정리해 드립니다.</div>
         </details>
         <details class="faq">
           <summary data-i18n="faq.q3">코딩을 몰라도 쓸 수 있나요?</summary>
@@ -2414,7 +2437,7 @@
       <div class="cqb-copy">
         <span class="cqb-eyebrow" data-i18n="cqb.eyebrow">INDIVIDUAL · CLICKQUANT</span>
         <h2 class="cqb-h" id="cqbTitle" data-i18n="cqb.h">개인용 · 클릭퀀트(ClickQuant)</h2>
-        <p class="cqb-p" data-i18n="cqb.p">국내 증권사 7곳·코인 거래소 3곳의 연결 현황을 확인하세요.<br>한투·DB 국내파생 호가 및 HKE 무료 시세 확인 · 유안타 실서버 COM 연결 확인<br>얼리버드 월 <b>4.9 · 12.9 · 24.9만</b></p>
+        <p class="cqb-p" data-i18n="cqb.p">국내 증권사 7곳·코인 거래소 3곳의 연결 현황을 확인하세요.<br>한투·DB 4대 시장 실측 · 유안타 실서버 시세 6종 · 토스 국내·해외주식 확인 · 키움·KB·NH나무 연결 준비 중<br>얼리버드 월 <b>4.9 · 12.9 · 24.9만</b></p>
       </div>
       <div class="cqb-actions">
         <a class="btn btn-ghost cqb-btn" href="mailto:clickquant.help@gmail.com">clickquant.help@gmail.com</a>
@@ -2905,6 +2928,45 @@
     btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang')); });
   });
   applyLang(LANG);
+})();
+</script>
+
+<!-- 2026-12-25: 아키텍처 이미지 확대 모달 -->
+<div id="imgModal" class="img-modal" hidden role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+  <div class="img-modal__bar"><span id="imgModalTitle"></span><button type="button" class="img-modal__close" id="imgModalClose"><span data-i18n="arch.zoomClose">닫기</span> ✕</button></div>
+  <div class="img-modal__scroll" id="imgModalScroll"><img id="imgModalImg" src="" alt=""></div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('imgModal');
+  if (!modal) return;
+  var mImg = document.getElementById('imgModalImg');
+  var mTitle = document.getElementById('imgModalTitle');
+  var mScroll = document.getElementById('imgModalScroll');
+  var mClose = document.getElementById('imgModalClose');
+  function openModal(src, alt, title){
+    mImg.setAttribute('src', src); mImg.setAttribute('alt', alt || '');
+    mTitle.textContent = title || '';
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    mScroll.scrollTop = 0; mScroll.scrollLeft = 0;
+    if (mClose) mClose.focus();
+  }
+  function closeModal(){ modal.hidden = true; document.documentElement.style.overflow = ''; mImg.setAttribute('src', ''); }
+  function fromFig(fig){
+    if (!fig) return;
+    var img = fig.querySelector('img.shot-img'); if (!img) return;
+    openModal(img.getAttribute('src'), img.getAttribute('alt'), img.getAttribute('data-zoom-title'));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.shot-zoombtn'), function(btn){
+    btn.addEventListener('click', function(){ fromFig(btn.closest('figure')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('img.shot-img'), function(img){
+    img.addEventListener('click', function(){ fromFig(img.closest('figure')); });
+  });
+  if (mClose) mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
 })();
 </script>
 </body>
