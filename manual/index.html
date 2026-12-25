@@ -82,7 +82,7 @@ header,main,dialog#zoom{display:none!important}
 <button class="tab" onclick="go(1)">02 주문·체결</button>
 <a class="tab" href="../#atlPnl" target="_top" style="background:#16253a;border:1px solid #32465f;color:inherit;padding:5px 10px;border-radius:7px;text-decoration:none">03 수익분석</a>
 <button class="push" onclick="paper(true,false)">두 페이지 인쇄</button>
-<a style="color:#85ecda" href="./?v=20261226-balance" target="_blank" rel="noopener">새 창 ↗</a>
+<a style="color:#85ecda" href="./?v=20261226-noblank" target="_blank" rel="noopener">새 창 ↗</a>
 </header>
 <main><div id="book"><div id="stack"></div></div></main>
 <div id="prints"></div>
@@ -137,7 +137,7 @@ const regions=pages.map((p,index)=>{
  return batches
 })
 
-const CROP=[{y:0,h:945},{y:0,h:1032}]
+const CROP=[{y:0,h:660},{y:0,h:607}]
 const COLORS={top:'#93caff',left:'#71edd6',right:'#ffcc78',bottom:'#baacff'}
 const palette=['#93caff','#71edd6','#ffcc78','#baacff']
 const zoomEl=document.getElementById('zoom')
