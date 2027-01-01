@@ -3,44 +3,44 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>API 퀀트 수트 · 화면으로 읽는 운용 설명서</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080f19;color:#e5edf6;font:14px/1.5 'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#070c16;color:#eef3fa;font:14px/1.5 'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:dark}
 header,.row,.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-header{padding:4px 12px;background:#101c2b;border-bottom:1px solid #293952;position:sticky;top:0;z-index:6}
-header b{letter-spacing:2px;color:#78ebce;font-size:18px}small,.dim{color:#aabed6}
-button,input,select{background:#16253a;border:1px solid #32465f;color:inherit;font:inherit;cursor:pointer;padding:5px 10px;border-radius:7px}
-button:hover,button:focus-visible{border-color:#61e6c5;color:#61e6c5}
+header{padding:4px 12px;background:#0a1322;border-bottom:1px solid rgba(212,175,55,.14);position:sticky;top:0;z-index:6}
+header b{letter-spacing:2px;color:#f2d27a;font-size:18px}small,.dim{color:#b9c5d6}
+button,input,select{background:#0a1322;border:1px solid rgba(255,255,255,.14);color:inherit;font:inherit;cursor:pointer;padding:5px 10px;border-radius:7px}
+button:hover,button:focus-visible{border-color:#f2d27a;color:#f2d27a}
 .push{margin-left:auto}
 main{width:min(98.6vw,1760px);margin:auto;padding:0 0 6px}
-article{background:#101c2b;margin:4px auto 0;border:1px solid #233750;border-radius:12px;overflow:hidden}
-.top{padding:3px 14px;border-bottom:1px solid #253650}
+article{background:#0a1322;margin:4px auto 0;border:1px solid rgba(212,175,55,.14);border-radius:12px;overflow:hidden}
+.top{padding:3px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
 h1,h2{margin:0;font-size:16px}
-em{font:bold 12px monospace;color:#71ebd2;background:#11373d;border-radius:5px;padding:3px 7px}
+em{font:bold 12px monospace;color:#3ddc97;background:rgba(61,220,151,.10);border-radius:5px;padding:3px 7px}
 .zoomb{padding:3px 9px;font-size:12px;border-radius:6px}
-.frame{position:relative;container-type:inline-size;background:radial-gradient(ellipse at center,#1e354e,#0c1625 72%);padding:5px 6px}
+.frame{position:relative;container-type:inline-size;background:radial-gradient(ellipse at center,#0d1728,#070c16 72%);padding:5px 6px}
 .board{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:auto auto;gap:6px 7px;--rail:clamp(150px,11.4cqw,176px);--fs:clamp(11px,.86cqw,12.3px)}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .row.top{grid-column:1/-1;grid-row:1}
 .rail{grid-row:2;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
 .rail.l{grid-column:1}.rail.r{grid-column:3}
 .shot{grid-column:2;grid-row:2}
-.rail .call{flex:1 1 0;display:flex;flex-direction:column;justify-content:center}.shot{display:flex;flex-direction:column;gap:6px;min-width:0}.row.bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.row.bottom .call{display:flex;flex-direction:column;justify-content:center}.cut{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px #455975,0 9px 24px #0005;cursor:zoom-in}
+.rail .call{flex:1 1 0;display:flex;flex-direction:column;justify-content:center}.shot{display:flex;flex-direction:column;gap:6px;min-width:0}.row.bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.row.bottom .call{display:flex;flex-direction:column;justify-content:center}.cut{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 9px 24px #0005;cursor:zoom-in}
 .cut img{display:block;width:100%;height:auto}
-.call{position:relative;color:#d9e5f3;font-size:var(--fs);line-height:1.3;padding:4px 8px 5px;border:1px solid #456179;background:#192b40;border-radius:6px;border-left:3px solid var(--c)}
-.call strong{display:block;color:#fff;margin-bottom:1px;font-size:1.02em;line-height:1.25}
+.call{position:relative;color:#b9c5d6;font-size:var(--fs);line-height:1.3;padding:4px 8px 5px;border:1px solid rgba(255,255,255,.14);background:#0a1322;border-radius:6px;border-left:3px solid var(--c)}
+.call strong{display:block;color:#eef3fa;margin-bottom:1px;font-size:1.02em;line-height:1.25}
 .call i{font:bold .95em monospace;color:var(--c);margin-right:4px}
-.call:hover{box-shadow:0 0 0 2px var(--c);background:#22384f}
+.call:hover{box-shadow:0 0 0 2px var(--c);background:#0e1930}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
-footer{padding:5px 14px;color:#c1d2e5;border-top:1px solid #253650;font-size:12.5px}
-footer b{color:#83e8d5;margin-right:10px}
+footer{padding:5px 14px;color:#b9c5d6;border-top:1px solid rgba(255,255,255,.07);font-size:12.5px}
+footer b{color:#f2d27a;margin-right:10px}
 #book{overflow:auto}#stack{width:100%;margin:auto}
 .mobile{display:none}#prints{display:none}
-dialog#zoom{width:min(98vw,1660px);max-width:98vw;max-height:96vh;margin:auto;padding:0;background:#0b1422;color:inherit;border:1px solid #3a4c60;border-radius:12px}
+dialog#zoom{width:min(98vw,1660px);max-width:98vw;max-height:96vh;margin:auto;padding:0;background:#0a1322;color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:12px}
 dialog#zoom::backdrop{background:#020812d9}
-dialog#zoom .zbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid #24364c;font-size:13px}
+dialog#zoom .zbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
 dialog#zoom .zbar button{padding:4px 10px}
-dialog#zoom .zbody{overflow:auto;max-height:calc(96vh - 48px);background:#0c1625}
+dialog#zoom .zbody{overflow:auto;max-height:calc(96vh - 48px);background:#070c16}
 dialog#zoom .zbody img{display:block;width:1600px;max-width:none;height:auto}
-header button[aria-pressed=true]{background:#82e5d3;color:#092433}
+header button[aria-pressed=true]{background:#f2d27a;color:#070c16}
 @media screen and (max-width:1000px){
 header{position:static;padding:8px}
 button,select{padding:6px;font-size:13px}
@@ -80,7 +80,7 @@ header,main,dialog#zoom{display:none!important}
 <header>
 <button class="tab" onclick="go(0)">01 전략·옵션</button>
 <button class="tab" onclick="go(1)">02 주문·체결</button>
-<a class="tab" href="../#atlPnl" target="_top" style="background:#16253a;border:1px solid #32465f;color:inherit;padding:5px 10px;border-radius:7px;text-decoration:none">03 수익분석</a>
+<a class="tab" href="../#atlPnl" target="_top" style="background:#0a1322;border:1px solid rgba(255,255,255,.14);color:inherit;padding:5px 10px;border-radius:7px;text-decoration:none">03 수익분석</a>
 <button class="push" onclick="paper(true,false)">두 페이지 인쇄</button>
 <a style="color:#85ecda" href="./?v=20261226-force" target="_blank" rel="noopener">새 창 ↗</a>
 </header>
@@ -138,8 +138,8 @@ const regions=pages.map((p,index)=>{
 })
 
 const CROP=[{y:0,h:660},{y:0,h:607}]
-const COLORS={top:'#93caff',left:'#71edd6',right:'#ffcc78',bottom:'#baacff'}
-const palette=['#93caff','#71edd6','#ffcc78','#baacff']
+const COLORS={top:'#6fd3f2',left:'#3ddc97',right:'#f2d27a',bottom:'#b18cff'}
+const palette=['#6fd3f2','#3ddc97','#f2d27a','#b18cff']
 const zoomEl=document.getElementById('zoom')
 
 function card(r,color,mode=''){
