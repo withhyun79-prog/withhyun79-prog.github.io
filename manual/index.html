@@ -233,7 +233,7 @@ function mountAll(root){root.querySelectorAll('article').forEach(mountBoard)}
 
 async function loadUrls(){await Promise.all(pages.map(async(p,i)=>{try{const r=await fetch('img/'+String(i+1).padStart(2,'0')+'.txt');urls[i]='data:image/jpeg;base64,'+(await r.text()).trim()}catch(e){}}));images($('stack'))}
 function images(root){
- for(const x of root.querySelectorAll('img'))if(!x.hasAttribute('src')&&(!x.closest('.mobile')||innerWidth<=1000))x.src=urls[x.closest('article').dataset.page]
+ for(const x of root.querySelectorAll('img')){const u=urls[x.closest('article').dataset.page];if(u&&x.getAttribute('src')!==u&&(!x.closest('.mobile')||innerWidth<=1000))x.src=u}
 }
 function go(i,hit=-1){
  $('menu').close();current=(i+pages.length)%pages.length
