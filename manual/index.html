@@ -73,7 +73,7 @@ header,main,dialog{display:none!important}#prints{display:block}
 article{width:398mm;margin:0;break-after:page;break-inside:avoid}article:last-child{break-after:auto}footer{font-size:12pt}
 }
 </style><style>/*20270101 local fix: left rail clipping + wire crossing 완화*/.board{--rail:clamp(168px,13.5cqw,200px)!important;--fs:clamp(10.5px,.8cqw,11.8px)!important}.call{overflow-wrap:anywhere;word-break:break-all}svg.wires{opacity:.62}</style>
-<style>body.embed #toc,body.embed #prev,body.embed #next,body.embed #num,body.embed #cqEasy{display:none!important}</style><header><b>ATL</b><small>사장님(CEO)용 · 화면 설명서</small><button id="toc">목차 · 검색</button><button id="prev">← 이전</button><span id="num"></span><button id="next">다음 →</button>
+<style>body.embed #toc,body.embed #prev,body.embed #next,body.embed #num,body.embed #cqEasy{display:none!important}body.embed #stack>article:not(:first-child){display:none!important}</style><header><b>ATL</b><small>사장님(CEO)용 · 화면 설명서</small><button id="toc">목차 · 검색</button><button id="prev">← 이전</button><span id="num"></span><button id="next">다음 →</button>
 <button class="push" id="full">전체 화면</button><button id="fit">폭 맞춤</button><button id="zoom">확대 ＋</button><button id="raw">원본 보기</button><button id="print">인쇄</button></header>
 <main><div id="book"><div id="stack"></div></div></main>
 <dialog id="menu"><div class="top"><b>화면 목차 · 35장</b><button class="push" onclick="this.closest('dialog').close()">닫기</button></div>
