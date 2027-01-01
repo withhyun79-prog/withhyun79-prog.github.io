@@ -231,7 +231,7 @@ function mountBoard(art){
 }
 function mountAll(root){root.querySelectorAll('article').forEach(mountBoard)}
 
-async function loadUrls(){await Promise.all(pages.map(async(p,i)=>{try{const r=await fetch('img/'+String(i+1).padStart(2,'0')+'.txt');urls[i]='data:image/jpeg;base64,'+(await r.text()).trim()}catch(e){}}));images($('stack'))}
+function loadUrls(){const order=pages.map((p,i)=>i).sort((a,b)=>Math.abs(a-current)-Math.abs(b-current));order.forEach(async i=>{try{const r=await fetch('img/'+String(i+1).padStart(2,'0')+'.txt?v=20270101c');if(!r.ok)return;urls[i]='data:image/jpeg;base64,'+(await r.text()).trim();images($('stack'))}catch(e){}})}
 function images(root){
  for(const x of root.querySelectorAll('img')){const u=urls[x.closest('article').dataset.page];if(u&&x.getAttribute('src')!==u&&(!x.closest('.mobile')||innerWidth<=1000))x.src=u}
 }
